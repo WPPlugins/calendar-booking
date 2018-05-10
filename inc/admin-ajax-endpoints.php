@@ -3,7 +3,7 @@
 function cbsb_auth_to_token() {
 	if ( ! empty ( $_POST['email'] ) && ! empty( $_POST['password'] ) ) {
 		$email = sanitize_email( $_POST['email'] );
-		$password = sanitize_key( $_POST['password'] );
+		$password = sanitize_post( $_POST['password'] );
 		$account_id = ( isset( $_POST['account_id'] ) ) ? sanitize_text_field( $_POST['account_id'] ) : false;
 		$body = array_filter( array(
 			'email'       => $email,
@@ -15,10 +15,11 @@ function cbsb_auth_to_token() {
 		$http_response = wp_remote_post( CBSB_APP_URL . 'api/v1/initialize', array( 'timeout' => 20, 'body' => $body ) );
 		$http_body = wp_remote_retrieve_body( $http_response );
 
-		if ( $http_body == 'Wrong Credentials' ) {
+		$json = json_decode( $http_body );
+
+		if ( property_exists($json, 'error') ) {
 			$response = array( 'status' => 'error', 'message' => 'Invalid Authentication.', 'reload' => false );
 		} else {
-			$json = json_decode( $http_body );
 
 			if ( isset( $json->token ) ) {
 				update_option( 'cbsb_connection', array( 'token' => $json->token, 'account' => $json->account ) );

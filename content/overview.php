@@ -233,7 +233,7 @@ $current_settings = cbsb_current_settings();
 					<div class="form-group">
 						<label for="name" class="col-md-2 control-label">Disable Booking</label>
 						<div class="col-md-10">
-							<p class="tip"><input id="allow-booking" type="checkbox" name="booking-title" <?php checked( $current_settings['disable_booking'], 'true', true ); ?>/> Check this is you need to temporarily disable booking on this site.</p>
+							<p class="tip"><input id="allow-booking" type="checkbox" name="booking-title" <?php checked( $current_settings['disable_booking'], 'true', true ); ?>/> Check this if you need to temporarily disable booking on this site.</p>
 						</div>
 					</div>
 				</div>
