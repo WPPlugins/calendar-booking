@@ -145,7 +145,7 @@ add_action( 'wp_ajax_nopriv_cbsb_process_appointment', 'cbsb_process_appointment
 
 function cbsb_get_services() {
 	global $cbsb;
-	$services = $cbsb->get( 'services', null, 300 );
+	$services = $cbsb->get( 'services', null, false );
 	if ( isset( $services['status'] ) && $services['status'] == 'success' ) {
 		wp_send_json( $services['data'] );
 	}

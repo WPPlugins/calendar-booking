@@ -16,7 +16,6 @@ function cbsb_admin_main_js() {
 add_action( 'admin_init', 'cbsb_admin_main_js' );
 
 function cbsb_fe_script() {
-	
 	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.e42ce45f.js' );
 	
 	$initial_state =  new stdClass();
@@ -41,7 +40,6 @@ function cbsb_fe_script() {
 }
 
 function cbsb_fe_styles() {
-	
 	wp_enqueue_style( 'start-booking-react', CBSB_BASE_URL . 'css/main.78882c72.css' );
 
 	wp_enqueue_style( 'startbooking-flow', CBSB_BASE_URL . 'css/booking-flow-layout.css' );

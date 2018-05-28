@@ -3,8 +3,8 @@
 Plugin Name: Start Booking
 Plugin URI: https://www.startbooking.com/
 Description: Integrate online booking service StartBooking.com. Including an appointment form for customers to book directly on your website and a widget to display open hours.
-Version: 1.0.1
-Author: Start Booking Team
+Version: 1.0.2
+Author: Start Booking
 Author URI: https://www.startbooking.com
 License: GPLv2 or later
 */
