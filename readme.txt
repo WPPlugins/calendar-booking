@@ -2,8 +2,8 @@
 Contributors: startbooking
 Tags: calendar booking, booking calendar, booking system, appointments, scheduling, booking
 Requires at least: 4.0
-Tested up to: 4.9.5
-Stable tag: 1.0.2
+Tested up to: 4.9.6
+Stable tag: 1.0.3
 License: GPLv2 or later
 
 Start Booking calendar plugin helps you schedule and book online appointments from your WordPress website.

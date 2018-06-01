@@ -16,7 +16,7 @@ function cbsb_admin_main_js() {
 add_action( 'admin_init', 'cbsb_admin_main_js' );
 
 function cbsb_fe_script() {
-	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.e42ce45f.js' );
+	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.e30dbc1a.js' );
 	
 	$initial_state =  new stdClass();
 	$initial_state->step = 1;

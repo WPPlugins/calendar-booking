@@ -56,11 +56,8 @@ if ( ! class_exists( 'CBSB_Expedited_Booking' ) ) {
 		function single_service( $wp_data ) {
 			$services = $this->services();
 			if ( isset( $services['status'] ) && 'success' == $services['status'] ) {
-				echo 1;
 				if ( isset( $wp_data['initialState'] ) && isset( $services['data'] ) &&	property_exists( $services['data'], 'all_services' ) ) {
-					echo 2;
 					if ( count( $services['data']->all_services ) == 1 ) {
-						echo 3;
 						$wp_data['initialState']->step = 2;
 					}
 				}
