@@ -112,12 +112,27 @@ jQuery( document ).ready( function( $ ) {
 		}
 	});
 
+
 	$('#save_colors').click( function() {
 		var colors = [
 			{ 'name' : 'btn_txt_color', 'value' : $('#colorTextSelector').val() },
 			{ 'name' : 'btn_bg_color', 'value' : $('#colorBgSelector').val() },
 		];
 		cbsb_update_settings(colors);
+	});
+
+	$('#cbsb-content-reset').click( function() {
+		var data = {
+			'action'         : 'cbsb_content_reset',
+		}
+		$.post( ajaxurl, data, function( response ) {
+			cbsb_toast( response.message, response.status, 5 );
+			if ( response.reload ) {
+				window.setTimeout( function() {
+					window.location.reload(true);
+				}, 1000 );
+			}
+		} );
 	})
 
 	$('#endorse-us').click(function() {
@@ -231,6 +246,26 @@ jQuery( document ).ready( function( $ ) {
 				$('#multi-account').show();
 			}
 
+			if ( response.reload ) {
+				window.setTimeout( function() {
+					window.location.reload();
+				}, 1000 );
+			}
+		} );
+	} );
+
+	$( '#cbsb-content-form input' ).change( function() {
+		var data = {
+			'action'  : 'cbsb_update_copy',
+			'content' : {},
+		}
+
+		$( '#cbsb-content-form input' ).each( function() {
+			data[$(this).attr('name')] = $(this).val();
+		} );
+
+		$.post( ajaxurl, data, function( response ) {
+			cbsb_toast( response.message, response.status, 5 );
 			if ( response.reload ) {
 				window.setTimeout( function() {
 					window.location.reload();

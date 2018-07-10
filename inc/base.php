@@ -1,5 +1,11 @@
 <?php
 
+
+function cbsb_load_textdomain() {
+	load_plugin_textdomain( 'calendar-booking', false, 'calendar-booking/languages/' );
+}
+add_action( 'plugins_loaded', 'cbsb_load_textdomain' );
+
 function cbsb_url_string_to_id( $services ) {
 	$return = array();
 	$service_map = get_option( 'cbsb_service_map' );
@@ -124,3 +130,37 @@ function cbsb_active_subscription( $wp_data ) {
 	return $wp_data;
 }
 add_filter( 'cbsb_react_fe', 'cbsb_active_subscription', 10, 1 );
+
+function cbsb_copy_transfer( $wp_data ) {
+	$wp_data['copy'] = cbsb_get_copy();
+	return $wp_data;
+}
+add_filter( 'cbsb_react_fe', 'cbsb_copy_transfer', 10, 1 );
+
+function cbsb_array_merge_recursive_simple() {
+
+    if (func_num_args() < 2) {
+        trigger_error(__FUNCTION__ .' needs two or more array arguments', E_USER_WARNING);
+        return;
+    }
+    $arrays = func_get_args();
+    $merged = array();
+    while ($arrays) {
+        $array = array_shift($arrays);
+        if (!is_array($array)) {
+            trigger_error(__FUNCTION__ .' encountered a non array argument', E_USER_WARNING);
+            return;
+        }
+        if (!$array)
+            continue;
+        foreach ($array as $key => $value)
+            if (is_string($key))
+                if (is_array($value) && array_key_exists($key, $merged) && is_array($merged[$key]))
+                    $merged[$key] = call_user_func(__FUNCTION__, $merged[$key], $value);
+                else
+                    $merged[$key] = $value;
+            else
+                $merged[] = $value;
+    }
+    return $merged;
+}

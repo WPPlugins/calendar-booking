@@ -4,9 +4,9 @@ class StartBooking_Hours_Widget extends WP_Widget {
 
 	function __construct() {
 		$widget_ops = array( 
-			'description' => 'StartBooking Location Hours',
+			'description' => __( 'Start Booking Location Hours', 'calendar-booking' ),
 		);
-		parent::__construct( false, 'StartBooking Location Hours', $widget_ops );
+		parent::__construct( false, __( 'Start Booking Location Hours', 'calendar-booking' ), $widget_ops );
 	}
 
 	function widget( $args, $instance ) {
@@ -24,7 +24,7 @@ class StartBooking_Hours_Widget extends WP_Widget {
 				if ( 'open' == $hour->day_type ) {
 					echo date('g:ia', strtotime( $hour->open_time ) ) . ' - ' . date('g:ia', strtotime( $hour->close_time ) );
 				} else {
-					echo 'Closed';
+					_e( 'Closed', 'calendar-booking' );
 				}
 				echo '</div>';
 			}
@@ -36,10 +36,10 @@ class StartBooking_Hours_Widget extends WP_Widget {
 		$title = ( isset( $instance['title'] ) ) ? $instance['title'] : null;
 		?>
 		<p>
-			<label for="<?php echo $this->get_field_name( 'title' ); ?>">Title:</label>
+			<label for="<?php echo $this->get_field_name( 'title' ); ?>"><?php _e( 'Title', 'calendar-booking' ); ?>:</label>
 			<input class="widefat" id="<?php echo $this->get_field_id( 'title' ); ?>" name="<?php echo $this->get_field_name( 'title' ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>" />
 		</p>
-		<p>Location hours are loaded from your account profile at StartBooking.com. <a href="#">Manage Hours</a></p>
+		<p><?php _e( 'Location hours are loaded from your account profile at StartBooking.com.', 'calendar-booking' ); ?> <a href="<?php esc_attr_e( CBSB_APP_URL . 'account' ); ?>"><?php _e( 'Manage Hours', 'calendar-booking' ); ?></a></p>
 		<?php
 	}
 }
@@ -48,9 +48,9 @@ class StartBooking_Address_Widget extends WP_Widget {
 
 	function __construct() {
 		$widget_ops = array(
-			'description' => 'StartBooking Location Address',
+			'description' => __( 'Start Booking Location Address', 'calendar-booking' ),
 		);
-		parent::__construct( false, 'StartBooking Location Address', $widget_ops );
+		parent::__construct( false, __( 'Start Booking Location Address', 'calendar-booking' ), $widget_ops );
 	}
 
 	function widget( $args, $instance ) {
@@ -97,39 +97,39 @@ class StartBooking_Address_Widget extends WP_Widget {
 
 		?>
 		<p>
-			<label for="<?php echo $this->get_field_name( 'title' ); ?>">Title:</label>
+			<label for="<?php echo $this->get_field_name( 'title' ); ?>"><?php _e( 'Title', 'calendar-booking' ); ?>:</label>
 			<input class="widefat" id="<?php echo $this->get_field_id( 'title' ); ?>" name="<?php echo $this->get_field_name( 'title' ); ?>" type="text" value="<?php echo esc_attr( $instance['title'] ); ?>" />
 		</p>
 
 		<p>
-			<label for="<?php echo $this->get_field_name( 'type' ); ?>">Map Type:</label>
+			<label for="<?php echo $this->get_field_name( 'type' ); ?>"><?php _e( 'Map Type', 'calendar-booking' ); ?>:</label>
 			<select name="<?php echo $this->get_field_name( 'type' ); ?>">
-				<option value="roadmap" <?php selected( 'roadmap', $instance['type'], true ); ?>>Road Map</option>
-				<option value="satellite" <?php selected( 'satellite', $instance['type'], true ); ?>>Satellite</option>
+				<option value="roadmap" <?php selected( 'roadmap', $instance['type'], true ); ?>><?php _e( 'Road Map', 'calendar-booking' ); ?></option>
+				<option value="satellite" <?php selected( 'satellite', $instance['type'], true ); ?>><?php _e( 'Satellite', 'calendar-booking' ); ?></option>
 			</select>
 		</p>
 
 		<p>
-			<label for="<?php echo $this->get_field_name( 'zoom' ); ?>">Map Zoom:</label>
+			<label for="<?php echo $this->get_field_name( 'zoom' ); ?>"><?php _e( 'Map Zoom', 'calendar-booking' ); ?>:</label>
 			<select name="<?php echo $this->get_field_name( 'zoom' ); ?>">
-				<option value="0" <?php selected( '0', $instance['zoom'], true ); ?>>No Zoom</option>
-				<option value="1" <?php selected( '1', $instance['zoom'], true ); ?>>Level 1</option>
-				<option value="2" <?php selected( '2', $instance['zoom'], true ); ?>>Level 2</option>
-				<option value="3" <?php selected( '3', $instance['zoom'], true ); ?>>Level 3</option>
-				<option value="4" <?php selected( '4', $instance['zoom'], true ); ?>>Level 4</option>
+				<option value="0" <?php selected( '0', $instance['zoom'], true ); ?>><?php _e( 'No Zoom', 'calendar-booking' ); ?></option>
+				<option value="1" <?php selected( '1', $instance['zoom'], true ); ?>><?php _e( 'Level 1', 'calendar-booking' ); ?></option>
+				<option value="2" <?php selected( '2', $instance['zoom'], true ); ?>><?php _e( 'Level 2', 'calendar-booking' ); ?></option>
+				<option value="3" <?php selected( '3', $instance['zoom'], true ); ?>><?php _e( 'Level 3', 'calendar-booking' ); ?></option>
+				<option value="4" <?php selected( '4', $instance['zoom'], true ); ?>><?php _e( 'Level 4', 'calendar-booking' ); ?></option>
 			</select>
 		</p>
 
 		<p>
-			<label for="<?php echo $this->get_field_name( 'marker' ); ?>">Marker Color:</label>
+			<label for="<?php echo $this->get_field_name( 'marker' ); ?>"><?php _e( 'Marker Color', 'calendar-booking' ); ?>:</label>
 			<select name="<?php echo $this->get_field_name( 'marker' ); ?>">
-				<option value="red" <?php selected( 'red', $instance['marker'], true ); ?>>Red</option>
-				<option value="blue" <?php selected( 'blue', $instance['marker'], true ); ?>>Blue</option>
-				<option value="green" <?php selected( 'green', $instance['marker'], true ); ?>>Green</option>
+				<option value="red" <?php selected( 'red', $instance['marker'], true ); ?>><?php _e( 'Red', 'calendar-booking' ); ?></option>
+				<option value="blue" <?php selected( 'blue', $instance['marker'], true ); ?>><?php _e( 'Blue', 'calendar-booking' ); ?></option>
+				<option value="green" <?php selected( 'green', $instance['marker'], true ); ?>><?php _e( 'Green', 'calendar-booking' ); ?></option>
 			</select>
 		</p>
 
-		<p>Location address is loaded from your account profile at StartBooking.com. <a href="#">Update Address</a></p>
+		<p><?php _e( 'Location address is loaded from your account profile at StartBooking.com.', 'calendar-booking' ); ?> <a href="<?php esc_attr_e( CBSB_APP_URL . 'account' ); ?>"><?php _e( 'Update Address', 'calendar-booking' ); ?></a></p>
 		<?php
 	}
 }

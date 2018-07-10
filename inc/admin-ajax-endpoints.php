@@ -238,12 +238,29 @@ function cbsb_update_booking_page() {
 }
 add_action( 'wp_ajax_cbsb_update_booking_page', 'cbsb_update_booking_page' );
 
+function cbsb_content_reset() {
+	if ( delete_option( 'cbsb_custom_copy' ) ) {
+		$response = array(
+			'status'   => 'success',
+			'message'  => 'Successfully reset content.',
+			'reload'   => true,
+			'callback' => 'cbsb_reset_content',
+		);
+	} else {
+		$response = array(
+			'status' => 'error',
+			'message' => 'Unable to reset content.'
+		);
+	}
+	wp_send_json( $response );
+}
+add_action( 'wp_ajax_cbsb_content_reset', 'cbsb_content_reset' );
+
 function cbsb_disconnect() {
 	if ( isset( $_POST['confirm_disconnect'] ) && 'true' == $_POST['confirm_disconnect'] ) {
 		global $cbsb;
 		$cbsb->clear_transients();
 		if ( delete_option( 'cbsb_connection' ) ) {
-
 			$response = array(
 				'status'  => 'success',
 				'message' => 'Successfully disconnected.',
@@ -259,3 +276,43 @@ function cbsb_disconnect() {
 	}
 }
 add_action( 'wp_ajax_cbsb_disconnect', 'cbsb_disconnect' );
+
+function cbsb_array_filter_recursive( array $array, callable $callback = null ) {
+    $array = is_callable( $callback ) ? array_filter( $array, $callback ) : array_filter( $array );
+    foreach ( $array as &$value ) {
+        if ( is_array( $value ) ) {
+            $value = call_user_func( __FUNCTION__, $value, $callback );
+        }
+    }
+    return array_filter( $array );
+}
+
+function cbsb_update_copy() {
+	$copy = cbsb_get_default_copy();
+	if ( isset( $_POST['content'] ) && is_array( $_POST['content'] ) ) {
+		$custom_copy = cbsb_array_filter_recursive( $_POST['content'] );
+		$custom_copy = cbsb_array_merge_recursive_simple( cbsb_get_custom_copy(), $custom_copy );
+		$custom_copy = array_intersect_key( $custom_copy, $copy );
+		foreach ( $custom_copy as $key => $content ) {
+			$custom_copy[ $key ] = array_intersect_key( array_filter( $custom_copy[ $key ] ), $copy[ $key ] );
+		}
+		if ( update_option( 'cbsb_custom_copy', $custom_copy ) ) {
+			$response = array(
+				'status' => 'success',
+				'message' => 'Content updated.'
+			);
+		} else {
+			$response = array(
+				'status' => 'error',
+				'message' => 'Unable to update content.'
+			);
+		}
+	} else {
+		$response = array(
+			'status' => 'error',
+			'message' => 'Invalid content.'
+		);
+	}
+	wp_send_json( $response );
+}
+add_action( 'wp_ajax_cbsb_update_copy', 'cbsb_update_copy' );
