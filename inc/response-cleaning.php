@@ -66,6 +66,9 @@ function cbsb_clean_openings( $openings ) {
 			$openings->bookable_appointments = array_values( $clean_appointments );
 			$openings->count = count( $openings->bookable_appointments );
 			return $openings;
+		} else {
+			$openings->bookable_appointments = [];
+			return $openings;
 		}
 	}
 }

@@ -156,12 +156,19 @@ add_action( 'wp_ajax_nopriv_cbsb_get_services', 'cbsb_get_services' );
 function cbsb_get_openings() {
 	$response = array( 'data' => null );
 	if ( isset( $_POST['date'] ) && isset( $_POST['services'] ) && is_array( $_POST['services'] ) ) {
-		$params = array(
-			'date' => date_format( date_create( $_POST['date'] ), "Y-m-d" ),
-			'services' => array_map( 'esc_attr', $_POST['services']) ,
-		);
-		global $cbsb;
-		$response = $cbsb->get( 'openings', $params, false );
+		$settings = cbsb_current_settings();
+		if ( $settings['booking_window'] && (strtotime( $_POST['date'] ) > time() + $settings['booking_window'])) {
+			$response['data']['status'] = 'success';
+			$response['data']['bookable_appointments'] = [];
+			$response['data']['info'][] = 'Appointment selected too far in future.';
+		} else {
+			$params = array(
+				'date' => date_format( date_create( $_POST['date'] ), "Y-m-d" ),
+				'services' => array_map( 'esc_attr', $_POST['services']) ,
+			);
+			global $cbsb;
+			$response = $cbsb->get( 'openings', $params, false );
+		}
 	}
 	wp_send_json( $response['data'] );
 }

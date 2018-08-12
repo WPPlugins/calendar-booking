@@ -64,8 +64,14 @@ function cbsb_get_default_copy() {
 				'services' => __( 'services', 'calendar-booking' ),
 			)
 		),
+		'progress' => array(
+			'services'    => __( 'Services', 'calendar-booking' ),
+			'appointment' => __( 'Appointment', 'calendar-booking' ),
+			'details'     => __( 'Details', 'calendar-booking' ),
+			'booked'      => __( 'Booked', 'calendar-booking' ),
+		),
 	);
-	return $copy;
+	return cbsb_additional_step_content( $copy );
 }
 
 function cbsb_get_custom_copy() {
@@ -76,5 +82,17 @@ function cbsb_get_copy() {
 	$default_copy = cbsb_get_default_copy();
 	$custom_copy = cbsb_get_custom_copy();
 	$copy = cbsb_array_merge_recursive_simple( $default_copy, $custom_copy );
+	return $copy;
+}
+
+function cbsb_additional_step_content( $copy ) {
+	$copy['hooks'] = array();
+	$locations = array( 'outside_before', 'inside_before', 'inside_after', 'outside_after' );
+	$steps = array( 'services', 'service_types', 'appointment', 'details', 'thanks', 'loader' );
+	foreach ( $steps as $step ) {
+		foreach ( $locations as $location ) {
+			$copy['hooks'][$step . '_' . $location] = apply_filters( 'cbsb_' . $step . '_' . $location, '' );
+		}
+	}
 	return $copy;
 }

@@ -388,9 +388,18 @@ $current_settings = cbsb_current_settings();
 
 				<div class="panel-body">
 					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Show Progress', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><input id="show-progress" type="checkbox" name="show-progress" <?php checked( $current_settings['show_progress'], 'true', true ); ?>/> <?php _e( 'Show progress of booking flow above the booking steps.', 'calendar-booking' ); ?></p>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
 						<label for="name" class="col-md-2 control-label"><?php _e( 'Endorse Us', 'calendar-booking' ); ?></label>
 						<div class="col-md-10">
-							<p class="tip"><input id="endorse-us" type="checkbox" name="booking-title" <?php checked( $current_settings['endorse_us'], 'true', true ); ?>/> <?php _e( 'Display a small powered by Start Booking at the end of checkout to help spread the word.', 'calendar-booking' ); ?></p>
+							<p class="tip"><input id="endorse-us" type="checkbox" name="endorse-us" <?php checked( $current_settings['endorse_us'], 'true', true ); ?>/> <?php _e( 'Display a small powered by Start Booking at the end of checkout to help spread the word.', 'calendar-booking' ); ?></p>
 						</div>
 					</div>
 				</div>
@@ -399,7 +408,26 @@ $current_settings = cbsb_current_settings();
 					<div class="form-group">
 						<label for="name" class="col-md-2 control-label"><?php _e( 'Additional Data', 'calendar-booking' ); ?></label>
 						<div class="col-md-10">
-							<p class="tip"><input id="additional-data" type="checkbox" name="booking-title" <?php checked( $current_settings['allow_data_collection'], 'true', true ); ?>/> <?php _e( 'Empower the Start Booking team to make data driven decisions by sharing basic information with us. This does not contain any confidential or sensitive information.', 'calendar-booking' ); ?></p>
+							<p class="tip"><input id="additional-data" type="checkbox" name="additional-data" <?php checked( $current_settings['allow_data_collection'], 'true', true ); ?>/> <?php _e( 'Empower the Start Booking team to make data driven decisions by sharing basic information with us. This does not contain any confidential or sensitive information.', 'calendar-booking' ); ?></p>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Booking Window', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><?php _e( 'Set a limit for how far in advance a customer can book an appointment.', 'calendar-booking' ); ?></p>
+							<select name="booking-window" id="booking-window">
+								<option value="0" <?php selected( $current_settings['booking_window'], 0 ); ?>>No Limit</option>
+								<option value="<?php echo MONTH_IN_SECONDS; ?>" <?php selected( $current_settings['booking_window'], MONTH_IN_SECONDS ); ?>>
+									1 <?php _e( 'Month', 'calendar-booking' ); ?>
+								</option>
+								<option value="<?php echo MONTH_IN_SECONDS * 2; ?>" <?php selected( $current_settings['booking_window'], MONTH_IN_SECONDS * 2 ); ?>>2 <?php _e( 'Months', 'calendar-booking' ); ?></option>
+								<option value="<?php echo MONTH_IN_SECONDS * 3; ?>" <?php selected( $current_settings['booking_window'], MONTH_IN_SECONDS * 3 ); ?>>3 <?php _e( 'Months', 'calendar-booking' ); ?></option>
+								<option value="<?php echo MONTH_IN_SECONDS * 6; ?>" <?php selected( $current_settings['booking_window'], MONTH_IN_SECONDS * 6 ); ?>>6 <?php _e( 'Months', 'calendar-booking' ); ?></option>
+								<option value="<?php echo YEAR_IN_SECONDS; ?>" <?php selected( $current_settings['booking_window'], YEAR_IN_SECONDS ); ?>>1 <?php _e( 'Year', 'calendar-booking' ); ?></option>
+							</select>
 						</div>
 					</div>
 				</div>

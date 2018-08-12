@@ -99,12 +99,14 @@ function cbsb_current_settings() {
 		'btn_bg_color'                  => '000',
 		'btn_txt_color'                 => 'fff',
 		'endorse_us'                    => 'false',
+		'show_progress'                 => 'true',
 		'allow_data_collection'         => 'false',
 		'is_connected'                  => ( get_option( 'cbsb_connection' ) ) ? 'true' : 'false',
 		'disable_booking'               => 'false',
 		'expedited_single_service'      => 'true',
 		'expedited_single_service_type' => 'true',
 		'expedited_qty_services'        => 'true',
+		'booking_window'                => 0,
 	);
 
 	$current_settings = get_option( 'start_booking_settings' );
@@ -163,4 +165,12 @@ function cbsb_array_merge_recursive_simple() {
                 $merged[] = $value;
     }
     return $merged;
+}
+function cbsb_get_brightness($hex) {
+	$hex = str_replace('#', '', $hex);
+	$c_r = hexdec(substr($hex, 0, 2));
+	$c_g = hexdec(substr($hex, 2, 2));
+	$c_b = hexdec(substr($hex, 4, 2));
+
+	return (($c_r * 299) + ($c_g * 587) + ($c_b * 114)) / 1000;
 }

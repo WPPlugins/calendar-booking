@@ -112,6 +112,11 @@ jQuery( document ).ready( function( $ ) {
 		}
 	});
 
+	$('#booking-window').change(function () {
+		var booking_window = $('#booking-window').val();
+		cbsb_update_setting( 'booking_window', booking_window );
+	});
+
 
 	$('#save_colors').click( function() {
 		var colors = [
@@ -134,6 +139,10 @@ jQuery( document ).ready( function( $ ) {
 			}
 		} );
 	})
+
+	$('#show-progress').click(function() {
+		cbsb_update_setting( 'show_progress', $(this).is(':checked') );
+	});
 
 	$('#endorse-us').click(function() {
 		cbsb_update_setting( 'endorse_us', $(this).is(':checked') );
