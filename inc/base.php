@@ -40,20 +40,18 @@ function cbsb_add_services( $wp_data ) {
 	if ( isset( $_GET['add_service'] ) ) {
 		$wp_data['initialState']->services = array();
 		if( ! is_array( $_GET['add_service'] ) ) { $_GET['add_service'] = array( $_GET['add_service'] ); }
-		$_GET['add_service'] = cbsb_url_string_to_id( $_GET['add_service'] );
-		$wp_data['initialState']->services = array_map( 'intval', $_GET['add_service'] );
+		$wp_data['initialState']->services = array_map( 'esc_html', $_GET['add_service'] );
 
-		$service_details = $cbsb->get( 'services' );
+		$service_details = $cbsb->get( 'services', null, false );
 		if ( 'success' == $service_details['status'] && isset( $service_details['data'] ) ) {
 			$wp_data['initialState']->service_types = $service_details['data']->service_types;
-			$wp_data['initialState']->available_services = $service_details['data']->available_services;
 			$wp_data['initialState']->service_names = array();
 			$wp_data['initialState']->total_duration = 0;
-			foreach ( $service_details['data']->available_services as $service ) {
-				//this id is in the add_service array then add to total duration / service names
-				if ( in_array( $service['id'], $wp_data['initialState']->services ) ) {
-					$wp_data['initialState']->total_duration += $service['duration'];
-					$wp_data['initialState']->service_names[] = $service['name'];
+			foreach ( $service_details['data']->all_services as $service ) {
+				if ( in_array( $service->uid, $wp_data['initialState']->services ) ) {
+					$wp_data['initialState']->total_duration += $service->duration;
+					$wp_data['initialState']->service_names[] = $service->name;
+					$wp_data['initialState']->default_cart[] = $service;
 				}
 			}
 			$wp_data['initialState']->step = 2;
