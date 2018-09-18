@@ -40,6 +40,11 @@ function cbsb_sc_flow() {
 			</svg>
 			<br/>
 			<p><small>Loading the booking application...</small></p>
+			<noscript>
+			For online booking to function it is necessary to enable JavaScript.
+			Here are the <a href="https://www.enable-javascript.com/" target="_blank">
+			instructions how to enable JavaScript in your web browser</a>.
+			</noscript>
 		</div>
 	</div>';
 	return $markup;

@@ -102,7 +102,6 @@ function cbsb_process_appointment() {
 			'requested_time'         => (string) $service_appointment->duration,
 			'customer_url_string'    => $cust_uid,
 			'service_url_strings'    => array( $service_appointment->service_url_string ),
-			'selected_room'          => (string) $service_appointment->room_url_string,
 			'date'                   => date_format( date_create( $service_appointment->start_time ), "Y-m-d" ),
 			'appointment_start_time' => date_format( date_create( $service_appointment->start_time ), "Y-m-d H:i:00" ),
 			'selected_user'          => (string) $service_appointment->user_url_string,
@@ -159,7 +158,7 @@ function cbsb_get_openings() {
 		$settings = cbsb_current_settings();
 		if ( $settings['booking_window'] && (strtotime( $_POST['date'] ) > time() + $settings['booking_window'])) {
 			$response['data']['status'] = 'success';
-			$response['data']['bookable_appointments'] = [];
+			$response['data']['bookable_appointments'] = array();
 			$response['data']['info'][] = 'Appointment selected too far in future.';
 		} else {
 			$params = array(
