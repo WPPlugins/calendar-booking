@@ -278,7 +278,8 @@ function cbsb_get_calendar() {
 		$args['range_end'] = date( 'Y-m-d',  strtotime( implode( ' ', $range_end_parts_limit ) ) );
 	}
 
-	if ( ! isset( $_POST['range_end'] ) && ! isset( $_POST['range_end'] ) ) {
+	if ( ! isset( $_POST['range_start'] ) && ! isset( $_POST['range_end'] ) ||
+		'' == $_POST['range_start'] && '' == $_POST['range_end'] ) {
 		$args['range_start'] = date( 'Y-m-d', time() );
 		$args['range_end'] = date( 'Y-m-d', time() + WEEK_IN_SECONDS );
 	}

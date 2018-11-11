@@ -60,7 +60,7 @@ function cbsb_clean_account_details( $details ) {
 		$initial_subscription = $details->billing->subscriptions[0]->plan;
 		if ( strpos( strtolower( $initial_subscription ), 'business' ) !== false ) {
 			$plan = 'business';
-		} else if ( strtolower( strpos( $initial_subscription ), 'business' ) !== false ) {
+		} else if ( strpos( strtolower( $initial_subscription ), 'individual' ) !== false ) {
 			$plan = 'individual';
 		} else {
 			$plan = 'free';
