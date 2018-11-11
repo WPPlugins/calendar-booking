@@ -1,6 +1,5 @@
 <?php
 
-
 function cbsb_load_textdomain() {
 	load_plugin_textdomain( 'calendar-booking', false, 'calendar-booking/languages/' );
 }
@@ -105,6 +104,12 @@ function cbsb_current_settings() {
 		'expedited_single_service_type' => 'true',
 		'expedited_qty_services'        => 'true',
 		'booking_window'                => 0,
+		'default_class_view'            => 'list',
+		'show_sold_out_classes'         => 'true',
+		'show_room_details'             => 'true',
+		'show_remaining_availability'   => 'true',
+		'class_destination'             => '',
+		'service_destination'           => ''
 	);
 
 	$current_settings = get_option( 'start_booking_settings' );
@@ -164,6 +169,7 @@ function cbsb_array_merge_recursive_simple() {
     }
     return $merged;
 }
+
 function cbsb_get_brightness($hex) {
 	$hex = str_replace('#', '', $hex);
 	$c_r = hexdec(substr($hex, 0, 2));
@@ -171,4 +177,80 @@ function cbsb_get_brightness($hex) {
 	$c_b = hexdec(substr($hex, 4, 2));
 
 	return (($c_r * 299) + ($c_g * 587) + ($c_b * 114)) / 1000;
+}
+
+function cbsb_set_groups( $wp_data ) {
+	global $cbsb;
+	$groups = $cbsb->get( 'classes' );
+	if ( 'success' == $groups['status'] && isset( $groups['data'] ) ) {
+		$wp_data['groups'] = $groups['data'];
+	}
+	return $wp_data;
+}
+add_filter( 'cbsb_react_fe', 'cbsb_set_groups', 10, 1 );
+
+function cbsb_set_users( $wp_data ) {
+	global $cbsb;
+	$users = $cbsb->get( 'users' );
+	if ( 'success' == $users['status'] && isset( $users['data'] ) ) {
+		$wp_data['users'] = $users['data'];
+	}
+	return $wp_data;
+}
+add_filter( 'cbsb_react_fe', 'cbsb_set_users', 10, 1 );
+
+function cbsb_get_plan() {
+	global $cbsb;
+	$account_details = $cbsb->get( 'account/details' );
+	if ( isset( $account_details['data'] ) && property_exists( $account_details['data'], 'plan' ) ) {
+		$plan = $account_details['data']->plan;
+	} else {
+		$plan = 'free';
+	}
+	return $plan;
+}
+
+function cdsb_get_application_loader() {
+	return '
+	<div class="sb-loader">
+		<svg width="120" height="30" viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg" fill="#000000">
+			<circle cx="15" cy="15" r="15">
+				<animate attributeName="r" from="15" to="15"
+						 begin="0s" dur="0.8s"
+						 values="15;9;15" calcMode="linear"
+						 repeatCount="indefinite" />
+				<animate attributeName="fill-opacity" from="1" to="1"
+						 begin="0s" dur="0.8s"
+						 values="1;.5;1" calcMode="linear"
+						 repeatCount="indefinite" />
+			</circle>
+			<circle cx="60" cy="15" r="9" fill-opacity="0.3">
+				<animate attributeName="r" from="9" to="9"
+						 begin="0s" dur="0.8s"
+						 values="9;15;9" calcMode="linear"
+						 repeatCount="indefinite" />
+				<animate attributeName="fill-opacity" from="0.5" to="0.5"
+						 begin="0s" dur="0.8s"
+						 values=".5;1;.5" calcMode="linear"
+						 repeatCount="indefinite" />
+			</circle>
+			<circle cx="105" cy="15" r="15">
+				<animate attributeName="r" from="15" to="15"
+						 begin="0s" dur="0.8s"
+						 values="15;9;15" calcMode="linear"
+						 repeatCount="indefinite" />
+				<animate attributeName="fill-opacity" from="1" to="1"
+						 begin="0s" dur="0.8s"
+						 values="1;.5;1" calcMode="linear"
+						 repeatCount="indefinite" />
+			</circle>
+		</svg>
+		<br/>
+		<p><small>Loading the booking application...</small></p>
+		<noscript>
+            For online booking to function it is necessary to enable JavaScript.
+            Here are the <a href="https://www.enable-javascript.com/" target="_blank">
+            instructions how to enable JavaScript in your web browser</a>.
+        </noscript>
+	</div>';
 }

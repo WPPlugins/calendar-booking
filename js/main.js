@@ -50,6 +50,12 @@ jQuery( document ).ready( function( $ ) {
 		} );
 	}
 
+	function cbsb_valid_url(str) {
+		var a  = document.createElement('a');
+		a.href = str;
+		return (a.host);
+	}
+
 	$('#colorBgSelector').ColorPicker({
 		color: '#000000',
 		onShow: function (colpkr) {
@@ -94,6 +100,24 @@ jQuery( document ).ready( function( $ ) {
 		}
 	});
 
+	$('#class-thank-you-destination').blur( function() {
+		var destination = $( '#class-thank-you-destination' ).val();
+		if ( cbsb_valid_url( destination ) ) {
+			cbsb_update_setting( 'class_destination', destination );
+		} else {
+			cbsb_toast( 'Invalid Class Destination URL', 'error', 5 );
+		}
+	});
+
+	$('#service-thank-you-destination').blur( function() {
+		var destination = $( '#service-thank-you-destination' ).val();
+		if ( cbsb_valid_url( destination ) ) {
+			cbsb_update_setting( 'service_destination', destination );
+		} else {
+			cbsb_toast( 'Invalid Service Destination URL', 'error', 5 );
+		}
+	});
+
 	$('#booking-page-select').change(function () {
 		var booking_page_id = $('#booking-page-select').val();
 		var data = {
@@ -117,6 +141,10 @@ jQuery( document ).ready( function( $ ) {
 		cbsb_update_setting( 'booking_window', booking_window );
 	});
 
+	$('#default-class-view').change(function () {
+		var booking_window = $('#default-class-view').val();
+		cbsb_update_setting( 'default_class_view', booking_window );
+	});
 
 	$('#save_colors').click( function() {
 		var colors = [
@@ -142,6 +170,18 @@ jQuery( document ).ready( function( $ ) {
 
 	$('#show-progress').click(function() {
 		cbsb_update_setting( 'show_progress', $(this).is(':checked') );
+	});
+
+	$('#show-sold-out-classes').click(function() {
+		cbsb_update_setting( 'show_sold_out_classes', $(this).is(':checked') );
+	});
+
+	$('#show-room-details').click(function() {
+		cbsb_update_setting( 'show_room_details', $(this).is(':checked') );
+	});
+
+	$('#show-remaining-availability').click(function() {
+		cbsb_update_setting( 'show_remaining_availability', $(this).is(':checked') );
 	});
 
 	$('#endorse-us').click(function() {

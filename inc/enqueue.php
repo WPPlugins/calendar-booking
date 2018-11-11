@@ -16,11 +16,20 @@ function cbsb_admin_main_js() {
 add_action( 'admin_init', 'cbsb_admin_main_js' );
 
 function cbsb_fe_script() {
-	
-	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.24f78ef0.js' );
+
+	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.7d24ce79.js' );
 	
 	$initial_state =  new stdClass();
 	$initial_state->step = 1;
+
+	$settings = cbsb_current_settings();
+
+	$initial_classes_state = new stdClass();
+	$initial_classes_state->groupFilter = new stdClass();
+	$initial_classes_state->cart = new stdClass();
+	$initial_classes_state->customers = array();
+	$initial_classes_state->step = ( $settings['default_class_view'] == 'list' ) ? 1 : 2;
+
 	$wp_data = array(
 		'baseUrl'      => admin_url( 'admin-ajax.php' ),
 		'endPoints'    => array(
@@ -29,8 +38,9 @@ function cbsb_fe_script() {
 			'getServiceDates'       => 'cbsb_get_service_dates',
 			'getAvailabilityByDate' => 'cbsb_get_availablility_by_date',
 		),
-		'initialState' => $initial_state,
-		'settings'     => cbsb_current_settings(),
+		'initialState'        => $initial_state,
+		'initialClassesState' => $initial_classes_state,
+		'settings'     => $settings,
 		'mixpanelKey'  => 'eb7a78544eed4e6a20e481834df14d18',
 	);
 
@@ -41,8 +51,8 @@ function cbsb_fe_script() {
 }
 
 function cbsb_fe_styles() {
-
-	wp_enqueue_style( 'start-booking-react', CBSB_BASE_URL . 'css/main.f02d7363.css' );
+	
+	wp_enqueue_style( 'start-booking-react', CBSB_BASE_URL . 'css/main.82da4d21.css' );
 
 	wp_enqueue_style( 'startbooking-flow', CBSB_BASE_URL . 'css/booking-flow-layout.css' );
 	$settings = cbsb_current_settings();
@@ -55,14 +65,24 @@ function cbsb_fe_styles() {
 	echo '<style type="text/css">
 		#startbooking-flow .DayPicker-Day--today{
 			color: #' . $settings['btn_bg_color'] . ';
+			background-color:#fcf8e3;
 		}
 		#startbooking-flow .DayPicker-Day--selected{
 			color: ' . $default_text . ';
 		}
 		#startbooking-flow .DayPicker-Day--selected,
-		#startbooking-flow .sb-button-wrap .sb-primary-action button {
+		#startbooking-flow .sb-button-wrap .sb-primary-action button,
+		#startbooking-flow button.sb-styled-button,
+		.sb-primary-action button {
 		    background-color: #' . $settings['btn_bg_color'] . ';
 		    color: #' . $settings['btn_txt_color'] . ';
+		    border: 0px;
+		}
+		#startbooking-flow .DayPicker-Day--selected:hover,
+		#startbooking-flow .sb-button-wrap .sb-primary-action button:hover,
+		#startbooking-flow button.sb-styled-button:hover,
+		.sb-primary-action button:hover{
+			opacity: .75;
 		}
 		#startbooking-flow .rc-steps-item-finish .rc-steps-item-icon {
 			border-color: #' . $settings['btn_bg_color'] . ';

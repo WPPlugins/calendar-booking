@@ -55,6 +55,23 @@ function cbsb_clean_customer_validate( $customer ) {
 }
 add_filter( 'cbsb_clean_data_customer/validate', 'cbsb_clean_customer_validate' );
 
+function cbsb_clean_account_details( $details ) {
+	if ( property_exists( $details, 'billing' ) && property_exists( $details->billing, 'subscriptions' ) ) {
+		$initial_subscription = $details->billing->subscriptions[0]->plan;
+		if ( strpos( strtolower( $initial_subscription ), 'business' ) !== false ) {
+			$plan = 'business';
+		} else if ( strtolower( strpos( $initial_subscription ), 'business' ) !== false ) {
+			$plan = 'individual';
+		} else {
+			$plan = 'free';
+		}
+		$details->plan = $plan;
+		unset( $details->billing );
+	}
+	return $details;
+}
+add_filter( 'cbsb_clean_data_account/details', 'cbsb_clean_account_details' );
+
 function cbsb_clean_openings( $openings ) {
 	if ( is_object( $openings ) ) {
 		if ( $openings->status == 'success' ) {
@@ -78,6 +95,80 @@ function cbsb_clean_customer_create( $customer ) {
 	return $customer;
 }
 add_filter( 'cbsb_clean_data_customer/create', 'cbsb_clean_customer_create' );
+
+function cbsb_clean_users( $users ) {
+	$clean_users = array();
+	foreach ($users as $user) {
+		$clean_users[ $user->url_string ] = new stdClass();
+		$clean_users[ $user->url_string ]->fullname = $user->fullname;
+		$clean_users[ $user->url_string ]->url_string = $user->url_string;
+	}
+	return array_values( $clean_users );
+}
+add_filter( 'cbsb_clean_data_users', 'cbsb_clean_users' );
+
+function cbsb_clean_calendar( $calendar ) {
+	$settings = cbsb_current_settings();
+	$clean_calendar = array();
+	if ( is_object( $calendar ) ) {
+		if ( $calendar->message == 'Success' ) {
+			$clean_classes = array();
+			foreach ( $calendar->data as $class ) {
+				$conditions = array(
+					( true == $class->schedule_online ),
+					( false == $class->cancelled ),
+					( ! ( 'false' == $settings['show_remaining_availability'] && $class->meta->customers->available == 0 ) )
+				);
+
+				if ( in_array( false, $conditions ) ) {
+					continue;
+				}
+
+				$duration = ( strtotime( $class->end ) - strtotime( $class->start ) ) / 60;
+				$clean_class = array(
+					'title'                 => $class->title,
+					'start'                 => $class->start,
+					'end'                   => $class->end,
+					'duration'              => $duration,
+					'is_all_day'            => $class->meta->is_all_day,
+					'schedule_url_string'   => $class->schedule_url_string,
+					'occurrence'            => $class->occurrence,
+					'name'                  => $class->title,
+					'price'                 => $class->meta->price,
+					'class'                 => $class->meta->class,
+					'user'                  => $class->meta->user,
+					'room'                  => $class->meta->room,
+					'availability'          => $class->meta->customers,
+				);
+				$clean_classes[ strtotime( $class->start ) ] = $clean_class;
+			}
+			ksort( $clean_classes );
+			return array_values( $clean_classes );
+		}
+	}
+	return array();
+}
+add_filter( 'cbsb_clean_data_calendar', 'cbsb_clean_calendar' );
+
+function cbsb_clean_groups( $groups ) {
+	if ( is_object( $groups ) ) {
+		if ( $groups->message == 'Success' ) {
+			$clean_groups = array();
+			foreach ( $groups->data as $group ) {
+				$clean_group = array(
+					'url_string'  => $group->url_string,
+					'name'        => $group->name,
+					'description' => $group->description,
+					'color'       => str_replace( '#', '', $group->color ),
+				);
+				$clean_groups[] = $clean_group;
+			}
+			return $clean_groups;
+		}
+	}
+	return array();
+}
+add_filter( 'cbsb_clean_data_classes', 'cbsb_clean_groups' );
 
 function cbsb_clean_appointment_create( $appointment ) {
 	$clean_appointment = new stdClass();

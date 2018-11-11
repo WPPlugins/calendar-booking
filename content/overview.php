@@ -12,12 +12,12 @@ $current_settings = cbsb_current_settings();
 		<div class="col col-md-8 xs-col-12">
 			<div class="panel panel-default">
 				<div class="panel-heading">
-					<?php _e( 'Booking Page', 'calendar-booking' ); ?>
+					<?php _e( 'Booking Pages', 'calendar-booking' ); ?>
 				</div>
 
 				<div class="panel-body">
 					<div class="form-group">
-						<label for="name" class="col-md-2 control-label"><?php _e( 'Booking Page', 'calendar-booking' ); ?></label>
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Appointments', 'calendar-booking' ); ?></label>
 						<div class="col-md-7">
 							<select id="booking-page-select">
 								<option><?php _e( 'Select a page', 'calendar-booking' ); ?></option>
@@ -46,6 +46,17 @@ $current_settings = cbsb_current_settings();
 					</div>
 				</div>
 
+				<?php if ( cbsb_get_plan() != 'free' ) { ?>
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Classes', 'calendar-booking' ); ?></label>
+						<div class="col-md-7">
+							<p class="tip"><?php _e( 'To display your classes, add <code>[startbooking_classes]</code> to any post or page.', 'calendar-booking' ); ?></p>
+						</div>
+					</div>
+				</div>
+				<?php } ?>
+
 			</div>
 		</div>
 	</div>
@@ -59,7 +70,7 @@ $current_settings = cbsb_current_settings();
 
 				<div class="panel-body">
 					<div class="form-group">
-						<label for="name" class="col-md-2 control-label"><?php _e( 'Full Flow', 'calendar-booking' ); ?></label>
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Appointments', 'calendar-booking' ); ?></label>
 						<div class="col-md-7">
 							<code>[startbooking]</code>
 							<p class="tip"><?php _e( 'This shortcode is best used on a page or post and will provide your users with a list of your available services and allow them to book an appointment.', 'calendar-booking' ); ?></p>
@@ -102,6 +113,18 @@ $current_settings = cbsb_current_settings();
 						</div>
 					</div>
 				</div>
+
+				<?php if ( cbsb_get_plan() != 'free' ) { ?>
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Classes', 'calendar-booking' ); ?></label>
+						<div class="col-md-7">
+							<code>[startbooking_classes]</code>
+							<p class="tip"><?php _e( 'This shortcode allows your customers to book classes from a calendar or list view with filtering and date range selection. Additional settings for the class booking flow can be found below.', 'calendar-booking' ); ?></p>
+						</div>
+					</div>
+				</div>
+				<?php } ?>
 
 			</div>
 		</div>
@@ -383,7 +406,7 @@ $current_settings = cbsb_current_settings();
 		<div class="col col-md-8 xs-col-12">
 			<div class="panel panel-default">
 				<div class="panel-heading">
-					<?php _e( 'Additional Options', 'calendar-booking' ); ?>
+					<?php _e( 'Appointment Options', 'calendar-booking' ); ?>
 				</div>
 
 				<div class="panel-body">
@@ -391,24 +414,6 @@ $current_settings = cbsb_current_settings();
 						<label for="name" class="col-md-2 control-label"><?php _e( 'Show Progress', 'calendar-booking' ); ?></label>
 						<div class="col-md-10">
 							<p class="tip"><input id="show-progress" type="checkbox" name="show-progress" <?php checked( $current_settings['show_progress'], 'true', true ); ?>/> <?php _e( 'Show progress of booking flow above the booking steps.', 'calendar-booking' ); ?></p>
-						</div>
-					</div>
-				</div>
-
-				<div class="panel-body">
-					<div class="form-group">
-						<label for="name" class="col-md-2 control-label"><?php _e( 'Endorse Us', 'calendar-booking' ); ?></label>
-						<div class="col-md-10">
-							<p class="tip"><input id="endorse-us" type="checkbox" name="endorse-us" <?php checked( $current_settings['endorse_us'], 'true', true ); ?>/> <?php _e( 'Display a small powered by Start Booking at the end of checkout to help spread the word.', 'calendar-booking' ); ?></p>
-						</div>
-					</div>
-				</div>
-
-				<div class="panel-body">
-					<div class="form-group">
-						<label for="name" class="col-md-2 control-label"><?php _e( 'Additional Data', 'calendar-booking' ); ?></label>
-						<div class="col-md-10">
-							<p class="tip"><input id="additional-data" type="checkbox" name="additional-data" <?php checked( $current_settings['allow_data_collection'], 'true', true ); ?>/> <?php _e( 'Empower the Start Booking team to make data driven decisions by sharing basic information with us. This does not contain any confidential or sensitive information.', 'calendar-booking' ); ?></p>
 						</div>
 					</div>
 				</div>
@@ -436,6 +441,107 @@ $current_settings = cbsb_current_settings();
 		</div>
 	</div>
 
+	<?php if ( cbsb_get_plan() != 'free' ) { ?>
+	<div class="row start-booking-settings">
+		<div class="col col-md-8 xs-col-12">
+			<div class="panel panel-default">
+				<div class="panel-heading">
+					<?php _e( 'Class Options', 'calendar-booking' ); ?>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Default View', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><?php _e( 'Select the default view for displaying classes. Users can toggle at anytime.', 'calendar-booking' ); ?></p>
+							<select name="default-class-view" id="default-class-view">
+								<option value="list" <?php selected( $current_settings['default_class_view'], 'list' ); ?>>List</option>
+								<option value="calendar" <?php selected( $current_settings['default_class_view'], 'calendar' ); ?>>Calendar</option>
+							</select>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Sold Out Classes', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><input id="show-sold-out-classes" type="checkbox" name="show-sold-out-classes" <?php checked( $current_settings['show_sold_out_classes'], 'true', true ); ?>/> <?php _e( 'Show sold out classes when viewing classes on the booking flow.', 'calendar-booking' ); ?></p>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Show Room Name', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><input id="show-room-details" type="checkbox" name="show-room-details" <?php checked( $current_settings['show_room_details'], 'true', true ); ?>/> <?php _e( 'Show room name on detailed views.', 'calendar-booking' ); ?></p>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Show Remaining Availability', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><input id="show-remaining-availability" type="checkbox" name="show-remaining-availability" <?php checked( $current_settings['show_remaining_availability'], 'true', true ); ?>/> <?php _e( 'Show available capacity for each class.', 'calendar-booking' ); ?></p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<?php } ?>
+
+	<div class="row start-booking-settings">
+		<div class="col col-md-8 xs-col-12">
+			<div class="panel panel-default">
+				<div class="panel-heading">
+					<?php _e( 'Additional Options', 'calendar-booking' ); ?>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Endorse Us', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><input id="endorse-us" type="checkbox" name="endorse-us" <?php checked( $current_settings['endorse_us'], 'true', true ); ?>/> <?php _e( 'Display a small powered by Start Booking at the end of checkout to help support Start Booking.', 'calendar-booking' ); ?></p>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Additional Data', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><input id="additional-data" type="checkbox" name="additional-data" <?php checked( $current_settings['allow_data_collection'], 'true', true ); ?>/> <?php _e( 'Empower the Start Booking team to make data driven decisions by sharing basic information with us. This does not contain any confidential or sensitive information.', 'calendar-booking' ); ?></p>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Appointment Redirect', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><?php _e( 'Redirect customers to a url after they book their appointment.' ); ?></p>
+							<input type="text" name="service-thank-you-destination" id="service-thank-you-destination" placeholder="https://example.com" value="<?php echo esc_url( $current_settings['service_destination'], array('http', 'https') ); ?>" />
+						</div>
+					</div>
+				</div>
+				<?php if ( cbsb_get_plan() != 'free' ) { ?>
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Class Redirect', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><?php _e( 'Redirect customers to a url after they join a class.' ); ?></p>
+							<input type="text" name="class-thank-you-destination" id="class-thank-you-destination" placeholder="https://example.com" value="<?php echo ( $current_settings['class_destination'] ); ?>" />
+						</div>
+					</div>
+				</div>
+				<?php } ?>
+			</div>
+		</div>
+	</div>
+
 	<div class="row start-booking-settings">
 		<div class="col col-md-8 xs-col-12">
 			<div class="panel panel-default">
@@ -445,7 +551,7 @@ $current_settings = cbsb_current_settings();
 
 				<div class="panel-body">
 					<div class="form-group">
-						<label for="name" class="col-md-2 control-label"><?php _e( 'Disconnect from App', 'calendar-booking' ); ?></label>
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Disconnect from Start Booking', 'calendar-booking' ); ?></label>
 						<div class="col-md-9">
 							<a class="btn btn-secondary" id="disconnect_check"><?php _e( 'Disconnect', 'calendar-booking' ); ?></a>
 						</div>
