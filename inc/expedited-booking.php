@@ -20,7 +20,7 @@ if ( ! class_exists( 'CBSB_Expedited_Booking' ) ) {
 
 		function services() {
 			global $cbsb;
-			return $cbsb->get( 'services' );
+			return $cbsb->get( 'services', null, false );
 		}
 
 		function check_setting( $name ) {
