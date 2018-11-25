@@ -107,6 +107,19 @@ function cbsb_clean_users( $users ) {
 }
 add_filter( 'cbsb_clean_data_users', 'cbsb_clean_users' );
 
+function cbsb_clean_services_providers( $usersServices ) {
+	$clean = array();
+	foreach ($usersServices as $user) {
+		$clean[ $user->url_string ] = new stdClass();
+		$clean[ $user->url_string ]->fullname = $user->first_name . ' ' . $user->last_name;
+		$clean[ $user->url_string ]->url_string = $user->url_string;
+		$clean[ $user->url_string ]->services = $user->services;
+	}
+	return array_values( $clean );
+}
+add_filter( 'cbsb_clean_data_services/providers', 'cbsb_clean_services_providers' );
+
+
 function cbsb_clean_calendar( $calendar ) {
 	$settings = cbsb_current_settings();
 	$clean_calendar = array();
@@ -140,7 +153,17 @@ function cbsb_clean_calendar( $calendar ) {
 					'room'                  => $class->meta->room,
 					'availability'          => $class->meta->customers,
 				);
-				$clean_classes[ strtotime( $class->start ) ] = $clean_class;
+
+				if ( ! isset( $clean_classes[ strtotime( $class->start ) ] ) ) {
+					$clean_classes[ strtotime( $class->start ) ] = $clean_class;
+				} else {
+					for ( $i = 1; $i > 0; $i++ ) {
+						if ( ! isset( $clean_classes[ strtotime( $class->start ) + $i ] ) ) {
+							$clean_classes[ strtotime( $class->start ) + $i ] = $clean_class;
+							$i = -1;
+						}
+					}
+				}
 			}
 			ksort( $clean_classes );
 			return array_values( $clean_classes );

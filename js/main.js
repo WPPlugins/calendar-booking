@@ -200,6 +200,10 @@ jQuery( document ).ready( function( $ ) {
 		cbsb_update_setting( 'expedited_single_service', $(this).is(':checked') );
 	});
 
+	$('#expedited-assign-provider').click(function() {
+		cbsb_update_setting( 'automatic_provider', $(this).is(':checked') );
+	});
+
 	$('#expedited-single-service-type').click(function() {
 		cbsb_update_setting( 'expedited_single_service_type', $(this).is(':checked') );
 	});

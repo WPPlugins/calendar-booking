@@ -2,6 +2,13 @@
 	max-width: 600px;
 	margin: 5px auto;
 }
+
+@media only screen and (max-width: 600px) {
+	.rc-steps {
+		display: none;
+	}
+}
+
 #startbooking-flow .appointment-calendar .DayPicker-Caption{ height: 3.5rem; }
 #startbooking-flow .appointment-calendar .DayPicker,
 #startbooking-flow .appointment-calendar .DayPicker-Month{width: 100%;margin:0;}
@@ -207,7 +214,8 @@ border-radius: 0 !important;
 	text-align: right;
 }
 
-#startbooking-flow .sb-service-type-box {
+#startbooking-flow .sb-service-type-box,
+#startbooking-flow .sb-provider-box {
 	cursor: pointer;
 	margin: 10px 5px;
 	position: relative;
@@ -215,11 +223,13 @@ border-radius: 0 !important;
 	border-radius: 0px;
 }
 #startbooking-flow .sb-service-type-box h3,
-#startbooking-flow .sb-service-box h3{
+#startbooking-flow .sb-service-box h3,
+#startbooking-flow .sb-provider-box h3{
 	text-align: center;
 	margin: 20px;
 }
-#startbooking-flow .sb-service-type-box small{
+#startbooking-flow .sb-service-type-box small,
+#startbooking-flow .sb-provider-box small {
 	display: block;
 	text-align: center;
 }

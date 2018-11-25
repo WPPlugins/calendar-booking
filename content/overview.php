@@ -200,6 +200,15 @@ $current_settings = cbsb_current_settings();
 					</div>
 				</div>
 
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Assign Provider', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><input id="expedited-assign-provider" type="checkbox" name="expedited-assign-provider" <?php checked( $current_settings['automatic_provider'], 'true', true ); ?>/> <?php _e( 'Automatically assign the first available provider.', 'calendar-booking' ); ?></p>
+						</div>
+					</div>
+				</div>
+
 			</div>
 		</div>
 	</div>

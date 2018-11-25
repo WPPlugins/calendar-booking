@@ -41,7 +41,6 @@ if ( ! class_exists( 'CBSB_Expedited_Booking' ) ) {
 						$wp_data['initialState']->available_services = $services['data']->all_services;
 						$wp_data['initialState']->all_services = $services['data']->all_services;
 						$wp_data['initialState']->service_names = array();
-						
 						$key = key( $services['data']->all_services );
 						$wp_data['initialState']->total_duration = $services['data']->all_services[ $key ]->duration;
 						$wp_data['initialState']->service_names[] = $services['data']->all_services[ $key ]->name;
@@ -58,7 +57,7 @@ if ( ! class_exists( 'CBSB_Expedited_Booking' ) ) {
 			if ( isset( $services['status'] ) && 'success' == $services['status'] ) {
 				if ( isset( $wp_data['initialState'] ) && isset( $services['data'] ) &&	property_exists( $services['data'], 'all_services' ) ) {
 					if ( count( $services['data']->all_services ) == 1 ) {
-						$wp_data['initialState']->step = 2;
+						$wp_data['skipSteps'][] = 'services';
 					}
 				}
 			}
@@ -72,7 +71,6 @@ if ( ! class_exists( 'CBSB_Expedited_Booking' ) ) {
 					$wp_data['initialState']->service_types = array( 'all' => $services['data']->all_services );
 					$wp_data['initialState']->available_services = (array) $services['data']->all_services;
 					$wp_data['initialState']->all_services = (array) $services['data']->all_services;
-					$wp_data['initialState']->step = 1;
 					$wp_data['initialState']->serviceTypeView = key( $services['data']->service_types );
 					$wp_data['initialState']->typeView = key( $services['data']->service_types );
 					$wp_data['initialState']->overrideView = 'all';
@@ -89,7 +87,6 @@ if ( ! class_exists( 'CBSB_Expedited_Booking' ) ) {
 					$wp_data['initialState']->service_types = array( 'all' => $services['data']->all_services );
 					$wp_data['initialState']->available_services = (array) $services['data']->all_services;
 					$wp_data['initialState']->all_services = (array) $services['data']->all_services;
-					$wp_data['initialState']->step = 1;
 					$wp_data['initialState']->serviceTypeView = 'all';
 					$wp_data['initialState']->overrideView = 'all';
 				}

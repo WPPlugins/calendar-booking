@@ -53,12 +53,30 @@ function cbsb_add_services( $wp_data ) {
 					$wp_data['initialState']->default_cart[] = $service;
 				}
 			}
-			$wp_data['initialState']->step = 2;
+			$wp_data['skipSteps'][] = 'services';
 		}
 	}
 	return $wp_data;
 }
 add_filter( 'cbsb_react_fe', 'cbsb_add_services', 20, 1 );
+
+function cbsb_get_account_timezone() {
+	$details = cbsb_account_details();
+	if ( isset( $details['account_details'] ) && property_exists( $details['account_details'], 'timezone' ) ) {
+		return $details['account_details']->timezone;
+	} else {
+		return false;
+	}
+}
+
+function cbsb_get_account_location_type() {
+	$details = cbsb_account_details();
+	if ( isset( $details['account_details'] ) && property_exists( $details['account_details'], 'location_type' ) ) {
+		return $details['account_details']->location_type;
+	} else {
+		return false;
+	}
+}
 
 function cbsb_account_details( $wp_data ) {
 	global $cbsb;
@@ -109,7 +127,8 @@ function cbsb_current_settings() {
 		'show_room_details'             => 'true',
 		'show_remaining_availability'   => 'true',
 		'class_destination'             => '',
-		'service_destination'           => ''
+		'service_destination'           => '',
+		'automatic_provider'            => 'false'
 	);
 
 	$current_settings = get_option( 'start_booking_settings' );
@@ -119,7 +138,7 @@ function cbsb_current_settings() {
 	return $current_settings;
 }
 
-function cbsb_active_subscription( $wp_data ) {
+function cbsb_account_subscription() {
 	global $cbsb;
 	$account_status = $cbsb->get( 'account/billing/status' );
 	if ( isset( $account_status['status'] ) && 'success' === $account_status['status'] && isset( $account_status['data'] ) ) {
@@ -131,7 +150,11 @@ function cbsb_active_subscription( $wp_data ) {
 	if ( ! isset( $status ) ) {
 		$status = false;
 	}
-	$wp_data['account_status'] = $status;
+	return $status;
+}
+
+function cbsb_active_subscription( $wp_data ) {
+	$wp_data['account_status'] = cbsb_account_subscription();
 	return $wp_data;
 }
 add_filter( 'cbsb_react_fe', 'cbsb_active_subscription', 10, 1 );
@@ -191,7 +214,7 @@ add_filter( 'cbsb_react_fe', 'cbsb_set_groups', 10, 1 );
 
 function cbsb_set_users( $wp_data ) {
 	global $cbsb;
-	$users = $cbsb->get( 'users' );
+	$users = $cbsb->get( 'services/providers' );
 	if ( 'success' == $users['status'] && isset( $users['data'] ) ) {
 		$wp_data['users'] = $users['data'];
 	}

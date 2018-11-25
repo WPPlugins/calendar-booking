@@ -40,6 +40,18 @@ function cbsb_auth_to_token() {
 }
 add_action( 'wp_ajax_cbsb_auth_to_token', 'cbsb_auth_to_token' );
 
+function cbsb_account() {
+	$response = array(
+		'plan'         => cbsb_get_plan(),
+		'subscription' => cbsb_account_subscription(),
+		'timezone'     => cbsb_get_account_timezone(),
+		'location_type' => cbsb_get_account_location_type()
+	);
+	wp_send_json( $response );
+}
+add_action( 'wp_ajax_cbsb_account', 'cbsb_account' );
+add_action( 'wp_ajax_nopriv_cbsb_account', 'cbsb_account' );
+
 function cbsb_process_appointment() {
 
 	if ( ! isset( $_POST ) ) { echo 'error'; }
@@ -235,6 +247,9 @@ function cbsb_get_openings() {
 				'date' => date_format( date_create( $_POST['date'] ), "Y-m-d" ),
 				'services' => array_map( 'esc_attr', $_POST['services']) ,
 			);
+			if ( isset( $_POST['provider'] ) ) {
+				$params['users'] = array( esc_attr( $_POST['provider'] ) );
+			}
 			global $cbsb;
 			$response = $cbsb->get( 'openings', $params, false );
 		}

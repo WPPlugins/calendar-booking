@@ -50,7 +50,7 @@ function cbsb_get_default_copy() {
 		),
 		'UnavailablePage' => array(
 			'heading' => __( 'Booking Currently Unavailable', 'calendar-booking' ),
-			'message' => __( 'Booking appointments are currently unavailable. Please check again later.', 'calendar-booking' ),
+			'message' => __( 'Booking appointments is currently unavailable. Please check again later.', 'calendar-booking' ),
 		),
 		'common' => array(
 			'Buttons' => array(
@@ -67,6 +67,7 @@ function cbsb_get_default_copy() {
 		'progress' => array(
 			'services'    => __( 'Services', 'calendar-booking' ),
 			'appointment' => __( 'Appointment', 'calendar-booking' ),
+			'time'        => __( 'Time', 'calendar-booking' ),
 			'details'     => __( 'Details', 'calendar-booking' ),
 			'booked'      => __( 'Booked', 'calendar-booking' ),
 		),

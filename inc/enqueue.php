@@ -16,11 +16,11 @@ function cbsb_admin_main_js() {
 add_action( 'admin_init', 'cbsb_admin_main_js' );
 
 function cbsb_fe_script() {
-
-	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.7d24ce79.js' );
+	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.f4de6f0b.js' );	
 	
 	$initial_state =  new stdClass();
-	$initial_state->step = 1;
+	$initial_state->step = 'services';
+	$initial_state->default_cart = array();
 
 	$settings = cbsb_current_settings();
 
@@ -42,18 +42,33 @@ function cbsb_fe_script() {
 		'initialClassesState' => $initial_classes_state,
 		'settings'     => $settings,
 		'mixpanelKey'  => 'eb7a78544eed4e6a20e481834df14d18',
+		'appointmentStepOrder' => array(
+			50  => 'services',
+			100 => 'provider',
+			150 => 'time',
+			200 => 'details',
+			250 => 'confirmation'
+		),
+		'skipSteps'    => array()
 	);
 
+	if ( $settings['automatic_provider'] == 'true' ) {
+		$wp_data['skipSteps'][] = 'provider';
+	}
+
 	$wp_data = apply_filters( 'cbsb_react_fe', $wp_data );
+
+	$wp_data['appointmentStepOrder'] = array_values( $wp_data['appointmentStepOrder'] );
+	$wp_data['skipSteps'] = array_unique( $wp_data['skipSteps'] );
+	$wp_data['progressSteps'] = array_values( array_diff( $wp_data['appointmentStepOrder'], $wp_data['skipSteps'] ) );
+
 	wp_localize_script( 'cbsb-react-js', 'cbsbData', $wp_data );
 
 	wp_enqueue_script( 'cbsb-react-js' );
 }
 
 function cbsb_fe_styles() {
-	
 	wp_enqueue_style( 'start-booking-react', CBSB_BASE_URL . 'css/main.82da4d21.css' );
-
 	wp_enqueue_style( 'startbooking-flow', CBSB_BASE_URL . 'css/booking-flow-layout.css' );
 	$settings = cbsb_current_settings();
 	$background_brightness = cbsb_get_brightness( $settings['btn_bg_color'] );
