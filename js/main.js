@@ -137,12 +137,22 @@ jQuery( document ).ready( function( $ ) {
 	});
 
 	$('#booking-window').change(function () {
-		var booking_window = $('#booking-window').val();
+		var booking_window = $( '#booking-window' ).val();
 		cbsb_update_setting( 'booking_window', booking_window );
 	});
 
+	$('#appointment-use-visitor-timezone').change(function () {
+		var booking_window = $( '#appointment-use-visitor-timezone' ).val();
+		cbsb_update_setting( 'appointment_use_visitor_timezone', booking_window );
+	});
+
+	$('#group-use-visitor-timezone').change(function () {
+		var booking_window = $( '#group-use-visitor-timezone' ).val();
+		cbsb_update_setting( 'group_use_visitor_timezone', booking_window );
+	});
+
 	$('#default-class-view').change(function () {
-		var booking_window = $('#default-class-view').val();
+		var booking_window = $( '#default-class-view' ).val();
 		cbsb_update_setting( 'default_class_view', booking_window );
 	});
 

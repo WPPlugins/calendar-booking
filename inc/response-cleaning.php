@@ -73,12 +73,23 @@ function cbsb_clean_account_details( $details ) {
 add_filter( 'cbsb_clean_data_account/details', 'cbsb_clean_account_details' );
 
 function cbsb_clean_openings( $openings ) {
+	$account_timezone = cbsb_get_account_timezone();
 	if ( is_object( $openings ) ) {
 		if ( $openings->status == 'success' ) {
 			$clean_appointments = [];
-			foreach ( $openings->bookable_appointments as $appointment) {
-				$appointment->readable_time = date_format( date_create( $appointment->start_time ), "g:i a" );
-				$clean_appointments[strtotime($appointment->start_time)] = $appointment;
+			$today = new DateTime("now", new DateTimeZone( $account_timezone ) );
+			foreach ( $openings->bookable_appointments as $appointment ) {
+				if ( $today->format('Y-m-d') == date_format( date_create( $appointment->start_time ), 'Y-m-d' ) ) {
+					$start_time = strtotime( $appointment->start_time . ' ' . $account_timezone );
+					$now = time();
+					if ( $start_time > $now ) {
+						$appointment->readable_time = date_format( date_create( $appointment->start_time ), 'g:i a' );
+						$clean_appointments[ strtotime( $appointment->start_time ) ] = $appointment;
+					}
+				} else {
+					$appointment->readable_time = date_format( date_create( $appointment->start_time ), 'g:i a' );
+					$clean_appointments[ strtotime( $appointment->start_time ) ] = $appointment;
+				}
 			}
 			$openings->bookable_appointments = array_values( $clean_appointments );
 			$openings->count = count( $openings->bookable_appointments );
@@ -140,8 +151,8 @@ function cbsb_clean_calendar( $calendar ) {
 				$duration = ( strtotime( $class->end ) - strtotime( $class->start ) ) / 60;
 				$clean_class = array(
 					'title'                 => $class->title,
-					'start'                 => $class->start,
-					'end'                   => $class->end,
+					'start'                 => date_format( date_create( $class->start ), "Y-m-d H:i:00" ),
+					'end'                   => date_format( date_create( $class->end ), "Y-m-d H:i:00" ),
 					'duration'              => $duration,
 					'is_all_day'            => $class->meta->is_all_day,
 					'schedule_url_string'   => $class->schedule_url_string,

@@ -429,6 +429,19 @@ $current_settings = cbsb_current_settings();
 
 				<div class="panel-body">
 					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Display Timezone', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><?php _e( 'Set which timezone available appointments should display.', 'calendar-booking' ); ?></p>
+							<select name="appointment-use-visitor-timezone" id="appointment-use-visitor-timezone">
+								<option value="true" <?php selected( $current_settings['appointment_use_visitor_timezone'], 'true' ); ?>>Visitor</option>
+								<option value="false" <?php selected( $current_settings['appointment_use_visitor_timezone'], 'false' ); ?>>Account</option>
+							</select>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
 						<label for="name" class="col-md-2 control-label"><?php _e( 'Booking Window', 'calendar-booking' ); ?></label>
 						<div class="col-md-10">
 							<p class="tip"><?php _e( 'Set a limit for how far in advance a customer can book an appointment.', 'calendar-booking' ); ?></p>
@@ -466,6 +479,19 @@ $current_settings = cbsb_current_settings();
 							<select name="default-class-view" id="default-class-view">
 								<option value="list" <?php selected( $current_settings['default_class_view'], 'list' ); ?>>List</option>
 								<option value="calendar" <?php selected( $current_settings['default_class_view'], 'calendar' ); ?>>Calendar</option>
+							</select>
+						</div>
+					</div>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Display Timezone', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<p class="tip"><?php _e( 'Set which timezone class times should display.', 'calendar-booking' ); ?></p>
+							<select name="group-use-visitor-timezone" id="group-use-visitor-timezone">
+								<option value="true" <?php selected( $current_settings['group_use_visitor_timezone'], 'true' ); ?>>Visitor</option>
+								<option value="false" <?php selected( $current_settings['group_use_visitor_timezone'], 'false' ); ?>>Account</option>
 							</select>
 						</div>
 					</div>
