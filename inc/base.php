@@ -78,7 +78,7 @@ function cbsb_get_account_location_type() {
 	}
 }
 
-function cbsb_account_details( $wp_data ) {
+function cbsb_account_details( $wp_data = array() ) {
 	global $cbsb;
 	$details = $cbsb->get( 'account/details' );
 	if ( 'success' == $details['status'] && isset( $details['data'] ) ) {

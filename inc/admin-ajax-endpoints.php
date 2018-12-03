@@ -333,6 +333,8 @@ add_action( 'wp_ajax_nopriv_cbsb_app_connect', 'cbsb_app_connect' );
 
 function cbsb_settings_update() {
 	if ( isset( $_POST['settings'] ) && is_array( $_POST['settings'] ) ) {
+		global $cbsb;
+		$cbsb->clear_transients();
 		$response = array();
 
 		$original_settings = cbsb_current_settings();

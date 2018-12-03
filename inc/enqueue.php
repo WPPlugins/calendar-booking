@@ -16,8 +16,8 @@ function cbsb_admin_main_js() {
 add_action( 'admin_init', 'cbsb_admin_main_js' );
 
 function cbsb_fe_script() {
-	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.1808940c.js' );
-
+	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.78a0760b.js' );
+	
 	$initial_state =  new stdClass();
 	$initial_state->step = 'services';
 	$initial_state->default_cart = array();
@@ -67,8 +67,9 @@ function cbsb_fe_script() {
 	wp_enqueue_script( 'cbsb-react-js' );
 }
 
-function cbsb_fe_styles() {	
+function cbsb_fe_styles() {
 	wp_enqueue_style( 'start-booking-react', CBSB_BASE_URL . 'css/main.82da4d21.css' );
+
 	wp_enqueue_style( 'startbooking-flow', CBSB_BASE_URL . 'css/booking-flow-layout.css' );
 	$settings = cbsb_current_settings();
 	$background_brightness = cbsb_get_brightness( $settings['btn_bg_color'] );
@@ -85,13 +86,17 @@ function cbsb_fe_styles() {
 		#startbooking-flow .DayPicker-Day--selected{
 			color: ' . $default_text . ';
 		}
+		$startbooking-flow .DayPicker-Day--disabled {
+			background-color: rgba(128,128,128,0.5);
+			opacity: 0.5;
+		}
 		#startbooking-flow .DayPicker-Day--selected,
 		#startbooking-flow .sb-button-wrap .sb-primary-action button,
 		#startbooking-flow button.sb-styled-button,
 		.sb-primary-action button {
-		    background-color: #' . $settings['btn_bg_color'] . ';
-		    color: #' . $settings['btn_txt_color'] . ';
-		    border: 0px;
+			background-color: #' . $settings['btn_bg_color'] . ';
+			color: #' . $settings['btn_txt_color'] . ';
+			border: 0px;
 		}
 		#startbooking-flow .DayPicker-Day--selected:hover,
 		#startbooking-flow .sb-button-wrap .sb-primary-action button:hover,

@@ -6,8 +6,8 @@ function cbsb_clean_services( $services ) {
 		$services = $services->services;
 		$service_map = array();
 		if ( is_array( $services ) ) {
-			$clean_services->service_types = [];
-			$clean_services->all_services = [];
+			$clean_services->service_types = array();
+			$clean_services->all_services = array();
 			foreach ( $services as $service ) {
 				if ( 'active' != $service->status || 1 != $service->schedule_online ) {
 					continue;
@@ -76,7 +76,7 @@ function cbsb_clean_openings( $openings ) {
 	$account_timezone = cbsb_get_account_timezone();
 	if ( is_object( $openings ) ) {
 		if ( $openings->status == 'success' ) {
-			$clean_appointments = [];
+			$clean_appointments = array();
 			$today = new DateTime("now", new DateTimeZone( $account_timezone ) );
 			foreach ( $openings->bookable_appointments as $appointment ) {
 				if ( $today->format('Y-m-d') == date_format( date_create( $appointment->start_time ), 'Y-m-d' ) ) {
@@ -95,7 +95,7 @@ function cbsb_clean_openings( $openings ) {
 			$openings->count = count( $openings->bookable_appointments );
 			return $openings;
 		} else {
-			$openings->bookable_appointments = [];
+			$openings->bookable_appointments = array();
 			return $openings;
 		}
 	}
