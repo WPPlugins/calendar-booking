@@ -235,6 +235,9 @@ $current_settings = cbsb_current_settings();
 								<a class="nav-link" id="details-tab" data-toggle="tab" href="#details-content" role="tab" aria-controls="details" aria-selected="false"><?php _e( 'Details', 'calendar-booking' ); ?></a>
 							</li>
 							<li class="nav-item">
+								<a class="nav-link" id="payments-tab" data-toggle="tab" href="#payments-content" role="tab" aria-controls="payments" aria-selected="false"><?php _e( 'Payments', 'calendar-booking' ); ?></a>
+							</li>
+							<li class="nav-item">
 								<a class="nav-link" id="success-tab" data-toggle="tab" href="#success-content" role="tab" aria-controls="success" aria-selected="false"><?php _e( 'Success', 'calendar-booking' ); ?></a>
 							</li>
 							<li class="nav-item">
@@ -342,6 +345,69 @@ $current_settings = cbsb_current_settings();
 										<img src="<?php echo CBSB_BASE_URL . 'images/screenshot-details.png'; ?>" style="max-width:100%" />
 										<br/>
 										<img src="<?php echo CBSB_BASE_URL . 'images/screenshot-details-profile.png'; ?>" style="max-width:100%" />
+									</div>
+								</div>
+							</div>
+							<div class="tab-pane" id="payments-content" role="tabpanel" aria-labelledby="payments-tab">
+								<div class="panel-body">
+									<div class="form-group col-md-8">
+										<div class="row">
+											<label for="content[PaymentPage][heading]" class="col-md-6 control-label"><?php _e( 'Summary', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][heading]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['heading'] );?>"/>
+										</div>
+										<br/>
+										<div class="row">
+											<label for="content[PaymentPage][paymentHeading]" class="col-md-6 control-label"><?php _e( 'Payment Information', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][paymentHeading]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['paymentHeading'] );?>"/>
+										</div>
+										<br/>
+										<div class="row">
+											<label for="content[PaymentPage][appointment]" class="col-md-6 control-label"><?php _e( 'Appointment', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][appointment]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['appointment'] );?>"/>
+										</div>
+										<br/>
+										<div class="row">
+											<label for="content[PaymentPage][service]" class="col-md-6 control-label"><?php _e( 'Service', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][service]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['service'] );?>"/>
+										</div>
+										<br/>
+										<div class="row">
+											<label for="content[PaymentPage][services]" class="col-md-6 control-label"><?php _e( 'Services', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][services]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['services'] );?>"/>
+										</div>
+										<br/>
+										<div class="row">
+											<label for="content[PaymentPage][totalAmountDue]" class="col-md-6 control-label"><?php _e( 'Total Amount Due', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][totalAmountDue]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['totalAmountDue'] );?>"/>
+										</div>
+										<br/>
+										<div class="row">
+											<label for="content[PaymentPage][creditCard]" class="col-md-6 control-label"><?php _e( 'Credit Card', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][creditCard]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['creditCard'] );?>"/>
+										</div>
+										<div class="row">
+											<label for="content[PaymentPage][monthYear]" class="col-md-6 control-label"><?php _e( 'Month / Year', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][monthYear]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['monthYear'] );?>"/>
+										</div>
+										<div class="row">
+											<label for="content[PaymentPage][cvc]" class="col-md-6 control-label"><?php _e( 'CVC', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][cvc]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['cvc'] );?>"/>
+										</div>
+										<div class="row">
+											<label for="content[PaymentPage][postalCode]" class="col-md-6 control-label"><?php _e( 'Postal Code', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][postalCode]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['postalCode'] );?>"/>
+										</div>
+										<div class="row">
+											<label for="content[PaymentPage][cta]" class="col-md-6 control-label"><?php _e( 'Call to Action', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][cta]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['cta'] );?>"/>
+										</div>
+										<div class="row">
+											<label for="content[PaymentPage][loading]" class="col-md-6 control-label"><?php _e( 'Loading', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[PaymentPage][loading]" class="col-md-6" placeholder="<?php esc_attr_e( $content['PaymentPage']['loading'] );?>"/>
+										</div>
+									</div>
+									<div class="form-group col-md-4">
+
 									</div>
 								</div>
 							</div>

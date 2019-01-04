@@ -130,7 +130,7 @@ function cbsb_current_settings() {
 		'service_destination'               => '',
 		'automatic_provider'                => 'true',
 		'appointment_use_visitor_timezone'  => 'true',
-		'group_use_visitor_timezone'        => 'true',
+		'group_use_visitor_timezone'        => 'true'
 	);
 
 	$current_settings = get_option( 'start_booking_settings' );

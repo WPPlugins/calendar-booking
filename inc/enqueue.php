@@ -16,7 +16,9 @@ function cbsb_admin_main_js() {
 add_action( 'admin_init', 'cbsb_admin_main_js' );
 
 function cbsb_fe_script() {
-	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.78a0760b.js' );
+	global $cbsb;
+	
+	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.6ba36cc5.js' );
 	
 	$initial_state =  new stdClass();
 	$initial_state->step = 'services';
@@ -29,6 +31,12 @@ function cbsb_fe_script() {
 	$initial_classes_state->cart = new stdClass();
 	$initial_classes_state->customers = array();
 	$initial_classes_state->step = ( $settings['default_class_view'] == 'list' ) ? 1 : 2;
+
+	if (is_user_logged_in() && current_user_can( 'administrator' ) ) {
+		$isAdmin = 'true';
+	} else {
+		$isAdmin = null;
+	}
 
 	$wp_data = array(
 		'baseUrl'      => admin_url( 'admin-ajax.php' ),
@@ -49,7 +57,8 @@ function cbsb_fe_script() {
 			200 => 'details',
 			250 => 'confirmation'
 		),
-		'skipSteps'    => array()
+		'skipSteps'    => array(),
+		'isAdmin'   => $isAdmin
 	);
 
 	if ( $settings['automatic_provider'] == 'true' ) {
@@ -64,10 +73,26 @@ function cbsb_fe_script() {
 
 	wp_localize_script( 'cbsb-react-js', 'cbsbData', $wp_data );
 
+	$details = $cbsb->get( 'account/details' );
+
+	if ( 'success' == $details['status'] ) {
+		$details = $details['data'];
+	}
+
+	if (property_exists( $details, 'payments' ) && property_exists( $details->payments, 'requires_payment_to_book' ) ) {
+		$requires_payment = $details->payments->requires_payment_to_book;
+	} else {
+		$requires_payment = false;
+	}
+
+	if ( $requires_payment ) {
+		wp_enqueue_script( 'cbsb-stripe-v3', 'https://js.stripe.com/v3/' );
+	}
 	wp_enqueue_script( 'cbsb-react-js' );
 }
 
 function cbsb_fe_styles() {
+
 	wp_enqueue_style( 'start-booking-react', CBSB_BASE_URL . 'css/main.82da4d21.css' );
 
 	wp_enqueue_style( 'startbooking-flow', CBSB_BASE_URL . 'css/booking-flow-layout.css' );
@@ -98,7 +123,6 @@ function cbsb_fe_styles() {
 			color: #' . $settings['btn_txt_color'] . ';
 			border: 0px;
 		}
-		#startbooking-flow .DayPicker-Day--selected:hover,
 		#startbooking-flow .sb-button-wrap .sb-primary-action button:hover,
 		#startbooking-flow button.sb-styled-button:hover,
 		.sb-primary-action button:hover{

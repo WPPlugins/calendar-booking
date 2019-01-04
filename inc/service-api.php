@@ -82,7 +82,7 @@ if ( ! class_exists( 'CBSB_Api' ) ) {
 			}
 		}
 
-		public function get( $action, $payload = null, $use_cache = HOUR_IN_SECONDS ) {
+		public function get( $action, $payload = null, $use_cache = 300 ) {
 			if ( isset( $this->runtime_cache[ $this->get_key( 'get', $action, $payload ) ] ) ) {
 				return $this->runtime_cache[ $this->get_key( 'get', $action, $payload ) ];
 			}

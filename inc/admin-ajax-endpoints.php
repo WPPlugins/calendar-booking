@@ -63,6 +63,8 @@ function cbsb_process_appointment() {
 
 	global $cbsb;
 
+	$settings = cbsb_current_settings();
+
 	//check if the customer id is available and if not create a new customer
 	if ( ! isset( $_POST['cust_uid'] ) || $_POST['cust_uid'] == null ) {
 		$new_customer = array(
@@ -88,10 +90,70 @@ function cbsb_process_appointment() {
 		$service_appointments = $_POST['service_appointment'];
 	}
 
+	$price = 0;
+	$service_map = get_option( 'cbsb_service_map' );
+	$service_url_strings = array();
+
+	foreach ( $service_appointments as $k => $service ) {
+		$service = json_decode( stripcslashes( $service ) );
+		$service_url_strings[] = $service->service_url_string;
+		$service_appointments[ $k ] = $service;
+		$service = $service_map[ $service->service_url_string ];
+		$price += $service->price;
+	}
+
+	$details = $cbsb->get( 'account/details' );
+
+	if ( 'success' == $details['status'] ) {
+		$details = $details['data'];
+	}
+
+	if (property_exists( $details, 'payments' ) && property_exists( $details->payments, 'requires_payment_to_book' ) ) {
+		$requires_payment = $details->payments->requires_payment_to_book;
+	} else {
+		$requires_payment = false;
+	}
+
+	$allow_payment = array(
+		(false !== strpos( get_option( 'siteurl' ), 'https:' ) ),
+		(false !== strpos( $details->payments->payment_key, '_test' ) )
+	);
+
+	$allow_payment = ( array_search( true, $allow_payment ) ) ? true : false;
+
+	if ( $requires_payment && $allow_payment ) {
+
+		if ( ! isset( $_POST['token'] ) ) {
+			wp_send_json( array(
+				'status'     => 'error',
+				'message'    => 'Unable to identify card. Please try another card.',
+				'error_type' => 'toast',
+			) );
+		} else {
+			$payment_args = array(
+				'token'               => ( $_POST['token'] ) ? $_POST['token'] : null,
+				'card'                => ( $_POST['card'] ) ? $_POST['card'] : null,
+				'amount'              => $price,
+				'customer_url_string' => $cust_uid,
+				'services'            => $service_url_strings
+			);
+			$preauth = $cbsb->post( 'charge/create', $payment_args );
+		}
+
+		if ( ! $preauth['data']->authorized || is_null( $preauth['data']->authorized ) ) {
+			wp_send_json( array(
+				'status'  => 'error',
+				'message' => 'Unable to authorize charge. Please try another card.',
+				'error_type' => 'toast',
+			) );
+		} else {
+			$payment_args['charge'] = $preauth['data']->charge;
+		}
+	}
+
 	$hash_group = null;
 
 	foreach ( $service_appointments as $service_appointment ) {
-		$service_appointment = json_decode( stripcslashes( $service_appointment ) );
 
 		if ( ! $service_appointment ) {
 			continue;
@@ -142,11 +204,16 @@ function cbsb_process_appointment() {
 	if ( empty( $response['unconfirmed_appointments'] ) &&
 		count( (array) $service_appointments ) === count( $response['confirmed_appointments'] )
 	) {
+		if ( $requires_payment && $allow_payment ) {
+			$payment_args['appointments'] = array_column( $response['confirmed_appointments'], 'appointment_uid' );
+			$capture = $cbsb->post( 'charge/capture', $payment_args );
+		}
 		$response['status'] = 'success';
 	} else if ( ! empty( $response['unconfirmed_appointments'] ) && ! empty( $response['confirmed_appointments'] ) ) {
 		$response['status'] = 'partial';
 	} else {
 		$response['status'] = 'error';
+		$response['error_type'] = 'blocking';
 	}
 
 	wp_send_json( $response );
@@ -157,65 +224,70 @@ add_action( 'wp_ajax_nopriv_cbsb_process_appointment', 'cbsb_process_appointment
 function cbsb_join_group() {
 	global $cbsb;
 	if ( ! isset( $_POST ) ) { echo 'error'; }
+	$settings = cbsb_current_settings();
+
 	if ( isset( $_POST['customers'] ) && isset( $_POST['cart'] ) ) {
 		$request = array(
 			'customers' => json_decode( str_replace('\"', '"', $_POST['customers'] ) ),
-			'cart' => json_decode( str_replace('\"', '"', $_POST['cart'] ) ),
+			'cart'      => json_decode( str_replace('\"', '"', $_POST['cart'] ) ),
+			'token'     => ( isset( $_POST['token'] ) ) ? $_POST['token'] : null,
+			'card'      => ( isset( $_POST['card'] ) ) ? $_POST['card'] : null,
 		);
 	}
 
-	$customer_count = count( $request['customers'] );
+	$price = ( property_exists( $request['cart'], 'price' ) ) ? $request['cart']->price: 0;
 
 	$order = array(
 		'schedule_url_string' => $request['cart']->schedule_url_string,
 		'schedule_occurrence' => (int) $request['cart']->occurrence
 	);
 
-	foreach ( $request['customers'] as $k => $customer ) {
-		if ( ! isset( $customer->cust_uid ) ) {
-			$new_customer = array(
-				'email' => sanitize_email( $customer->email ),
-				'first_name' => sanitize_text_field( $customer->first_name ),
-				'last_name' => sanitize_text_field( $customer->last_name ),
-				'mobile_phone' => preg_replace( '~\D~', '', $customer->phone ),
-			);
+	//Assign first customer since multiple customers is not supported at this time
+	$customer = $request['customers'][0];
 
-			$customer_response = $cbsb->post( 'customer/create', $new_customer );
+	if ( ! isset( $customer->cust_uid ) ) {
+		$new_customer = array(
+			'email' => sanitize_email( $customer->email ),
+			'first_name' => sanitize_text_field( $customer->first_name ),
+			'last_name' => sanitize_text_field( $customer->last_name ),
+			'mobile_phone' => preg_replace( '~\D~', '', $customer->phone ),
+		);
 
-			if ( 'success' ==  $customer_response['status'] ) {
-				$customer_details = $customer_response['data'];
-				if ( property_exists( $customer_details, 'customer' ) && property_exists( $customer_details->customer, 'url_string' ) ) {
-					$request['customers'][$k]->cust_uid = $customer_details->customer->url_string;
-				}
-			}
-		}
+		$customer_response = $cbsb->post( 'customer/create', $new_customer );
 
-		$join_response = $cbsb->post( 'customers/' . $request['customers'][$k]->cust_uid . '/schedules', $order, false);
-
-		if ( isset( $join_response['status'] ) && 'success' == $join_response['status'] ) {
-			$join_response = $join_response['data'];
-			if ( isset( $join_response->data ) && $join_response->data ) {
-				$request['customers'][$k]->confirmed = $join_response->data;
-				$customer_count--;
-			} else if ( property_exists( $join_response, 'data' ) && is_null( $join_response->data ) && property_exists( $join_response, 'message' ) ) {
-				wp_send_json( array( 'status' => 'error', 'message' => $join_response->message ) );
+		if ( 'success' ==  $customer_response['status'] ) {
+			$customer_details = $customer_response['data'];
+			if ( property_exists( $customer_details, 'customer' ) && property_exists( $customer_details->customer, 'url_string' ) ) {
+				$customer->cust_uid = $customer_details->customer->url_string;
 			}
 		}
 	}
 
-	if ( $customer_count != 0 ) {
-		$response = array(
-			'status'  => 'error',
-			'message' => 'Unable to confirm all customers.'
-		);
-	} else {
+	$join_response = $cbsb->post( 'customers/' . $customer->cust_uid . '/schedules', $order, false);
+
+	if ( isset( $join_response['status'] ) && 'success' == $join_response['status'] ) {
+		$join_response = $join_response['data'];
+		if ( isset( $join_response->data ) && $join_response->data ) {
+			$customer->confirmed = $join_response->data;
+		} else if ( property_exists( $join_response, 'data' ) && is_null( $join_response->data ) && property_exists( $join_response, 'message' ) ) {
+			wp_send_json( array( 'status' => 'error', 'message' => $join_response->message, 'error_type' => 'blocking' ) );
+		}
+	}
+
+	if ( property_exists( $customer, 'confirmed' ) ) {
 		$response = array(
 			'status' => 'success',
 			'data' => array(
-				'customers'     => $request['customers'],
-				'requested'     => count( $request['customers'] ),
-				'confirmed'     => count( $request['customers'] ) - $customer_count
+				'customers'     => $customer,
+				'requested'     => 1,
+				'confirmed'     => 1
 			)
+		);
+	} else {
+		$response = array(
+			'status'     => 'error',
+			'message'    => 'Unable to confirm customer for class.',
+			'error_type' => 'blocking'
 		);
 	}
 
@@ -450,3 +522,14 @@ function cbsb_update_copy() {
 	wp_send_json( $response );
 }
 add_action( 'wp_ajax_cbsb_update_copy', 'cbsb_update_copy' );
+
+function cbsb_payment_skipped() {
+	global $cbsb;
+	$cbsb->get( 'charge/skipped' );
+	wp_send_json( array(
+		'status' => 'success',
+		'message' => 'Skipped payment logged.'
+	) );
+}
+add_action( 'wp_ajax_cbsb_payment_skipped', 'cbsb_payment_skipped' );
+add_action( 'wp_ajax_nopriv_cbsb_payment_skipped', 'cbsb_payment_skipped' );

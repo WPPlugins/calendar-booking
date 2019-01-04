@@ -19,7 +19,7 @@ function cbsb_get_default_copy() {
 			'firstName'     => __( 'First Name', 'calendar-booking' ),
 			'lastName'      => __( 'Last Name', 'calendar-booking' ),
 			'phoneNumber'   => __( 'Phone Number', 'calendar-booking' ),
-			'cta'           => __( 'Book Now', 'calendar-booking' ),
+			'cta'           => __( 'Continue', 'calendar-booking' ),
 		),
 		'ReviewPage' => array(
 			'heading'  => __( 'Review & Confirm', 'calendar-booking' ),
@@ -38,6 +38,20 @@ function cbsb_get_default_copy() {
 			'validation'          => array(
 				'selectService'   => __( 'Please select a service to continue.', 'calendar-booking' ),
 			),
+		),
+		'PaymentPage' => array(
+			'heading'        => __( 'Summary', 'calendar-booking' ),
+			'paymentHeading' => __( 'Payment Information', 'calendar-booking' ),
+			'appointment'    => __( 'Appointment', 'calendar-booking' ),
+			'service'        => __( 'Service', 'calendar-booking' ),
+			'services'       => __( 'Services', 'calendar-booking' ),
+			'totalAmountDue' => __( 'Total Amount Due', 'calendar-booking' ),
+			'creditCard'     => __( 'Credit Card', 'calendar-booking' ),
+			'monthYear'      => __( 'Month / Year', 'calendar-booking' ),
+			'cvc'            => __( 'CVC', 'calendar-booking' ),
+			'postalCode'     => __( 'Postal Code', 'calendar-booking' ),
+			'cta'            => __( 'Pay Now', 'calendar-booking' ),
+			'loading'        => __( 'Loading Secure Checkout', 'calendar-booking' ),
 		),
 		'ThanksPage' => array(
 			'heading'     => __( 'Thank You!', 'calendar-booking' ),

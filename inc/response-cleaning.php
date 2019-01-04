@@ -219,3 +219,13 @@ function cbsb_clean_appointment_create( $appointment ) {
 	return $clean_appointment;
 }
 add_filter( 'cbsb_clean_data_appointment/create', 'cbsb_clean_appointment_create' );
+
+function cbsb_clean_charge_create( $charge ) {
+	return $charge;
+}
+add_filter( 'cbsb_clean_data_charge/create', 'cbsb_clean_charge_create' );
+
+function cbsb_clean_charge_capture( $charge ) {
+	return $charge;
+}
+add_filter( 'cbsb_clean_data_charge/capture', 'cbsb_clean_charge_capture' );

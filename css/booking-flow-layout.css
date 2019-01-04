@@ -35,6 +35,25 @@
 #startbooking-flow .rbc-toolbar button {
 	padding: 5px;
 }
+#startbooking-flow .sb-primary-action button {
+	padding: 8px 10px;
+	margin-right: 5px;
+}
+#startbooking-flow h2.half-width {
+	width: 50%;
+	display: inline-block;
+}
+#startbooking-flow .sb-top-action-wrapper {
+	width: 50%;
+	text-align: right;
+	display: inline-block;
+}
+#startbooking-flow .sb-top-action-wrapper button{
+	margin-right: 5px;
+}
+#startbooking-flow button[disabled] {
+    cursor: not-allowed;
+}
 /*#startbooking-flow .rbc-current-time-indicator {
     display: none !important;
 }*/
@@ -99,6 +118,149 @@ border-radius: 0 !important;
 #startbooking-class-flow .cbsb-filter-bar .DayPicker-Day{
 	border-radius: 0px;
 }
+
+#startbooking-appointment-flow h4#display-lock {
+	background: url(../images/lock@2x.png) no-repeat scroll 0 0;
+	background-size: 19px 24px;
+	padding-left: 28px;
+}
+
+#startbooking-flow .checkout .row {
+	display: -ms-flexbox;
+	display: flex;
+	margin: 0 5px 10px;
+}
+
+#startbooking-flow .checkout {
+	padding: 20px;
+	background-color: #f7f7f9;
+	border: 1px solid #e3e5e8;
+	margin: 20px 0 40px;
+}
+
+#startbooking-flow .checkout .row .field {
+  position: relative;
+  width: 100%;
+  margin: 0 10px 0 0;
+}
+
+#startbooking-flow .checkout .row input::-webkit-input-placeholder { color: #CFD7DF; }
+#startbooking-flow .checkout .row input::-moz-placeholder { color: #CFD7DF; }
+
+#startbooking-flow .checkout .row .field .ElementsApp input:focus,
+#startbooking-flow .checkout .row .field .ElementsApp input:active {
+	border-color: #7b7b7b;
+}
+
+#startbooking-flow .checkout .row .field form.is-focused input {
+	border-color: #7b7b7b;
+}
+
+#startbooking-flow .checkout .row .field span.label-name {
+	display: block;
+	font-size: 14px;
+	margin-bottom: 4px;
+	font-weight:bold;
+}
+
+#startbooking-flow .checkout .row .field .input-card {
+	padding-left: 50px!important;
+}
+
+#startbooking-flow .checkout .row .field .card-brand #brand-icon {
+	position: absolute;
+	top: 40px;
+	left: 14px;
+	width: 30px;
+	height: 20px;
+	text-indent: -9999px;
+}
+
+#startbooking-flow .checkout .row .field .card-brand .unknown-credit-card {
+  display: block;
+  background: url(../images/cc/unknown.png);
+  background-size: 30px 25px!important;
+  top:39px!important;
+}
+
+#startbooking-flow .checkout .row .field .card-brand .card-visa {
+  display: block;
+  background: url(../images/cc/visa.svg);
+  background-size: 30px 20px;
+}
+
+#startbooking-flow .checkout .row .field .card-brand .card-mastercard {
+  display: block;
+  background: url(../images/cc/mastercard.svg);
+  background-size: 30px 20px;
+}
+
+#startbooking-flow .checkout .row .field .card-brand .card-american-express {
+  display: block;
+  background: url(../images/cc/amex.svg);
+  background-size: 30px 20px;
+}
+
+#startbooking-flow .checkout .row .field .card-brand .card-discover {
+  display: block;
+  background: url(../images/cc/discover.svg);
+  background-size: 30px 20px;
+}
+
+#startbooking-flow .checkout .row .field .card-brand .card-diners {
+  display: block;
+  background: url(../images/cc/diners.svg);
+  background-size: 30px 20px;
+}
+
+#startbooking-flow .checkout .row .field .card-brand .card-jcb {
+  display: block;
+  background: url(../images/cc/jcb.svg);
+  background-size: 30px 20px;
+}
+
+#startbooking-flow .checkout .row .field .card-brand .card-union-pay {
+  display: block;
+  background: url(../images/cc/unionpay.svg);
+  background-size: 30px 20px;
+}
+
+#startbooking-flow .checkout .row .field.third-width {
+	width: 33%;
+}
+
+#startbooking-flow .checkout .row .field.half-width {
+	width: 50%;
+}
+#startbooking-flow .checkout {
+	visibility: hidden;
+}
+#startbooking-flow .checkout .row .field .card-checkout-label {
+	visibility:hidden;
+}
+#startbooking-flow .checkout .row .field .card-checkout-input {
+	border: 1px solid #ccc;
+	padding: 15px 8px;
+	visibility:hidden;
+	background-color: #fff;
+}
+#startbooking-flow .checkout.showInput,
+#startbooking-flow .checkout .row .field .card-checkout-label.showInput,
+#startbooking-flow .checkout .row .field .card-checkout-input.showInput {
+	visibility:visible;
+}
+
+#startbooking-flow .not-secure-notice {
+	background-color: #e8000069;
+	border: 1px solid #ffa6a6;
+}
+
+#startbooking-flow .not-secure-notice p {
+	padding: 20px;
+	margin-bottom: 0px;
+	font-size: 14px;
+}
+
 .popover {
 	border: 1px solid #ccc;
 	background-color: #fff;
@@ -269,14 +431,14 @@ border-radius: 0 !important;
 
 #startbooking-flow table.sb-session-details{
 	width: 100%;
-	border: 1px solid #aaa;
+	/*border: 1px solid #aaa;*/
 }
 #startbooking-flow table.sb-session-details td {
 	padding: 5px;
 	vertical-align: top;
 }
 #startbooking-flow table.sb-session-details tr {
-	border-bottom: 1px solid #aaa;
+	/*border-bottom: 1px solid #aaa;*/
 }
 #startbooking-flow table.sb-session-details tr:last-of-type{
 	border-bottom: 0px;
