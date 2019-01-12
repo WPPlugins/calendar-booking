@@ -278,7 +278,7 @@ function cbsb_join_group() {
 		$response = array(
 			'status' => 'success',
 			'data' => array(
-				'customers'     => $customer,
+				'customers'     => array( $customer ),
 				'requested'     => 1,
 				'confirmed'     => 1
 			)
