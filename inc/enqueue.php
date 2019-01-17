@@ -17,7 +17,7 @@ add_action( 'admin_init', 'cbsb_admin_main_js' );
 
 function cbsb_fe_script() {
 	global $cbsb;
-	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.af9b22ea.js' );
+	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.425af922.js' );
 
 	$initial_state =  new stdClass();
 	$initial_state->step = 'services';
@@ -57,7 +57,7 @@ function cbsb_fe_script() {
 			250 => 'confirmation'
 		),
 		'skipSteps'    => array(),
-		'isAdmin'   => $isAdmin
+		'isAdmin'      => $isAdmin
 	);
 
 	if ( $settings['automatic_provider'] == 'true' ) {
