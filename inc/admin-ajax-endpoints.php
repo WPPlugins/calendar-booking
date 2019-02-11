@@ -114,14 +114,12 @@ function cbsb_process_appointment() {
 		$requires_payment = false;
 	}
 
-	$allow_payment = array(
+	$allow_payment_array = array(
 		(false !== strpos( get_option( 'siteurl' ), 'https:' ) ),
 		(false !== strpos( $details->payments->payment_key, '_test' ) )
 	);
 
-	$allow_payment = ( array_search( true, $allow_payment ) ) ? true : false;
-
-	if ( $requires_payment && $allow_payment ) {
+	if ( $requires_payment && in_array( true, $allow_payment_array ) ) {
 
 		if ( ! isset( $_POST['token'] ) ) {
 			wp_send_json( array(
