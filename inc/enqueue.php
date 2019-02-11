@@ -37,6 +37,13 @@ function cbsb_fe_script() {
 		$isAdmin = null;
 	}
 
+	$all_services = $cbsb->get( 'services', null, false );
+
+	if (isset($all_services['data']) && property_exists( $all_services['data'], 'all_services' )) {
+		$all_services = $all_services['data'];
+		$initial_state->all_services = $all_services->all_services;
+	}
+
 	$wp_data = array(
 		'baseUrl'      => admin_url( 'admin-ajax.php' ),
 		'endPoints'    => array(
