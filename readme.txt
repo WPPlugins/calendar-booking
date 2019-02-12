@@ -3,7 +3,7 @@ Contributors: startbooking
 Tags: calendar booking, booking calendar, booking system, appointments, scheduling, booking, availability calendar, group booking, booking form, fitness booking, fitness scheduling, class scheduling, class booking, class calendar, group classes, yoga scheduling, yoga classes, salon scheduling, salon booking form, salon appointments, barbers, salon calendar, med spa scheduling, med spa booking, booking for med spas, appointment calendar for spa, appointmenets for salon
 Requires at least: 4.0
 Tested up to: 5.0.3
-Stable tag: 1.5.4
+Stable tag: 1.5.5
 License: GNU General Public License v2.0 or later
 
 The best WordPress calendar booking plugin. Easily schedule and book online appointments directly from your WordPress website.
@@ -126,3 +126,21 @@ While we strive to provide the best calendar booking plugin, we know sometimes i
 4. If you already have an account, click the connect my account button and input your Start Booking credentials. If you don't have an account, click the Get Started button to get an account started. 
 5. After you have connected your Start Booking account, the connection screen will go away and we will create a page on your domain at /book-now where you can see your default calendar booking flow.
 6. Feel free to make changes to the settings and configuration for your calendar booking experience from wp-admin and the Start Booking platform.
+
+== Changelog ==
+= 1.5.5: January 16, 2019 =
+- Fixed: Typo & payment bug
+= 1.5.4: January 16, 2019 =
+- Fixed: Payment bug caused by falsy response
+= 1.5.3: January 16, 2019 =
+- Fixed: Missing variable on initialState
+= 1.5.2: January 16, 2019 =
+- Fixed: Conflict between mixpanel and stripe
+= 1.5.0: January 4, 2019 =
+- Released: Payments via Stripe
+= 1.4.0: November 24, 2018 =
+- Release: Allow provider to be selected during booking flow
+= 1.3.0: November 11, 2018 =
+- Release: Group / Class booking for one to many booking
+= 1.2.0: August 11, 2018 =
+- Release: Progress bar to indicate where you are in the booking flow

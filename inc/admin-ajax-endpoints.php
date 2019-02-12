@@ -115,8 +115,8 @@ function cbsb_process_appointment() {
 	}
 
 	$allow_payment_array = array(
-		(false !== strpos( get_option( 'siteurl' ), 'https:' ) ),
-		(false !== strpos( $details->payments->payment_key, '_test' ) )
+		( false !== strpos( get_option( 'siteurl' ), 'https:' ) ),
+		( false !== strpos( $details->payments->payment_key, '_test' ) )
 	);
 
 	if ( $requires_payment && in_array( true, $allow_payment_array ) ) {
@@ -202,7 +202,7 @@ function cbsb_process_appointment() {
 	if ( empty( $response['unconfirmed_appointments'] ) &&
 		count( (array) $service_appointments ) === count( $response['confirmed_appointments'] )
 	) {
-		if ( $requires_payment && $allow_payment ) {
+		if ( $requires_payment && in_array( true, $allow_payment_array ) ) {
 			$payment_args['appointments'] = array_column( $response['confirmed_appointments'], 'appointment_uid' );
 			$capture = $cbsb->post( 'charge/capture', $payment_args );
 		}

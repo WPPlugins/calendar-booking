@@ -513,8 +513,17 @@ $current_settings = cbsb_current_settings();
 							<p class="tip"><?php _e( 'Set a limit for how far in advance a customer can book an appointment.', 'calendar-booking' ); ?></p>
 							<select name="booking-window" id="booking-window">
 								<option value="0" <?php selected( $current_settings['booking_window'], 0 ); ?>>No Limit</option>
+								<option value="<?php echo WEEK_IN_SECONDS; ?>" <?php selected( $current_settings['booking_window'], WEEK_IN_SECONDS ); ?>>
+									<?php _e( '1 Week', 'calendar-booking' ); ?>
+								</option>
+								<option value="<?php echo WEEK_IN_SECONDS * 2; ?>" <?php selected( $current_settings['booking_window'], WEEK_IN_SECONDS * 2 ); ?>>
+									<?php _e( '2 Weeks', 'calendar-booking' ); ?>
+								</option>
+								<option value="<?php echo WEEK_IN_SECONDS * 3; ?>" <?php selected( $current_settings['booking_window'], WEEK_IN_SECONDS * 3 ); ?>>
+									<?php _e( '3 Weeks', 'calendar-booking' ); ?>
+								</option>
 								<option value="<?php echo MONTH_IN_SECONDS; ?>" <?php selected( $current_settings['booking_window'], MONTH_IN_SECONDS ); ?>>
-									1 <?php _e( 'Month', 'calendar-booking' ); ?>
+									<?php _e( 'Month', 'calendar-booking' ); ?>
 								</option>
 								<option value="<?php echo MONTH_IN_SECONDS * 2; ?>" <?php selected( $current_settings['booking_window'], MONTH_IN_SECONDS * 2 ); ?>>2 <?php _e( 'Months', 'calendar-booking' ); ?></option>
 								<option value="<?php echo MONTH_IN_SECONDS * 3; ?>" <?php selected( $current_settings['booking_window'], MONTH_IN_SECONDS * 3 ); ?>>3 <?php _e( 'Months', 'calendar-booking' ); ?></option>
