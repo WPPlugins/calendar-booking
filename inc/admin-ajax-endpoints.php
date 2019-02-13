@@ -108,7 +108,7 @@ function cbsb_process_appointment() {
 		$details = $details['data'];
 	}
 
-	if (property_exists( $details, 'payments' ) && property_exists( $details->payments, 'requires_payment_to_book' ) ) {
+	if ( property_exists( $details, 'payments' ) && property_exists( $details->payments, 'requires_payment_to_book' ) ) {
 		$requires_payment = $details->payments->requires_payment_to_book;
 	} else {
 		$requires_payment = false;
@@ -119,8 +119,13 @@ function cbsb_process_appointment() {
 		( false !== strpos( $details->payments->payment_key, '_test' ) )
 	);
 
-	if ( $requires_payment && in_array( true, $allow_payment_array ) ) {
+	$allow_payment = in_array( true, $allow_payment_array );
 
+	if ( $price == 0 || 'https:' != $_POST['protocol'] ) {
+		$allow_payment = false;
+	}
+
+	if ( $requires_payment &&  $allow_payment ) {
 		if ( ! isset( $_POST['token'] ) ) {
 			wp_send_json( array(
 				'status'     => 'error',
@@ -202,7 +207,7 @@ function cbsb_process_appointment() {
 	if ( empty( $response['unconfirmed_appointments'] ) &&
 		count( (array) $service_appointments ) === count( $response['confirmed_appointments'] )
 	) {
-		if ( $requires_payment && in_array( true, $allow_payment_array ) ) {
+		if ( $requires_payment && $allow_payment ) {
 			$payment_args['appointments'] = array_column( $response['confirmed_appointments'], 'appointment_uid' );
 			$capture = $cbsb->post( 'charge/capture', $payment_args );
 		}
