@@ -114,18 +114,23 @@ function cbsb_process_appointment() {
 		$requires_payment = false;
 	}
 
-	$allow_payment_array = array(
+	$can_pay_options = array(
 		( false !== strpos( get_option( 'siteurl' ), 'https:' ) ),
-		( false !== strpos( $details->payments->payment_key, '_test' ) )
+		( false !== strpos( $details->payments->payment_key, '_test' ) ),
+		( 0 != $price ),
+		('https:' == $_POST['protocol'])
 	);
 
-	$allow_payment = in_array( true, $allow_payment_array );
+	$can_pay = in_array( true, $can_pay_options );
 
-	if ( $price == 0 || 'https:' != $_POST['protocol'] ) {
-		$allow_payment = false;
-	}
+	$do_payment_options = array(
+		( $requires_payment && $can_pay ),
+		( $can_pay && ! is_null( $details->payments->payment_key ) && isset( $_POST['token'] ) )
+	);
 
-	if ( $requires_payment &&  $allow_payment ) {
+	$do_pay = in_array( true, $do_payment_options );
+
+	if ( $do_pay ) {
 		if ( ! isset( $_POST['token'] ) ) {
 			wp_send_json( array(
 				'status'     => 'error',
@@ -207,7 +212,7 @@ function cbsb_process_appointment() {
 	if ( empty( $response['unconfirmed_appointments'] ) &&
 		count( (array) $service_appointments ) === count( $response['confirmed_appointments'] )
 	) {
-		if ( $requires_payment && $allow_payment ) {
+		if ( $do_pay ) {
 			$payment_args['appointments'] = array_column( $response['confirmed_appointments'], 'appointment_uid' );
 			$capture = $cbsb->post( 'charge/capture', $payment_args );
 		}
@@ -238,13 +243,6 @@ function cbsb_join_group() {
 		);
 	}
 
-	$price = ( property_exists( $request['cart'], 'price' ) ) ? $request['cart']->price: 0;
-
-	$order = array(
-		'schedule_url_string' => $request['cart']->schedule_url_string,
-		'schedule_occurrence' => (int) $request['cart']->occurrence
-	);
-
 	//Assign first customer since multiple customers is not supported at this time
 	$customer = $request['customers'][0];
 
@@ -266,12 +264,72 @@ function cbsb_join_group() {
 		}
 	}
 
+	$details = $cbsb->get( 'account/details' );
+
+	if ( 'success' == $details['status'] ) {
+		$details = $details['data'];
+	}
+
+	$can_pay_options = array(
+		( false !== strpos( get_option( 'siteurl' ), 'https:' ) ),
+		( false !== strpos( $details->payments->payment_key, '_test' ) ),
+		( 0 != $price ),
+		('https:' == $_POST['protocol'])
+	);
+
+	$can_pay = in_array( true, $can_pay_options );
+
+	$do_payment_options = array(
+		( $requires_payment && $can_pay ),
+		( $can_pay && ! is_null( $details->payments->payment_key ) && isset( $_POST['token'] ) )
+	);
+
+	$do_pay = in_array( true, $do_payment_options );
+	if ( $do_pay ) {
+		if ( ! isset( $request['token'] ) ) {
+			wp_send_json( array(
+				'status'  => 'error',
+				'message' => 'Unable to identify card.',
+				'error_type' => 'toast',
+			) );
+		} else {
+			$payment_args = array(
+				'token'               => $request['token'],
+				'card'                => $request['card'],
+				'customer_url_string' => $customer->cust_uid,
+				'schedules'           => array( $request['cart']->schedule_url_string ),
+				'occurrence'          => (int) $request['cart']->occurrence
+			);
+			$preauth = $cbsb->post( 'charge/create', $payment_args );
+		}
+
+		if ( ! $preauth['data']->authorized || is_null( $preauth['data']->authorized ) ) {
+			wp_send_json( array(
+				'status'     => 'error',
+				'message'    => 'Unable to authorize charge.',
+				'error_type' => 'toast',
+			) );
+		} else {
+			$payment_args['charge'] = $preauth['data']->charge;
+		}
+	}
+
+	$order = array(
+		'schedule_url_string' => $request['cart']->schedule_url_string,
+		'schedule_occurrence' => (int) $request['cart']->occurrence
+	);
+
 	$join_response = $cbsb->post( 'customers/' . $customer->cust_uid . '/schedules', $order, false);
 
 	if ( isset( $join_response['status'] ) && 'success' == $join_response['status'] ) {
 		$join_response = $join_response['data'];
 		if ( isset( $join_response->data ) && $join_response->data ) {
 			$customer->confirmed = $join_response->data;
+			if ( $do_pay ) {
+				$payment_args = wp_parse_args( $payment_args, $order );
+				$payment_args['meta'] = $join_response->data;
+				$capture = $cbsb->post( 'charge/capture', $payment_args );
+			}
 		} else if ( property_exists( $join_response, 'data' ) && is_null( $join_response->data ) && property_exists( $join_response, 'message' ) ) {
 			wp_send_json( array( 'status' => 'error', 'message' => $join_response->message, 'error_type' => 'blocking' ) );
 		}
@@ -293,7 +351,6 @@ function cbsb_join_group() {
 			'error_type' => 'blocking'
 		);
 	}
-
 	wp_send_json( $response );
 }
 add_action( 'wp_ajax_cbsb_join_group', 'cbsb_join_group' );
@@ -313,14 +370,21 @@ function cbsb_get_openings() {
 	$response = array( 'data' => null );
 	if ( isset( $_POST['date'] ) && isset( $_POST['services'] ) && is_array( $_POST['services'] ) ) {
 		$settings = cbsb_current_settings();
-		if ( $settings['booking_window'] && (strtotime( $_POST['date'] ) > time() + $settings['booking_window'])) {
+		$timezone = cbsb_get_account_timezone();
+		date_default_timezone_set( $timezone );
+		$today_time = strtotime( '12:00am ' . date( 'Y-m-d' ) . ' ' . $timezone );
+		if ( $settings['booking_window_end'] && ( strtotime( '12:00pm ' . $_POST['date'] . $timezone ) > $today_time + $settings['booking_window_end'] ) ) {
 			$response['data']['status'] = 'success';
 			$response['data']['bookable_appointments'] = array();
-			$response['data']['info'][] = 'Appointment selected too far in future.';
+			$response['data']['info'][] = 'Date is past the allowed booking window.';
+		} else if ( $settings['booking_window_start'] && ( strtotime('12:00am ' . $_POST['date'] . $timezone ) < $today_time + $settings['booking_window_start'] ) ) {
+			$response['data']['status'] = 'success';
+			$response['data']['bookable_appointments'] = array();
+			$response['data']['info'][] = 'Date is before the allowed booking window.';
 		} else {
 			$params = array(
-				'date' => date_format( date_create( $_POST['date'] ), "Y-m-d" ),
-				'services' => array_map( 'esc_attr', $_POST['services']) ,
+				'date' => date_format( date_create( $_POST['date'] ), 'Y-m-d' ),
+				'services' => array_map( 'esc_attr', $_POST['services'] ),
 			);
 			if ( isset( $_POST['provider'] ) ) {
 				$params['users'] = array( esc_attr( $_POST['provider'] ) );

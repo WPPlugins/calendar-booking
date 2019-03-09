@@ -510,25 +510,31 @@ $current_settings = cbsb_current_settings();
 					<div class="form-group">
 						<label for="name" class="col-md-2 control-label"><?php _e( 'Booking Window', 'calendar-booking' ); ?></label>
 						<div class="col-md-10">
+							<p class="tip"><?php _e( 'Set a limit for how soon a customer can book an appointment.', 'calendar-booking' ); ?></p>
+							<input 
+								type="text"
+								id="booking-window-start-qty"
+								name="booking-window-start-qty"
+								value="<?php echo (int) $current_settings['booking_window_start_qty']; ?>"
+							/>
+							<select name="booking-window-start-type" id="booking-window-start-type">
+								<option value="none" <?php selected( $current_settings['booking_window_start_type'], 'none' ); ?>>Immediately</option>
+								<option value="days" <?php selected( $current_settings['booking_window_start_type'], 'days' ); ?>>Day(s)</option>
+								<option value="weeks" <?php selected( $current_settings['booking_window_start_type'], 'weeks' ); ?>>Week(s)</option>
+							</select>
+
 							<p class="tip"><?php _e( 'Set a limit for how far in advance a customer can book an appointment.', 'calendar-booking' ); ?></p>
-							<select name="booking-window" id="booking-window">
-								<option value="0" <?php selected( $current_settings['booking_window'], 0 ); ?>>No Limit</option>
-								<option value="<?php echo WEEK_IN_SECONDS; ?>" <?php selected( $current_settings['booking_window'], WEEK_IN_SECONDS ); ?>>
-									<?php _e( '1 Week', 'calendar-booking' ); ?>
-								</option>
-								<option value="<?php echo WEEK_IN_SECONDS * 2; ?>" <?php selected( $current_settings['booking_window'], WEEK_IN_SECONDS * 2 ); ?>>
-									<?php _e( '2 Weeks', 'calendar-booking' ); ?>
-								</option>
-								<option value="<?php echo WEEK_IN_SECONDS * 3; ?>" <?php selected( $current_settings['booking_window'], WEEK_IN_SECONDS * 3 ); ?>>
-									<?php _e( '3 Weeks', 'calendar-booking' ); ?>
-								</option>
-								<option value="<?php echo MONTH_IN_SECONDS; ?>" <?php selected( $current_settings['booking_window'], MONTH_IN_SECONDS ); ?>>
-									<?php _e( 'Month', 'calendar-booking' ); ?>
-								</option>
-								<option value="<?php echo MONTH_IN_SECONDS * 2; ?>" <?php selected( $current_settings['booking_window'], MONTH_IN_SECONDS * 2 ); ?>>2 <?php _e( 'Months', 'calendar-booking' ); ?></option>
-								<option value="<?php echo MONTH_IN_SECONDS * 3; ?>" <?php selected( $current_settings['booking_window'], MONTH_IN_SECONDS * 3 ); ?>>3 <?php _e( 'Months', 'calendar-booking' ); ?></option>
-								<option value="<?php echo MONTH_IN_SECONDS * 6; ?>" <?php selected( $current_settings['booking_window'], MONTH_IN_SECONDS * 6 ); ?>>6 <?php _e( 'Months', 'calendar-booking' ); ?></option>
-								<option value="<?php echo YEAR_IN_SECONDS; ?>" <?php selected( $current_settings['booking_window'], YEAR_IN_SECONDS ); ?>>1 <?php _e( 'Year', 'calendar-booking' ); ?></option>
+							<input 
+								type="text"
+								id="booking-window-end-qty"
+								name="booking-window-end-qty"
+								value="<?php echo (int) $current_settings['booking_window_end_qty']; ?>"
+							/>
+							<select name="booking-window-end-type" id="booking-window-end-type">
+								<option value="days" <?php selected( $current_settings['booking_window_end_type'], 'days' ); ?>>Day(s)</option>
+								<option value="weeks" <?php selected( $current_settings['booking_window_end_type'], 'weeks' ); ?>>Week(s)</option>
+								<option value="months" <?php selected( $current_settings['booking_window_end_type'], 'months' ); ?>>Month(s)</option>
+								<option value="none" <?php selected( $current_settings['booking_window_end_type'], 'none' ); ?>>No Limit</option>
 							</select>
 						</div>
 					</div>

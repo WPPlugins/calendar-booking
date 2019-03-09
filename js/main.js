@@ -136,24 +136,62 @@ jQuery( document ).ready( function( $ ) {
 		}
 	});
 
-	$('#booking-window').change(function () {
-		var booking_window = $( '#booking-window' ).val();
-		cbsb_update_setting( 'booking_window', booking_window );
+	if ( $('#booking-window-start-type').val() == 'none' ) {
+		$('#booking-window-start-qty').hide();
+	}
+
+	if ( $('#booking-window-end-type').val() == 'none' ) {
+		$('#booking-window-end-qty').hide();
+	}
+
+	$('#booking-window-start-type').change(function() {
+		if ( $('#booking-window-start-type').val() !== 'none' ) {
+			$('#booking-window-start-qty').show();
+		} else {
+			$('#booking-window-start-qty').hide();
+		}
+		cbsb_update_setting( 'booking_window_start_type', $( '#booking-window-start-type' ).val() );
+	} );
+
+	$('#booking-window-end-type').change(function() {
+		if ( $('#booking-window-end-type').val() !== 'none' ) {
+			$('#booking-window-end-qty').show();
+		} else {
+			$('#booking-window-end-qty').hide();
+		}
+		cbsb_update_setting( 'booking_window_end_type', $( '#booking-window-end-type' ).val() );
+	} );
+
+	$( '#booking-window-start-qty' ).focus(function () {
+		window.cbsb_booking_window_start_type = $( '#booking-window-start-qty' ).val();
+	});
+
+	$( '#booking-window-end-qty' ).focus(function () {
+		window.cbsb_booking_window_end_type = $( '#booking-window-end-qty' ).val();
+	});
+
+	$( '#booking-window-start-qty' ).blur(function () {
+		if ( $( '#booking-window-start-qty' ).val() != window.cbsb_booking_window_start_type ) {
+			cbsb_update_setting( 'booking_window_start_qty', $( '#booking-window-start-qty' ).val() );
+		}
+	});
+
+	$( '#booking-window-end-qty' ).blur(function () {
+		if ( $( '#booking-window-end-qty' ).val() != window.cbsb_booking_window_end_type ) {
+			cbsb_update_setting( 'booking_window_end_qty', $( '#booking-window-end-qty' ).val() );
+		}
 	});
 
 	$('#appointment-use-visitor-timezone').change(function () {
-		var booking_window = $( '#appointment-use-visitor-timezone' ).val();
-		cbsb_update_setting( 'appointment_use_visitor_timezone', booking_window );
+		cbsb_update_setting( 'appointment_use_visitor_timezone', $( '#appointment-use-visitor-timezone' ).val() );
 	});
 
 	$('#group-use-visitor-timezone').change(function () {
-		var booking_window = $( '#group-use-visitor-timezone' ).val();
-		cbsb_update_setting( 'group_use_visitor_timezone', booking_window );
+		cbsb_update_setting( 'group_use_visitor_timezone', $( '#group-use-visitor-timezone' ).val() );
 	});
 
 	$('#default-class-view').change(function () {
-		var booking_window = $( '#default-class-view' ).val();
-		cbsb_update_setting( 'default_class_view', booking_window );
+		cbsb_update_setting( 'default_class_view', $( '#default-class-view' ).val() );
 	});
 
 	$('#save_colors').click( function() {

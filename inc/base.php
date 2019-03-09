@@ -130,14 +130,59 @@ function cbsb_current_settings() {
 		'service_destination'               => '',
 		'automatic_provider'                => 'true',
 		'appointment_use_visitor_timezone'  => 'true',
-		'group_use_visitor_timezone'        => 'true'
+		'group_use_visitor_timezone'        => 'true',
+		'booking_window_start_qty'          => 0,
+		'booking_window_end_qty'            => 'none',
+		'booking_window_start_type'         => 0,
+		'booking_window_end_type'           => 'none'
 	);
 
 	$current_settings = get_option( 'start_booking_settings' );
 
 	$current_settings = wp_parse_args( $current_settings, $defaults );
 
+	$current_settings = cbsb_calculate_window( $current_settings );
+
 	return $current_settings;
+}
+
+function cbsb_calculate_window( $settings ) {
+	switch ( $settings['booking_window_start_type'] ) {
+		case 'days':
+			$start_multiplier = DAY_IN_SECONDS;
+			break;
+		case 'weeks':
+			$start_multiplier = WEEK_IN_SECONDS;
+			break;
+		case 'months':
+			$start_multiplier = MONTH_IN_SECONDS;
+			break;
+		default:
+			$start_multiplier = 0;
+			break;
+	}
+
+	$end_multiplier = 0;
+	switch ( $settings['booking_window_end_type'] ) {
+		case 'days':
+			$end_multiplier = DAY_IN_SECONDS;
+			break;
+		case 'weeks':
+			$end_multiplier = WEEK_IN_SECONDS;
+			break;
+		case 'months':
+			$end_multiplier = MONTH_IN_SECONDS;
+			break;
+		default:
+			$end_multiplier = 0;
+			break;
+	}
+
+	$settings['booking_window_start'] = $settings['booking_window_start_qty'] * $start_multiplier;
+
+	$settings['booking_window_end'] = $settings['booking_window_end_qty'] * $end_multiplier;
+
+	return $settings;
 }
 
 function cbsb_account_subscription() {

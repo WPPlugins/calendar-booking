@@ -17,13 +17,22 @@ add_action( 'admin_init', 'cbsb_admin_main_js' );
 
 function cbsb_fe_script() {
 	global $cbsb;
-	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.fdb11a27.js' );
-	
+	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.9cdb1e2b.js' );
+
+	$settings = cbsb_current_settings();
+	if ( $settings['booking_window_start'] ) {
+		$start_time = time() + $settings['booking_window_start'] + DAY_IN_SECONDS;
+	} else {
+		$start_time = time();
+	}
+
 	$initial_state =  new stdClass();
 	$initial_state->step = 'services';
 	$initial_state->default_cart = array();
+	$initial_state->dateTime = $start_time;
 
-	$settings = cbsb_current_settings();
+	$initial_state->day = (int) date( 'j', $start_time );
+	$initial_state->month = (int) date( 'n', $start_time );
 
 	$initial_classes_state = new stdClass();
 	$initial_classes_state->groupFilter = new stdClass();
@@ -31,7 +40,7 @@ function cbsb_fe_script() {
 	$initial_classes_state->customers = array();
 	$initial_classes_state->step = ( $settings['default_class_view'] == 'list' ) ? 1 : 2;
 
-	if (is_user_logged_in() && current_user_can( 'administrator' ) ) {
+	if ( is_user_logged_in() && current_user_can( 'administrator' ) ) {
 		$isAdmin = 'true';
 	} else {
 		$isAdmin = null;
@@ -39,7 +48,7 @@ function cbsb_fe_script() {
 
 	$all_services = $cbsb->get( 'services', null, false );
 
-	if (isset($all_services['data']) && property_exists( $all_services['data'], 'all_services' )) {
+	if ( isset( $all_services['data'] ) && property_exists( $all_services['data'], 'all_services' ) ) {
 		$all_services = $all_services['data'];
 		$initial_state->all_services = $all_services->all_services;
 	}
@@ -85,13 +94,13 @@ function cbsb_fe_script() {
 		$details = $details['data'];
 	}
 
-	if (property_exists( $details, 'payments' ) && property_exists( $details->payments, 'requires_payment_to_book' ) ) {
-		$requires_payment = $details->payments->requires_payment_to_book;
+	if ( property_exists( $details, 'payments' ) && property_exists( $details->payments, 'payment_key' ) ) {
+		$allow_payment = true;
 	} else {
-		$requires_payment = false;
+		$allow_payment = false;
 	}
 
-	if ( $requires_payment ) {
+	if ( $allow_payment ) {
 		wp_enqueue_script( 'cbsb-stripe-v3', 'https://js.stripe.com/v3/' );
 	}
 	wp_enqueue_script( 'cbsb-react-js' );
