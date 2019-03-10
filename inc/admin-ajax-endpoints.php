@@ -115,13 +115,15 @@ function cbsb_process_appointment() {
 	}
 
 	$can_pay_options = array(
-		( false !== strpos( get_option( 'siteurl' ), 'https:' ) ),
+		( false !== strpos( get_option( 'siteurl' ), 'https:' ) && ( 'https:' == $_POST['protocol'] ) ),
 		( false !== strpos( $details->payments->payment_key, '_test' ) ),
-		( 0 != $price ),
-		('https:' == $_POST['protocol'])
 	);
 
-	$can_pay = in_array( true, $can_pay_options );
+	if ( in_array( true, $can_pay_options ) && ( 0 != $price ) ) {
+		$can_pay = true;
+	} else {
+		$can_pay = false;
+	}
 
 	$do_payment_options = array(
 		( $requires_payment && $can_pay ),
@@ -173,23 +175,20 @@ function cbsb_process_appointment() {
 			continue;
 		}
 
-		foreach ( $required_key as $key ) {
-			if ( ! isset( $service_appointment->{ $required_value } ) ) {
-				continue;
-			}
-		}
-
 		$appointment = array(
 			'requested_time'         => (string) $service_appointment->duration,
 			'customer_url_string'    => $cust_uid,
 			'service_url_strings'    => array( $service_appointment->service_url_string ),
-			'selected_room'          => (string) $service_appointment->room_url_string,
 			'date'                   => date_format( date_create( $service_appointment->start_time ), "Y-m-d" ),
 			'appointment_start_time' => date_format( date_create( $service_appointment->start_time ), "Y-m-d H:i:00" ),
 			'selected_user'          => (string) $service_appointment->user_url_string,
 			'all_available_users'    => array( $service_appointment->user_url_string ),
 			'hash_group'             => $hash_group,
 		);
+
+		if ( property_exists( $service_appointment, 'room_url_string' ) ) {
+			$appointment['selected_room'] = $service_appointment->room_url_string;
+		}
 
 		$appointment = array_filter( $appointment );
 
@@ -271,13 +270,15 @@ function cbsb_join_group() {
 	}
 
 	$can_pay_options = array(
-		( false !== strpos( get_option( 'siteurl' ), 'https:' ) ),
+		( false !== strpos( get_option( 'siteurl' ), 'https:' ) && ( 'https:' == $_POST['protocol'] ) ),
 		( false !== strpos( $details->payments->payment_key, '_test' ) ),
-		( 0 != $price ),
-		('https:' == $_POST['protocol'])
 	);
 
-	$can_pay = in_array( true, $can_pay_options );
+	if ( in_array( true, $can_pay_options ) && ( 0 != $price ) ) {
+		$can_pay = true;
+	} else {
+		$can_pay = false;
+	}
 
 	$do_payment_options = array(
 		( $requires_payment && $can_pay ),
