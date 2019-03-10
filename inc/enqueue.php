@@ -17,7 +17,7 @@ add_action( 'admin_init', 'cbsb_admin_main_js' );
 
 function cbsb_fe_script() {
 	global $cbsb;
-	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.9cdb1e2b.js' );
+	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.6e1b9de7.js' );
 
 	$settings = cbsb_current_settings();
 	if ( $settings['booking_window_start'] ) {
