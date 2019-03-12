@@ -86,6 +86,14 @@ function cbsb_process_appointment() {
 		$cust_uid = sanitize_text_field( $_POST['cust_uid'] );
 	}
 
+	if ( ! $cust_uid ) {
+		wp_send_json( array(
+			'status'     => 'error',
+			'message'    => 'Unable to process customer details.',
+			'error_type' => 'blocking',
+		) );
+	}
+
 	if ( is_array( $_POST['service_appointment'] ) ) {
 		$service_appointments = $_POST['service_appointment'];
 	}

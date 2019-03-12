@@ -207,9 +207,8 @@ add_filter( 'cbsb_clean_data_classes', 'cbsb_clean_groups' );
 function cbsb_clean_appointment_create( $appointment ) {
 	$clean_appointment = new stdClass();
 	if ( is_object( $appointment ) ) {
-		$clean_appointment->status = $appointment->status;
-
 		if ( property_exists( $appointment, 'appointment' ) ) {
+			$clean_appointment->status = $appointment->appointment->status;
 			$clean_appointment->appointment_uid = $appointment->appointment->url_string;
 			$clean_appointment->hash_group = $appointment->appointment->hash_group;
 			$clean_appointment->customer = $appointment->customer;
