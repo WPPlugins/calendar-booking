@@ -5,6 +5,7 @@ function cbsb_clean_services( $services ) {
 	if ( property_exists( $services, 'services' ) ) {
 		$services = $services->services;
 		$service_map = array();
+		$type_map = array();
 		if ( is_array( $services ) ) {
 			$clean_services->service_types = array();
 			$clean_services->all_services = array();
@@ -16,9 +17,11 @@ function cbsb_clean_services( $services ) {
 				unset( $service->url_string );
 
 				$service_map[ $service->uid ] = $service;
+
 				$clean_services->all_services[ $service->uid ] = $service;
 				foreach ( $service->types as $type ) {
 					$type->uid = $type->url_string;
+					$type_map[ $type->uid ] = $type;
 
 					if ( ! isset( $clean_services->service_types[ $type->uid ] ) ) {
 						$clean_services->service_types[ $type->url_string ] = new stdClass();
@@ -36,6 +39,7 @@ function cbsb_clean_services( $services ) {
 				}
 			}
 			update_option( 'cbsb_service_map', $service_map );
+			update_option( 'cbsb_service_type_map', $type_map );
 		}
 	}
 	return $clean_services;

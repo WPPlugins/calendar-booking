@@ -182,6 +182,10 @@ jQuery( document ).ready( function( $ ) {
 		}
 	});
 
+	$('#calendar-locale').change(function () {
+		cbsb_update_setting( 'calendar_locale', $( '#calendar-locale' ).val() );
+	});
+
 	$('#appointment-use-visitor-timezone').change(function () {
 		cbsb_update_setting( 'appointment_use_visitor_timezone', $( '#appointment-use-visitor-timezone' ).val() );
 	});

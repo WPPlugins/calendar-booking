@@ -41,7 +41,7 @@ function cbsb_add_services( $wp_data ) {
 		if( ! is_array( $_GET['add_service'] ) ) { $_GET['add_service'] = array( $_GET['add_service'] ); }
 		$wp_data['initialState']->services = array_map( 'esc_html', $_GET['add_service'] );
 
-		$service_details = $cbsb->get( 'services', null, false );
+		$service_details = $cbsb->get( 'services', null, 60 );
 		if ( 'success' == $service_details['status'] && isset( $service_details['data'] ) ) {
 			$wp_data['initialState']->service_types = $service_details['data']->service_types;
 			$wp_data['initialState']->service_names = array();
@@ -104,12 +104,21 @@ function cbsb_account_details( $wp_data = array() ) {
 				}
 			}
 		}
+		if ( isset( $wp_data['account_details']->payments ) ) {
+			$wp_data['account_details']->payments->plugin_name = 'WordPress: Calendar Booking by Start Booking';
+			$wp_data['account_details']->payments->plugin_version = CBSB_VERSION;
+			$wp_data['account_details']->payments->site_url = site_url();
+		}
 	}
 	return $wp_data;
 }
 add_filter( 'cbsb_react_fe', 'cbsb_account_details', 10, 1 );
 
 function cbsb_current_settings() {
+	$locale = cbsb_locale_map_by_key( get_locale() );
+	if ( is_array( $locale ) ) {
+		$locale = $locale['code'];
+	}
 	$defaults = array(
 		'btn_bg_color'                      => '000',
 		'btn_txt_color'                     => 'fff',
@@ -134,7 +143,8 @@ function cbsb_current_settings() {
 		'booking_window_start_qty'          => 0,
 		'booking_window_end_qty'            => 'none',
 		'booking_window_start_type'         => 0,
-		'booking_window_end_type'           => 'none'
+		'booking_window_end_type'           => 'none',
+		'calendar_locale'                   => $locale,
 	);
 
 	$current_settings = get_option( 'start_booking_settings' );
@@ -147,6 +157,9 @@ function cbsb_current_settings() {
 }
 
 function cbsb_calculate_window( $settings ) {
+	$settings['booking_window_start_qty'] = (int) $settings['booking_window_start_qty'];
+	$settings['booking_window_end_qty'] = (int) $settings['booking_window_end_qty'];
+	
 	switch ( $settings['booking_window_start_type'] ) {
 		case 'days':
 			$start_multiplier = DAY_IN_SECONDS;
@@ -259,6 +272,21 @@ function cbsb_set_groups( $wp_data ) {
 }
 add_filter( 'cbsb_react_fe', 'cbsb_set_groups', 10, 1 );
 
+function cbsb_type_map( $wp_data ) {
+	global $cbsb;
+	$type_map = get_option( 'cbsb_service_type_map' );
+	$wp_data['service_type_map'] = $type_map;
+	return $wp_data;
+}
+add_filter( 'cbsb_react_fe', 'cbsb_type_map', 10, 1 );
+
+function cbsb_set_locale( $wp_data ) {
+	global $cbsb;
+	$wp_data['locale'] = $wp_data['settings']['calendar_locale'];
+	return $wp_data;
+}
+add_filter( 'cbsb_react_fe', 'cbsb_set_locale', 10, 1 );
+
 function cbsb_set_users( $wp_data ) {
 	global $cbsb;
 	$users = $cbsb->get( 'services/providers' );
@@ -323,4 +351,594 @@ function cdsb_get_application_loader() {
             instructions how to enable JavaScript in your web browser</a>.
         </noscript>
 	</div>';
+}
+
+function cbsb_get_locale_map() {
+	$map = array(
+		'af' => array(
+			'name' => 'Afrikaans',
+			'code' => 'af',
+		),
+		'ak' => array(
+			'name' => 'Akan',
+			'code' => 'ak',
+		),
+		'sq' => array(
+			'name' => 'Albanian',
+			'code' => 'sq',
+		),
+		'am' => array(
+			'name' => 'Amharic',
+			'code' => 'am',
+		),
+		'ar' => array(
+			'name' => 'Arabic',
+			'code' => 'ar',
+		),
+		'hy' => array(
+			'name' => 'Armenian',
+			'code' => 'hy',
+		),
+		'rup_MK' => array(
+			'name' => 'Aromanian',
+			'code' => 'rup',
+		),
+		'as' => array(
+			'name' => 'Arabic',
+			'code' => 'as',
+		),
+		'ar' => array(
+			'name' => 'Assamese',
+			'code' => 'ar',
+		),
+		'az' => array(
+			'name' => 'Azerbaijani',
+			'code' => 'az',
+		),
+		'az_TR' => array(
+			'name' => 'Azerbaijani (Turkey)',
+			'code' => 'az-tr',
+		),
+		'ba' => array(
+			'name' => 'Bashkir',
+			'code' => 'ba',
+		),
+		'eu' => array(
+			'name' => 'Basque',
+			'code' => 'eu',
+		),
+		'bel' => array(
+			'name' => 'Belarusian',
+			'code' => 'bel',
+		),
+		'bn_BD' => array(
+			'name' => 'Bengali',
+			'code' => 'bn',
+		),
+		'bs_BA' => array(
+			'name' => 'Bosnian',
+			'code' => 'bs',
+		),
+		'bg_BG' => array(
+			'name' => 'Bulgarian',
+			'code' => 'bg',
+		),
+		'my_MM' => array(
+			'name' => 'Burmese',
+			'code' => 'mya',
+		),
+		'ca' => array(
+			'name' => 'Catalan',
+			'code' => 'ca',
+		),
+		'bal' => array(
+			'name' => 'Catalan (Balear)',
+			'code' => 'bal',
+		),
+		'zh_CN' => array(
+			'name' => 'Chinese (China)',
+			'code' => 'zh-cn',
+		),
+		'zh_HK' => array(
+			'name' => 'Chinese (China)',
+			'code' => 'zh-hk',
+		),
+		'zh_TW' => array(
+			'name' => 'Chinese (Taiwan)',
+			'code' => 'zh-tw',
+		),
+		'co' => array(
+			'name' => 'Corsican',
+			'code' => 'co',
+		),
+		'hr' => array(
+			'name' => 'Croatian',
+			'code' => 'hr',
+		),
+		'cs_CZ' => array(
+			'name' => 'Czech',
+			'code' => 'cs',
+		),
+		'da_DK' => array(
+			'name' => 'Danish',
+			'code' => 'da',
+		),
+		'cs_CZ' => array(
+			'name' => 'Czech',
+			'code' => 'cs',
+		),
+		'dv' => array(
+			'name' => 'Dhivehi',
+			'code' => 'dv',
+		),
+		'nl_NL' => array(
+			'name' => 'Dutch',
+			'code' => 'nl',
+		),
+		'nl_BE' => array(
+			'name' => 'Dutch (Belgium)',
+			'code' => 'nl-be',
+		),
+		'en_US' => array(
+			'name' => 'English',
+			'code' => 'en',
+		),
+		'en_AU' => array(
+			'name' => 'English (Australia)',
+			'code' => 'en-au',
+		),
+		'en_CA' => array(
+			'name' => 'English (Canada)',
+			'code' => 'en-ca',
+		),
+		'en_GB' => array(
+			'name' => 'English (UK)',
+			'code' => 'en-gb',
+		),
+		'eo' => array(
+			'name' => 'Esperanto',
+			'code' => 'eo',
+		),
+		'et' => array(
+			'name' => 'Estonian',
+			'code' => 'et',
+		),
+		'fo' => array(
+			'name' => 'Faroese',
+			'code' => 'fo',
+		),
+		'fi' => array(
+			'name' => 'Finnish',
+			'code' => 'fi',
+		),
+		'fr_BE' => array(
+			'name' => 'French (Belgium)',
+			'code' => 'fr-be',
+		),
+		'fr_FR' => array(
+			'name' => 'French (France)',
+			'code' => 'fr',
+		),
+		'fy' => array(
+			'name' => 'Frisian',
+			'code' => 'fy',
+		),
+		'fuc' => array(
+			'name' => 'Fulah',
+			'code' => 'fuc',
+		),
+		'gl_ES' => array(
+			'name' => 'Galician',
+			'code' => 'gl',
+		),
+		'ka_GE' => array(
+			'name' => 'Georgian',
+			'code' => 'ka',
+		),
+		'de_DE' => array(
+			'name' => 'German',
+			'code' => 'de',
+		),
+		'de_CH' => array(
+			'name' => 'German (Switzerland)',
+			'code' => 'de-ch',
+		),
+		'el' => array(
+			'name' => 'Greek',
+			'code' => 'el',
+		),
+		'gn' => array(
+			'name' => 'Guaraní',
+			'code' => 'gn',
+		),
+		'gu_IN' => array(
+			'name' => 'Gujarati',
+			'code' => 'gu',
+		),
+		'haw_US' => array(
+			'name' => 'Hawaiian',
+			'code' => 'haw',
+		),
+		'haz' => array(
+			'name' => 'Hazaragi',
+			'code' => 'haz',
+		),
+		'he_IL' => array(
+			'name' => 'Hebrew',
+			'code' => 'he',
+		),
+		'hi_IN' => array(
+			'name' => 'Hindi',
+			'code' => 'hi',
+		),
+		'hu_HU' => array(
+			'name' => 'Hungarian',
+			'code' => 'hu',
+		),
+		'is_IS' => array(
+			'name' => 'Icelandic',
+			'code' => 'is',
+		),
+		'ido' => array(
+			'name' => 'Ido',
+			'code' => 'ido',
+		),
+		'id_ID' => array(
+			'name' => 'Indonesian',
+			'code' => 'id',
+		),
+		'ga' => array(
+			'name' => 'Irish',
+			'code' => 'ga',
+		),
+		'it_IT' => array(
+			'name' => 'Italian',
+			'code' => 'it',
+		),
+		'ja' => array(
+			'name' => 'Japanese',
+			'code' => 'ja',
+		),
+		'jv_ID' => array(
+			'name' => 'Javanese',
+			'code' => 'jv',
+		),
+		'kn' => array(
+			'name' => 'Kannada',
+			'code' => 'kn',
+		),
+		'kk' => array(
+			'name' => 'Kazakh',
+			'code' => 'kk',
+		),
+		'km' => array(
+			'name' => 'Khmer',
+			'code' => 'km',
+		),
+		'kin' => array(
+			'name' => 'Kinyarwanda',
+			'code' => 'kin',
+		),
+		'ky_KY' => array(
+			'name' => 'Kirghiz',
+			'code' => 'ky',
+		),
+		'ko_KR' => array(
+			'name' => 'Korean',
+			'code' => 'ko',
+		),
+		'ckb' => array(
+			'name' => 'Kurdish (Sorani)',
+			'code' => 'ckb',
+		),
+		'lo' => array(
+			'name' => 'Lao',
+			'code' => 'lo',
+		),
+		'lv' => array(
+			'name' => 'Latvian',
+			'code' => 'lv',
+		),
+		'li' => array(
+			'name' => 'Limburgish',
+			'code' => 'li',
+		),
+		'lin' => array(
+			'name' => 'Lingala',
+			'code' => 'lin',
+		),
+		'lt_LT' => array(
+			'name' => 'Lithuanian',
+			'code' => 'lt',
+		),
+		'lb_LU' => array(
+			'name' => 'Luxembourgish',
+			'code' => 'lb',
+		),
+		'mk_MK' => array(
+			'name' => 'Macedonian',
+			'code' => 'mk',
+		),
+		'mg_MG' => array(
+			'name' => 'Malagasy',
+			'code' => 'mg',
+		),
+		'ms_MY' => array(
+			'name' => 'Malay',
+			'code' => 'ms',
+		),
+		'ml_IN' => array(
+			'name' => 'Malayalam',
+			'code' => 'ml',
+		),
+		'lb_LU' => array(
+			'name' => 'Luxembourgish',
+			'code' => 'lb',
+		),
+		'xmf' => array(
+			'name' => 'Mingrelian',
+			'code' => 'xmf',
+		),
+		'mn' => array(
+			'name' => 'Mongolian',
+			'code' => 'mn',
+		),
+		'me_ME' => array(
+			'name' => 'Montenegrin',
+			'code' => 'me',
+		),
+		'ne_NP' => array(
+			'name' => 'Nepali',
+			'code' => 'ne',
+		),
+		'nb_NO' => array(
+			'name' => 'Norwegian (Bokmål) ',
+			'code' => 'nb',
+		),
+		'nn_NO' => array(
+			'name' => 'Norwegian (Nynorsk)',
+			'code' => 'nn',
+		),
+		'ory' => array(
+			'name' => 'Oriya',
+			'code' => 'ory',
+		),
+		'os' => array(
+			'name' => 'Ossetic',
+			'code' => 'os',
+		),
+		'ps' => array(
+			'name' => 'Pashto',
+			'code' => 'ps',
+		),
+		'fa_IR' => array(
+			'name' => 'Persian',
+			'code' => 'fa',
+		),
+		'fa_AF' => array(
+			'name' => 'Persian (Afghanistan)',
+			'code' => 'fa-af',
+		),
+		'pl_PL' => array(
+			'name' => 'Polish',
+			'code' => 'pl',
+		),
+		'pt_BR' => array(
+			'name' => 'Portuguese (Brazil)',
+			'code' => 'pt-br',
+		),
+		'pt_PT' => array(
+			'name' => 'Portuguese (Portugal) ',
+			'code' => 'pt',
+		),
+		'pa_IN' => array(
+			'name' => 'Punjabi',
+			'code' => 'pa',
+		),
+		'rhg' => array(
+			'name' => 'Rohingya',
+			'code' => 'rhg',
+		),
+		'ro_RO' => array(
+			'name' => 'Romanian',
+			'code' => 'ro',
+		),
+		'ru_RU' => array(
+			'name' => 'Russian',
+			'code' => 'ru',
+		),
+		'ru_UA' => array(
+			'name' => 'Russian (Ukraine)',
+			'code' => 'ru-ua',
+		),
+		'rue' => array(
+			'name' => 'Rusyn',
+			'code' => 'rue',
+		),
+		'sah' => array(
+			'name' => 'Sakha',
+			'code' => 'sah',
+		),
+		'sa_IN' => array(
+			'name' => 'Sanskrit',
+			'code' => 'sa-in',
+		),
+		'srd' => array(
+			'name' => 'Sardinian',
+			'code' => 'srd',
+		),
+		'gd' => array(
+			'name' => 'Scottish Gaelic',
+			'code' => 'gd',
+		),
+		'sr_RS' => array(
+			'name' => 'Serbian',
+			'code' => 'sr',
+		),
+		'sd_PK' => array(
+			'name' => 'Sindhi',
+			'code' => 'sd',
+		),
+		'si_LK' => array(
+			'name' => 'Sinhala',
+			'code' => 'si',
+		),
+		'sk_SK' => array(
+			'name' => 'Slovak',
+			'code' => 'sk',
+		),
+		'sl_SI' => array(
+			'name' => 'Slovenian',
+			'code' => 'sl',
+		),
+		'so_SO' => array(
+			'name' => 'Somali',
+			'code' => 'so',
+		),
+		'azb' => array(
+			'name' => 'South Azerbaijani',
+			'code' => 'azb',
+		),
+		'es_AR' => array(
+			'name' => 'Spanish (Argentina)',
+			'code' => 'es-ar',
+		),
+		'es_CL' => array(
+			'name' => 'Spanish (Chile)',
+			'code' => 'es-cl',
+		),
+		'es_CO' => array(
+			'name' => 'Spanish (Colombia)',
+			'code' => 'es-co',
+		),
+		'es_MX' => array(
+			'name' => 'Spanish (Mexico)',
+			'code' => 'es-mx',
+		),
+		'es_PE' => array(
+			'name' => 'Spanish (Peru)',
+			'code' => 'es-pe',
+		),
+		'es_PR' => array(
+			'name' => 'Spanish (Puerto Rico)',
+			'code' => 'es-pr',
+		),
+		'es_ES' => array(
+			'name' => 'Spanish (Spain)',
+			'code' => 'es',
+		),
+		'es_VE' => array(
+			'name' => 'Spanish (Venezuela)',
+			'code' => 'es-ve',
+		),
+		'su_ID' => array(
+			'name' => 'Sundanese',
+			'code' => 'su',
+		),
+		'sw' => array(
+			'name' => 'Swahili',
+			'code' => 'sw',
+		),
+		'sv_SE' => array(
+			'name' => 'Swedish',
+			'code' => 'sv',
+		),
+		'gsw' => array(
+			'name' => 'Swiss German',
+			'code' => 'gsw',
+		),
+		'tl' => array(
+			'name' => 'Tagalog',
+			'code' => 'tl',
+		),
+		'tg' => array(
+			'name' => 'Tajik',
+			'code' => 'tg',
+		),
+		'tzm' => array(
+			'name' => 'Tamazight (Central Atlas)',
+			'code' => 'tzm',
+		),
+		'ta_IN' => array(
+			'name' => 'Tamil',
+			'code' => 'ta',
+		),
+		'ta_LK' => array(
+			'name' => 'Tamil (Sri Lanka)',
+			'code' => 'ta-lk',
+		),
+		'tt_RU' => array(
+			'name' => 'Tatar',
+			'code' => 'tt',
+		),
+		'te' => array(
+			'name' => 'Telugu',
+			'code' => 'te',
+		),
+		'th' => array(
+			'name' => 'Thai',
+			'code' => 'th',
+		),
+		'bo' => array(
+			'name' => 'Tibetan',
+			'code' => 'bo',
+		),
+		'tir' => array(
+			'name' => 'Tigrinya',
+			'code' => 'tir',
+		),
+		'tr_TR' => array(
+			'name' => 'Turkish',
+			'code' => 'tr',
+		),
+		'tuk' => array(
+			'name' => 'Turkmen',
+			'code' => 'tuk',
+		),
+		'ug_CN' => array(
+			'name' => 'Uighur',
+			'code' => 'ug',
+		),
+		'uk' => array(
+			'name' => 'Ukrainian',
+			'code' => 'uk',
+		),
+		'ur' => array(
+			'name' => 'Urdu',
+			'code' => 'ur',
+		),
+		'uz_UZ' => array(
+			'name' => 'Uzbek',
+			'code' => 'uz',
+		),
+		'vi' => array(
+			'name' => 'Vietnamese',
+			'code' => 'vi',
+		),
+		'wa' => array(
+			'name' => 'Walloon',
+			'code' => 'wa',
+		),
+		'cy' => array(
+			'name' => 'Welsh',
+			'code' => 'cy',
+		),
+		'yor' => array(
+			'name' => 'Yoruba',
+			'code' => 'yor',
+		),
+	);
+	return $map;
+}
+
+function cbsb_locale_map_by_key($wplocale) {
+	$map = cbsb_get_locale_map();
+	if ( isset( $map[ $wplocale ] ) ) {
+		return $map[ $wplocale ];
+	} else {
+		return array(
+			'name' => 'English',
+			'code' => 'en',
+		);
+	}
 }

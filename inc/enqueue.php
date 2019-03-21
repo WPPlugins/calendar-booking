@@ -17,7 +17,7 @@ add_action( 'admin_init', 'cbsb_admin_main_js' );
 
 function cbsb_fe_script() {
 	global $cbsb;
-	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.54ca24a0.js' );
+	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.b662e70b.js' );
 
 	$settings = cbsb_current_settings();
 	if ( $settings['booking_window_start'] ) {
@@ -46,7 +46,7 @@ function cbsb_fe_script() {
 		$isAdmin = null;
 	}
 
-	$all_services = $cbsb->get( 'services', null, false );
+	$all_services = $cbsb->get( 'services', null, 60 );
 
 	if ( isset( $all_services['data'] ) && property_exists( $all_services['data'], 'all_services' ) ) {
 		$all_services = $all_services['data'];

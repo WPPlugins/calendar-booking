@@ -367,7 +367,7 @@ add_action( 'wp_ajax_nopriv_cbsb_join_group', 'cbsb_join_group' );
 
 function cbsb_get_services() {
 	global $cbsb;
-	$services = $cbsb->get( 'services', null, false );
+	$services = $cbsb->get( 'services', null, 60 );
 	if ( isset( $services['status'] ) && $services['status'] == 'success' ) {
 		wp_send_json( $services['data'] );
 	}

@@ -1,6 +1,6 @@
 <?php
 global $cbsb;
-$services = $cbsb->get( 'services', null, false );
+$services = $cbsb->get( 'services', null, 60 );
 $current_settings = cbsb_current_settings();
 ?>
 <div class="container-fluid">
@@ -462,7 +462,11 @@ $current_settings = cbsb_current_settings();
 											<label for="content[common][ServiceType][services]" class="col-md-6 control-label"><?php _e( 'Services', 'calendar-booking' ); ?></label>
 											<input type="text" name="content[common][ServiceType][services]" class="col-md-6" placeholder="<?php esc_attr_e( $content['common']['ServiceType']['services'] );?>"/>
 										</div>
-
+										<br/>
+										<div class="row">
+											<label for="content[common][ServiceBlock][minutes]" class="col-md-6 control-label"><?php _e( 'Minutes', 'calendar-booking' ); ?></label>
+											<input type="text" name="content[common][ServiceBlock][minutes]" class="col-md-6" placeholder="<?php esc_attr_e( $content['common']['ServiceBlock']['minutes'] );?>"/>
+										</div>
 									</div>
 									<div class="form-group col-md-4">
 										
@@ -471,6 +475,36 @@ $current_settings = cbsb_current_settings();
 							</div>
 						</div>
 					</form>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<div class="row start-booking-settings">
+		<div class="col col-md-8 xs-col-12">
+			<div class="panel panel-default">
+				<div class="panel-heading">
+					<?php _e( 'Calendar Locale', 'calendar-booking' ); ?>
+				</div>
+
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Calendar Locale', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<select name="calendar-locale" id="calendar-locale">
+								<option value="inherit" <?php selected( $current_settings['calendar_locale'], 'true' ); ?>>Inherit (from WordPress)</option>
+								<?php
+
+									$options = cbsb_get_locale_map();
+									foreach ( $options as $locale => $details ) {
+										?><option value="<?php _e( $details['code'] ); ?>" <?php selected( $current_settings['calendar_locale'], $details['code'] ); ?>><?php _e( $details['name'] ); ?></option>
+										<?php
+									}
+								?>
+							</select>
+						</div>
+					</div>
 				</div>
 
 			</div>

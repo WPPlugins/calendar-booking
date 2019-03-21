@@ -73,6 +73,7 @@ function cbsb_get_default_copy() {
 			'ServiceBlock' => array(
 				'price'    => __( 'Price', 'calendar-booking' ),
 				'duration' => __( 'Duration', 'calendar-booking' ),
+				'minutes'  => __( 'Minutes', 'calendar-booking' ),
 			),
 			'ServiceType' => array(
 				'services' => __( 'services', 'calendar-booking' ),

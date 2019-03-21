@@ -408,6 +408,11 @@ border-radius: 0 !important;
 	margin: 5px 5px 50px 5px;
 }
 
+#startbooking-flow .sb-service-type-box .sb-short-desc {
+	text-align: center;
+	margin: 5px 5px 20px 5px;
+}
+
 #startbooking-flow .sb-service-box .sb-duration{
 	position: absolute;
 	bottom: 5px;
