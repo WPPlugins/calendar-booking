@@ -217,6 +217,8 @@ function cbsb_clean_appointment_create( $appointment ) {
 			$clean_appointment->hash_group = $appointment->appointment->hash_group;
 			$clean_appointment->customer = $appointment->customer;
 			$clean_appointment->assigned_user = $appointment->assigned_user;
+		} else if (isset($appointment->error)) {
+			$clean_appointment->error_msg = $appointment->error;
 		} else {
 			$clean_appointment->error_msg = 'Unable to create appointment.';
 		}

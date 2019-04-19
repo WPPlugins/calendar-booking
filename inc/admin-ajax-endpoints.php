@@ -213,6 +213,9 @@ function cbsb_process_appointment() {
 			$response['confirmed_appointments'][] = $appointment;
 		} else {
 			$response['unconfirmed_appointments'][] = $appointment;
+			if (property_exists($appointment_response['data'], 'error_msg')) {
+				$response['message'] = $appointment_response['data']->error_msg;
+			}
 		}
 	}
 
@@ -282,6 +285,12 @@ function cbsb_join_group() {
 		( false !== strpos( $details->payments->payment_key, '_test' ) ),
 	);
 
+	if (isset($request['cart']->price)) {
+		$price = $request['cart']->price;
+	} else {
+		$price = 0;
+	}
+
 	if ( in_array( true, $can_pay_options ) && ( 0 != $price ) ) {
 		$can_pay = true;
 	} else {
@@ -294,6 +303,7 @@ function cbsb_join_group() {
 	);
 
 	$do_pay = in_array( true, $do_payment_options );
+
 	if ( $do_pay ) {
 		if ( ! isset( $request['token'] ) ) {
 			wp_send_json( array(
