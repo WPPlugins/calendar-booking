@@ -145,6 +145,7 @@ function cbsb_current_settings() {
 		'booking_window_start_type'         => 0,
 		'booking_window_end_type'           => 'none',
 		'calendar_locale'                   => $locale,
+		'hour_format'                       => 12
 	);
 
 	$current_settings = get_option( 'start_booking_settings' );

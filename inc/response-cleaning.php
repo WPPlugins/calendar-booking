@@ -78,6 +78,7 @@ add_filter( 'cbsb_clean_data_account/details', 'cbsb_clean_account_details' );
 
 function cbsb_clean_openings( $openings ) {
 	$account_timezone = cbsb_get_account_timezone();
+	$settings = cbsb_current_settings();
 	if ( is_object( $openings ) ) {
 		if ( $openings->status == 'success' ) {
 			$clean_appointments = array();
@@ -87,11 +88,19 @@ function cbsb_clean_openings( $openings ) {
 					$start_time = strtotime( $appointment->start_time . ' ' . $account_timezone );
 					$now = time();
 					if ( $start_time > $now ) {
-						$appointment->readable_time = date_format( date_create( $appointment->start_time ), 'g:i a' );
+						if ( (int) $settings['hour_format'] == 24 || $settings['hour_format'] == "24" ){
+							$appointment->readable_time = date_format( date_create( $appointment->start_time ), 'G:i' );
+						} else {
+							$appointment->readable_time = date_format( date_create( $appointment->start_time ), 'g:i a' );
+						}
 						$clean_appointments[ strtotime( $appointment->start_time ) ] = $appointment;
 					}
 				} else {
-					$appointment->readable_time = date_format( date_create( $appointment->start_time ), 'g:i a' );
+					if ( (int) $settings['hour_format'] == 24 || $settings['hour_format'] == "24" ){
+						$appointment->readable_time = date_format( date_create( $appointment->start_time ), 'G:i' );
+					} else {
+						$appointment->readable_time = date_format( date_create( $appointment->start_time ), 'g:i a' );
+					}
 					$clean_appointments[ strtotime( $appointment->start_time ) ] = $appointment;
 				}
 			}

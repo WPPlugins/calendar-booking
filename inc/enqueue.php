@@ -18,7 +18,7 @@ add_action( 'admin_init', 'cbsb_admin_main_js' );
 function cbsb_fe_script() {
 	global $cbsb;
 
-	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.47c7475f.js' );
+	wp_register_script( 'cbsb-react-js', CBSB_BASE_URL . 'js/main.6eeae983.js' );
 
 	$settings = cbsb_current_settings();
 	if ( $settings['booking_window_start'] ) {
@@ -108,7 +108,7 @@ function cbsb_fe_script() {
 }
 
 function cbsb_fe_styles() {
-	
+
 	wp_enqueue_style( 'start-booking-react', CBSB_BASE_URL . 'css/main.82da4d21.css' );
 
 	wp_enqueue_style( 'startbooking-flow', CBSB_BASE_URL . 'css/booking-flow-layout.css' );

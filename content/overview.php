@@ -507,6 +507,18 @@ $current_settings = cbsb_current_settings();
 					</div>
 				</div>
 
+				<div class="panel-body">
+					<div class="form-group">
+						<label for="name" class="col-md-2 control-label"><?php _e( 'Hour Format', 'calendar-booking' ); ?></label>
+						<div class="col-md-10">
+							<select name="hour-format" id="hour-format">
+								<option value="12" <?php selected( (int) $current_settings['hour_format'], 12 ); ?>>12 Hour</option>
+								<option value="24" <?php selected( (int) $current_settings['hour_format'], 24 ); ?>>24 Hour</option>
+							</select>
+						</div>
+					</div>
+				</div>
+
 			</div>
 		</div>
 	</div>
