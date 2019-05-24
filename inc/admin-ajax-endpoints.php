@@ -123,7 +123,7 @@ function cbsb_process_appointment() {
 	}
 
 	$can_pay_options = array(
-		( false !== strpos( get_option( 'siteurl' ), 'https:' ) && ( 'https:' == $_POST['protocol'] ) ),
+		( 'https:' == $_POST['protocol'] ),
 		( false !== strpos( $details->payments->payment_key, '_test' ) ),
 	);
 
@@ -281,7 +281,7 @@ function cbsb_join_group() {
 	}
 
 	$can_pay_options = array(
-		( false !== strpos( get_option( 'siteurl' ), 'https:' ) && ( 'https:' == $_POST['protocol'] ) ),
+		( 'https:' == $_POST['protocol'] ),
 		( false !== strpos( $details->payments->payment_key, '_test' ) ),
 	);
 
