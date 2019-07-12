@@ -1,7 +1,7 @@
 <?php
 
 function cbsb_load_textdomain() {
-	load_plugin_textdomain( 'calendar-booking', false, 'calendar-booking/languages/' );
+	load_plugin_textdomain( 'calendar-booking', false, basename( CBSB_BASE_DIR ) . '/languages/' );
 }
 add_action( 'plugins_loaded', 'cbsb_load_textdomain' );
 
@@ -19,9 +19,16 @@ function cbsb_url_string_to_id( $services ) {
 }
 
 function cbsb_create_booking_page( $title ) {
+	
+	$sb_block = '
+		<!-- wp:calendar-booking/default-booking-flow -->
+		<div id="startbooking-block-default" class="wp-block-calendar-booking-default-booking-flow"></div>
+		<!-- /wp:calendar-booking/default-booking-flow -->
+	';
+
 	$post = array(
 		'post_title'     => $title,
-		'post_content'   => '[startbooking]',
+		'post_content'   => $sb_block,
 		'post_status'    => 'publish',
 		'post_type'      => 'page',
 	);
@@ -141,14 +148,18 @@ function cbsb_current_settings() {
 		'appointment_use_visitor_timezone'  => 'true',
 		'group_use_visitor_timezone'        => 'true',
 		'booking_window_start_qty'          => 0,
-		'booking_window_end_qty'            => 'none',
-		'booking_window_start_type'         => 0,
+		'booking_window_end_qty'            => 0,
+		'booking_window_start_type'         => 'none',
 		'booking_window_end_type'           => 'none',
 		'calendar_locale'                   => $locale,
 		'hour_format'                       => 12
 	);
 
 	$current_settings = get_option( 'start_booking_settings' );
+
+	if ( isset( $current_settings['calendar_locale'] ) && 'inherit' == $current_settings['calendar_locale'] ) {
+		unset( $current_settings['calendar_locale'] );
+	}
 
 	$current_settings = wp_parse_args( $current_settings, $defaults );
 
@@ -265,9 +276,11 @@ function cbsb_get_brightness($hex) {
 
 function cbsb_set_groups( $wp_data ) {
 	global $cbsb;
-	$groups = $cbsb->get( 'classes' );
-	if ( 'success' == $groups['status'] && isset( $groups['data'] ) ) {
-		$wp_data['groups'] = $groups['data'];
+	if ( cbsb_is_connected() ) {
+		$groups = $cbsb->get( 'classes' );
+		if ( 'success' == $groups['status'] && isset( $groups['data'] ) ) {
+			$wp_data['groups'] = $groups['data'];
+		}
 	}
 	return $wp_data;
 }
@@ -289,10 +302,12 @@ function cbsb_set_locale( $wp_data ) {
 add_filter( 'cbsb_react_fe', 'cbsb_set_locale', 10, 1 );
 
 function cbsb_set_users( $wp_data ) {
-	global $cbsb;
-	$users = $cbsb->get( 'services/providers' );
-	if ( 'success' == $users['status'] && isset( $users['data'] ) ) {
-		$wp_data['users'] = $users['data'];
+	if ( cbsb_is_connected() ) {
+		global $cbsb;
+		$users = $cbsb->get( 'services/providers' );
+		if ( 'success' == $users['status'] && isset( $users['data'] ) ) {
+			$wp_data['users'] = $users['data'];
+		}
 	}
 	return $wp_data;
 }
@@ -942,4 +957,164 @@ function cbsb_locale_map_by_key($wplocale) {
 			'code' => 'en',
 		);
 	}
+}
+
+function cbsb_is_connected() {
+	$connection = get_option( 'cbsb_connection', false );
+	return ( get_option( 'cbsb_connection', false ) ) ? true : false;
+}
+
+function cbsb_get_startbooking_global() {
+	global $cbsb;
+
+	if ( cbsb_is_connected() ) {
+		$account = $cbsb->get( 'account/details' );
+		$editors = $cbsb->get( 'editors/general', array(), false );
+	} else {
+		$account = null;
+		$editors = null;
+	}
+
+	if ( isset( $editors['data']->general->default_button_text ) ) {
+		$general_values['default_button_text'] = $editors['data']->general->default_button_text;
+	} else { 
+		$general_values['default_button_text'] = __( 'Select', 'calendar-booking' );
+	}
+
+	if ( isset( $editors['data']->general->default_button_text_color ) ) {
+		$general_values['default_button_text_color'] = $editors['data']->general->default_button_text_color;
+	} else { 
+		$general_values['default_button_text_color'] = '#ffffff';
+	}
+
+	if ( isset( $editors['data']->general->default_button_background_color ) ) {
+		$general_values['default_button_background_color'] = $editors['data']->general->default_button_background_color;
+	} else { 
+		$general_values['default_button_background_color'] = '#1480e6';
+	}
+
+	if ( isset( $editors['data']->general->selected_button_text ) ) {
+		$general_values['selected_button_text'] = $editors['data']->general->selected_button_text;
+	} else { 
+		$general_values['selected_button_text'] =  __( 'Selected', 'calendar-booking' );
+	}
+
+	if ( isset( $editors['data']->general->selected_button_text_color ) ) {
+		$general_values['selected_button_text_color'] = $editors['data']->general->selected_button_text_color;
+	} else { 
+		$general_values['selected_button_text_color'] =  '#1480e6';
+	}
+
+	if ( isset( $editors['data']->general->selected_button_background_color ) ) {
+		$general_values['selected_button_background_color'] = $editors['data']->general->selected_button_background_color;
+	} else { 
+		$general_values['selected_button_background_color'] =  '#ffffff';
+	}	
+
+	if ( isset( $editors['data']->general->continue_button_text ) ) {
+		$general_values['continue_button_text'] = $editors['data']->general->continue_button_text;
+	} else { 
+		$general_values['continue_button_text'] =  __( 'Continue', 'calendar-booking' );
+	}
+
+	if ( isset( $editors['data']->general->continue_button_text_color ) ) {
+		$general_values['continue_button_text_color'] = $editors['data']->general->continue_button_text_color;
+	} else { 
+		$general_values['continue_button_text_color'] =  '#ffffff';
+	}
+
+	if ( isset( $editors['data']->general->continue_button_background_color ) ) {
+		$general_values['continue_button_background_color'] = $editors['data']->general->continue_button_background_color;
+	} else { 
+		$general_values['continue_button_background_color'] =  '#1480e6';
+	}
+
+	if ( isset( $editors['data']->general->back_button_text ) ) {
+		$general_values['back_button_text'] = $editors['data']->general->back_button_text;
+	} else { 
+		$general_values['back_button_text'] = __( 'Back', 'calendar-booking' );
+	}
+
+	if ( isset( $editors['data']->general->back_button_text_color ) ) {
+		$general_values['back_button_text_color'] = $editors['data']->general->back_button_text_color;
+	} else { 
+		$general_values['back_button_text_color'] = '#5b636a';
+	}
+
+	if ( isset( $editors['data']->general->back_button_background_color ) ) {
+		$general_values['back_button_background_color'] = $editors['data']->general->back_button_background_color;
+	} else { 
+		$general_values['back_button_background_color'] = '#e6ebf0';
+	}
+
+	if ( isset( $editors['data']->general->navigation ) ) {
+		$general_values['navigation'] = $editors['data']->general->navigation;
+	} else { 
+		$general_values['navigation'] =  'contextual';
+	}
+
+	if ( isset( $editors['data']->general->skip_service_types ) ) {
+		$general_values['skip_service_types'] = $editors['data']->general->skip_service_types;
+	} else { 
+		$general_values['skip_service_types'] =  false;
+	}
+
+	if ( isset( $editors['data']->general->skip_single_service_type ) ) {
+		$general_values['skip_single_service_type'] = $editors['data']->general->skip_single_service_type;
+	} else { 
+		$general_values['skip_single_service_type'] =  true;
+	}
+
+	if ( isset( $editors['data']->general->skip_low_qty ) ) {
+		$general_values['skip_low_qty'] = $editors['data']->general->skip_low_qty;
+	} else { 
+		$general_values['skip_low_qty'] =  true;
+	}
+
+	if ( isset( $editors['data']->general->skip_single_service ) ) {
+		$general_values['skip_single_service'] = $editors['data']->general->skip_single_service;
+	} else { 
+		$general_values['skip_single_service'] =  false;
+	}
+
+	if ( isset( $editors['data']->general->skip_providers ) ) {
+		$general_values['skip_providers'] = $editors['data']->general->skip_providers;
+	} else { 
+		$general_values['skip_providers'] =  true;
+	}
+
+	if ( null != $editors && 'error' != $editors['status'] ) {
+		$editors['data']->general = $general_values;
+	}
+
+	$default_store = array();
+	if ( isset( $account['data'] ) ) {
+		$default_store['account'] = $account['data'];
+	}
+
+	if ( isset( $editors['data'] ) ) {
+		$default_store['editor'] = $editors['data'];
+	}
+
+	if ( empty( $default_store ) ) {
+		$default_store = null;
+	}
+
+	$rest_token = get_transient( 'cbsb_rest_token', false );
+	if ( false === $rest_token ) {
+		$rest_token = wp_generate_password( 10, false );
+		set_transient( 'cbsb_rest_token', $rest_token, 4 * HOUR_IN_SECONDS );
+	}
+
+	return array(
+		'rest_api'        => get_rest_url() . 'startbooking',
+		'default_store'   => $default_store,
+		'base_url'        => CBSB_BASE_URL,
+		'app_url'         => CBSB_APP_URL,
+		'wp_admin_url'    => admin_url(),
+		'settings'        => cbsb_current_settings(),
+		'token'           => $rest_token,
+		'connected'       => ( cbsb_is_connected() ) ? 'true' : 'false',
+		'product'         => ( isset( $account['data']->billing->product ) ) ? $account['data']->billing->product : null,
+	);
 }

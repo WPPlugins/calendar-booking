@@ -12,13 +12,16 @@ if ( ! class_exists( 'CBSB_Api' ) ) {
 			$this->runtime_cache = array();
 			$this->timing = null;
 			$this->default_args = array(
-				'user-agent'  => 'WP:BK/' . $wp_version . ':' . CBSB_VERSION . '; ' . home_url(),
+				'user-agent'  => 'WP:BK:API/' . $wp_version . ':' . CBSB_VERSION . ':CBSB_Api; ' . home_url(),
 				'blocking'    => true,
 				'headers'     => array(
-					'Accept'        => 'application/json',
-					'Authorization' => 'Bearer ' . $this->connection['token'],
-					'Account'       => $this->connection['account'],
-					'Content-Type'  => 'application/json',
+					'Accept'              => 'application/json',
+					'Authorization'       => 'Bearer ' . $this->connection['token'],
+					'Account'             => $this->connection['account'],
+					'Content-Type'        => 'application/json',
+					'X-Requested-With'    => 'XMLHttpRequest',
+					'X-WP-Version'        => $wp_version,
+					'X-WP-Plugin-Version' => CBSB_VERSION
 				),
 				'timeout'     => 10,
 			);
@@ -71,8 +74,9 @@ if ( ! class_exists( 'CBSB_Api' ) ) {
 			$endpoint = $this->api . $action . '/';
 			$start_timing = time();
 			$response = wp_remote_post( $endpoint, $args );
+			$status_code = wp_remote_retrieve_response_code( $response );
 			$this->timing = time() - $start_timing;
-			if ( ! is_wp_error( $response ) ) {
+			if ( ! is_wp_error( $response ) && 200 == $status ) {
 				$data = $response['body'];
 				$data = json_decode( $data );
 				$data = apply_filters( 'cbsb_clean_data_' . $action, $data );
@@ -83,9 +87,20 @@ if ( ! class_exists( 'CBSB_Api' ) ) {
 		}
 
 		public function get( $action, $payload = null, $use_cache = 300 ) {
-			if ( isset( $this->runtime_cache[ $this->get_key( 'get', $action, $payload ) ] ) ) {
+			if ( is_array( $payload ) ) {
+				$payload = array_filter( $payload );
+			}
+
+			if ( ! cbsb_is_connected() && 'onboard/pricing' != $action ) {
+				return $this->format_response( 'error', 'Connection required.' );
+
+			}
+
+			if ( empty( $payload ) ) { $payload = null; }
+			if ( $use_cache && isset( $this->runtime_cache[ $this->get_key( 'get', $action, $payload ) ] ) ) {
 				return $this->runtime_cache[ $this->get_key( 'get', $action, $payload ) ];
 			}
+
 			$cache = $this->get_request_cache( md5( $action . serialize( $payload ) ) );
 			if ( false !== $cache && $use_cache ) {
 				return $this->format_response( 'success', $cache, $this->get_key( 'get', $action, $payload ) );
@@ -107,7 +122,7 @@ if ( ! class_exists( 'CBSB_Api' ) ) {
 						$data = $response['body'];
 						$data = json_decode( $data );
 						$data = apply_filters( 'cbsb_clean_data_' . $action, $data );
-						if ( $use_cache ) {
+						if ( $use_cache && 200 == wp_remote_retrieve_response_code( $response ) ) {
 							$key = md5( $action . serialize( $payload ) );
 							$this->set_request_cache( $key, $data, $use_cache );
 						}
@@ -122,12 +137,24 @@ if ( ! class_exists( 'CBSB_Api' ) ) {
 		}
 
 		public function get_request_cache( $key ) {
-			return get_transient( $this->cache_prefix . $key );
+			if ( cbsb_is_connected() ) {
+				return get_transient( $this->cache_prefix . $key );
+			} else {
+				return false;
+			}
 		}
 
 		public function set_request_cache( $key, $data, $duration = HOUR_IN_SECONDS ) {
-			return set_transient( $this->cache_prefix . $key, $data, $duration );
+			if ( cbsb_is_connected() ) {
+				return set_transient( $this->cache_prefix . $key, $data, $duration );
+			} else {
+				return false;
+			}
 		}
-	}					
-	$cbsb = new CBSB_Api;
+	}
+	function cbsb_load_cbsb_global() {
+		global $cbsb;
+		$cbsb = new CBSB_Api;
+	}
+	add_action( 'init', 'cbsb_load_cbsb_global', 1 );
 }

@@ -3,14 +3,14 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: Start Booking\n"
-"POT-Creation-Date: 2018-07-08 17:26-0600\n"
-"PO-Revision-Date: 2018-07-08 17:26-0600\n"
+"POT-Creation-Date: 2019-07-11 08:13-0600\n"
+"PO-Revision-Date: 2019-07-11 08:12-0600\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.0.8\n"
+"X-Generator: Poedit 2.2.3\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: start-booking.php\n"
@@ -19,359 +19,527 @@ msgstr ""
 "esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
 "_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.js\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+"X-Poedit-SearchPathExcluded-1: node_modules\n"
 
-#: content/404.php:1
+#: admin/404.php:1
 msgid "Content not found."
 msgstr ""
 
-#: content/overview.php:15 content/overview.php:20
-msgid "Booking Page"
+#: admin/account.php:16
+msgid "Last step, finish creating your account."
 msgstr ""
 
-#: content/overview.php:23
-msgid "Select a page"
+#: admin/account.php:17
+msgid "The last step is to create your account name and location."
 msgstr ""
 
-#: content/overview.php:39
-msgid "The selected page does not have the required \"Full Flow\" embed."
+#: admin/account.php:27
+msgid "Account Name"
 msgstr ""
 
-#: content/overview.php:39
-msgid "Learn More"
+#: admin/account.php:37 inc/copy.php:61
+msgid "Address"
 msgstr ""
 
-#: content/overview.php:41
-msgid "View Page"
+#: admin/account.php:48
+msgid "City"
 msgstr ""
 
-#: content/overview.php:44
+#: admin/account.php:59
+msgid "State"
+msgstr ""
+
+#: admin/account.php:70
+msgid "Zip"
+msgstr ""
+
+#: admin/account.php:81
+msgid "Country"
+msgstr ""
+
+#: admin/account.php:90
+msgid "Complete and get started"
+msgstr ""
+
+#: admin/connect.php:16
+msgid "Connect your account."
+msgstr ""
+
+#: admin/connect.php:17
 msgid ""
-"This is the page where we have added the <code>[startbooking]</code> "
-"shortcode. Customers will be able to book appointments from this page."
+"Connect your Start Booking account with your WordPress website by entering "
+"your Start Booking email and password."
 msgstr ""
 
-#: content/overview.php:57
-msgid "Embed Options"
+#: admin/connect.php:27 admin/signup.php:48
+msgid "Email Address"
 msgstr ""
 
-#: content/overview.php:62
-msgid "Full Flow"
+#: admin/connect.php:37 admin/signup.php:70
+msgid "Password"
 msgstr ""
 
-#: content/overview.php:65
-msgid ""
-"This shortcode is best used on a page or post and will provide your users "
-"with a list of your available services and allow them to book an appointment."
+#: admin/connect.php:45
+msgid "Connect with Start Booking"
 msgstr ""
 
-#: content/overview.php:72
-msgid "Quick Checkout"
+#: admin/connect.php:48
+msgid "Forgot your password?"
 msgstr ""
 
-#: content/overview.php:74 content/overview.php:77
-msgid "Button Text"
+#: admin/connect.php:57
+msgid "Back to Signup"
 msgstr ""
 
-#: content/overview.php:75
-msgid ""
-"This shortcode is best used when you want the user to go straight to "
-"selecting a date and time with a predefined service."
+#: admin/connect.php:59
+msgid "Don't have an account?"
 msgstr ""
 
-#: content/overview.php:76
-msgid "Options"
+#: admin/connected/dashboard.php:15 public/js/admin/graph/graph.js:54
+#: resources/assets/js/admin/jquery/graph/graph.js:54
+msgid "Bookings"
 msgstr ""
 
-#: content/overview.php:77
-msgid "Text that you want on the button."
+#: admin/connected/header.php:22
+msgid "Dashboard"
 msgstr ""
 
-#: content/overview.php:78 inc/copy.php:64
-msgid "services"
-msgstr ""
-
-#: content/overview.php:78
-msgid "ID of the service you want the user to checkout with."
-msgstr ""
-
-#: content/overview.php:81
-msgid "Service Name"
-msgstr ""
-
-#: content/overview.php:83
-msgid "Actions"
-msgstr ""
-
-#: content/overview.php:114
-msgid "Display Options"
-msgstr ""
-
-#: content/overview.php:119
-msgid "Button Background Color"
-msgstr ""
-
-#: content/overview.php:130
-msgid "Button Text Color"
-msgstr ""
-
-#: content/overview.php:137
-msgid "Update Colors"
-msgstr ""
-
-#: content/overview.php:150
-msgid "Expedited Booking"
-msgstr ""
-
-#: content/overview.php:155
-msgid "Single Service Type"
-msgstr ""
-
-#: content/overview.php:157
-msgid "Skip straight to the service list if there is only one service type."
-msgstr ""
-
-#: content/overview.php:164
-msgid "Low Qty of Services"
-msgstr ""
-
-#: content/overview.php:166
-msgid "Skip straight to the service list if there is less the five services."
-msgstr ""
-
-#: content/overview.php:173
-msgid "Single Service"
-msgstr ""
-
-#: content/overview.php:175
-msgid "Skip straight to the calendar if there is only one service available."
-msgstr ""
-
-#: content/overview.php:188
-msgid "Content Customizations"
-msgstr ""
-
-#: content/overview.php:196 content/overview.php:362
+#: admin/connected/header.php:23 admin/connected/settings/embed.php:23
+#: inc/copy.php:47 inc/copy.php:83 public/js/admin/editor.js:67856
+#: public/js/admin/editor.js:67880 public/js/admin/editor.js:81638
+#: public/js/blocks/default-appointment.js:87
 msgid "Services"
 msgstr ""
 
-#: content/overview.php:199 inc/copy.php:46
-msgid "Appointment"
+#: admin/connected/header.php:24
+msgid "Form Editor"
 msgstr ""
 
-#: content/overview.php:202
-msgid "Details"
+#: admin/connected/header.php:25
+msgid "Settings"
 msgstr ""
 
-#: content/overview.php:205
-msgid "Success"
+#: admin/connected/header.php:28
+msgid "Go to Start Booking &rarr;"
 msgstr ""
 
-#: content/overview.php:208
-msgid "General"
+#: admin/connected/settings.php:44
+msgid "NAVIGATION"
 msgstr ""
 
-#: content/overview.php:217
-msgid "Services Heading"
+#: admin/connected/settings.php:48 admin/connected/settings/embed.php:5
+msgid "Embed Options"
 msgstr ""
 
-#: content/overview.php:222
-msgid "Service Type Heading"
+#: admin/connected/settings.php:49 admin/connected/settings/general.php:21
+msgid "General Settings"
 msgstr ""
 
-#: content/overview.php:227
-msgid "Additional Service"
+#: admin/connected/settings.php:50 admin/connected/settings/timezone.php:9
+msgid "Timezone & Locale"
 msgstr ""
 
-#: content/overview.php:232
-msgid "Loading"
+#: admin/connected/settings.php:51 admin/connected/settings/integrations.php:8
+msgid "Integrations"
 msgstr ""
 
-#: content/overview.php:248
-msgid "Find Appointment Heading"
+#: admin/connected/settings.php:52 admin/connected/settings/connection.php:7
+msgid "Connection"
 msgstr ""
 
-#: content/overview.php:253
-msgid "Sub-heading"
+#: admin/connected/settings/connection.php:12
+msgid "Disable Booking"
 msgstr ""
 
-#: content/overview.php:258
-msgid "No Appointments"
+#: admin/connected/settings/connection.php:16
+#: admin/connected/settings/general.php:123
+#: admin/connected/settings/general.php:138
+msgid "Yes"
 msgstr ""
 
-#: content/overview.php:263
-msgid "Looking for Appointments"
+#: admin/connected/settings/connection.php:22
+msgid ""
+"Disabling Start Booking will not remove your connection but will stop your "
+"customers from being able to book new appointments with you."
 msgstr ""
 
-#: content/overview.php:277
-msgid "Detail Heading"
+#: admin/connected/settings/connection.php:27
+msgid "Reconnect"
 msgstr ""
 
-#: content/overview.php:282 content/setup.php:45 inc/copy.php:18
-msgid "Email"
+#: admin/connected/settings/connection.php:30
+msgid ""
+"If you are having some issues with your connection, reconnect to establish a "
+"new connection. This process will not delete any of your other settings."
 msgstr ""
 
-#: content/overview.php:287 inc/copy.php:19
-msgid "First Name"
+#: admin/connected/settings/connection.php:61
+#: admin/connected/settings/connection.php:70
+msgid "Disconnect"
 msgstr ""
 
-#: content/overview.php:292 inc/copy.php:20
-msgid "Last Name"
+#: admin/connected/settings/connection.php:64
+msgid ""
+"Disconnecting Start Booking will delete all settings from your WordPress "
+"website. This does not cancel your account or delete anything on the Start "
+"Booking application."
 msgstr ""
 
-#: content/overview.php:297 inc/copy.php:21
-msgid "Phone Number"
+#: admin/connected/settings/embed.php:7
+msgid ""
+"Embedding the Start Booking form on a page or post is really simple. If you "
+"are using the Gutenberg editor (<a target=\"_blank\" href=\"https://"
+"wordpress.org/gutenberg/\">Learn More</a>) you have the option to use our "
+"block embed which is listed below. If you are not using Gutenberg, we still "
+"support implementing shortcodes on any page or post as well."
 msgstr ""
 
-#: content/overview.php:302
-msgid "Button Call To Action"
+#: admin/connected/settings/embed.php:12
+msgid "Blocks"
 msgstr ""
 
-#: content/overview.php:318
-msgid "Heading"
+#: admin/connected/settings/embed.php:14
+msgid ""
+"To use the Gutenberg blocks, navigate to any page or post that you want to "
+"display your booking form. The services block will display a booking form "
+"for your services and the classes block will display a booking form to join "
+"one of your classes."
 msgstr ""
 
-#: content/overview.php:323
-msgid "Confirmed Message"
+#: admin/connected/settings/embed.php:20
+msgid "Legacy Options - Shortcodes"
 msgstr ""
 
-#: content/overview.php:328
-msgid "Post Detail Message"
+#: admin/connected/settings/embed.php:26
+msgid ""
+"This shortcode is best used on a page that you want to display the full "
+"booking experience. This will provide users with a list of your available "
+"services for booking."
 msgstr ""
 
-#: content/overview.php:333
-msgid "Finish Button Text"
+#: admin/connected/settings/embed.php:27
+msgid ""
+"<strong>Note</strong>: This shortcode should be on your booking page "
+"selected above."
 msgstr ""
 
-#: content/overview.php:347
-msgid "Default Button Copy"
+#: admin/connected/settings/embed.php:32
+msgid "Single Service"
 msgstr ""
 
-#: content/overview.php:352 inc/copy.php:60
-msgid "Price"
+#: admin/connected/settings/embed.php:35
+msgid ""
+"Use this shortcode if you want to predefine a specific service to be booked. "
+"The user will be taken directly to select a date and time."
 msgstr ""
 
-#: content/overview.php:357 inc/copy.php:29 inc/copy.php:61
-msgid "Duration"
+#: admin/connected/settings/embed.php:40
+#: public/js/blocks/default-appointment.js:128
+#: public/js/blocks/default-appointment.js:223
+#: public/js/blocks/legacy-class.js:86
+msgid "Classes"
 msgstr ""
 
-#: content/overview.php:384
-msgid "Additional Options"
+#: admin/connected/settings/embed.php:43
+msgid ""
+"This shortcode allows your customers to book classes from a calendar or list "
+"view with filtering and date range selection."
 msgstr ""
 
-#: content/overview.php:389
+#: admin/connected/settings/embed.php:44
+msgid "<strong>Note</strong>: This shortcode requires a paid plan."
+msgstr ""
+
+#: admin/connected/settings/general.php:26
+msgid "Booking Limits"
+msgstr ""
+
+#: admin/connected/settings/general.php:29
+msgid ""
+"Define the earliest time from now that a customer can book an appointment. "
+"For example, change to 1 day if you don't accept same day appointments."
+msgstr ""
+
+#: admin/connected/settings/general.php:33
+msgid "Earliest time"
+msgstr ""
+
+#: admin/connected/settings/general.php:38
+msgid "Immediately"
+msgstr ""
+
+#: admin/connected/settings/general.php:39
+#: admin/connected/settings/general.php:65
+msgid "Day(s)"
+msgstr ""
+
+#: admin/connected/settings/general.php:40
+#: admin/connected/settings/general.php:66
+msgid "Week(s)"
+msgstr ""
+
+#: admin/connected/settings/general.php:56
+msgid ""
+"Define the furthest time from now that a customer can book an appointment. "
+"For example, change to 90 days if you want customers to be limited to "
+"booking within the next 90 days."
+msgstr ""
+
+#: admin/connected/settings/general.php:60
+msgid "Furthest time"
+msgstr ""
+
+#: admin/connected/settings/general.php:67
+msgid "Month(s)"
+msgstr ""
+
+#: admin/connected/settings/general.php:68
+msgid "No Limit"
+msgstr ""
+
+#: admin/connected/settings/general.php:85
+msgid "Openings Interval"
+msgstr ""
+
+#: admin/connected/settings/general.php:87
+msgid ""
+"Set the interval of time for available openings. Default is every 30 minutes."
+msgstr ""
+
+#: admin/connected/settings/general.php:88
+#: admin/connected/settings/general.php:96
+#: admin/connected/settings/general.php:104
+#: admin/connected/settings/general.php:112
+msgid "Adjust on Start Booking &rarr;"
+msgstr ""
+
+#: admin/connected/settings/general.php:93
+msgid "Type of Location"
+msgstr ""
+
+#: admin/connected/settings/general.php:95
+msgid ""
+"This setting will change whether we display your address to customers. i.e. "
+"physical or digital."
+msgstr ""
+
+#: admin/connected/settings/general.php:101
+msgid "Currency"
+msgstr ""
+
+#: admin/connected/settings/general.php:103
+msgid "Change the currency that is displayed."
+msgstr ""
+
+#: admin/connected/settings/general.php:109
+msgid "Cancellations"
+msgstr ""
+
+#: admin/connected/settings/general.php:111
+msgid ""
+"This setting will add a link to the appointment confirmation email allowing "
+"the customer to cancel their own appointments."
+msgstr ""
+
+#: admin/connected/settings/general.php:119
 msgid "Endorse Us"
 msgstr ""
 
-#: content/overview.php:391
+#: admin/connected/settings/general.php:128
 msgid ""
 "Display a small powered by Start Booking at the end of checkout to help "
-"spread the word."
+"support Start Booking."
 msgstr ""
 
-#: content/overview.php:398
+#: admin/connected/settings/general.php:134
 msgid "Additional Data"
 msgstr ""
 
-#: content/overview.php:400
+#: admin/connected/settings/general.php:143
 msgid ""
 "Empower the Start Booking team to make data driven decisions by sharing "
 "basic information with us. This does not contain any confidential or "
 "sensitive information."
 msgstr ""
 
-#: content/overview.php:413
-msgid "Connection"
-msgstr ""
-
-#: content/overview.php:418
-msgid "Disconnect from App"
-msgstr ""
-
-#: content/overview.php:420
-msgid "Disconnect"
-msgstr ""
-
-#: content/overview.php:433
-msgid "Disable"
-msgstr ""
-
-#: content/overview.php:438
-msgid "Disable Booking"
-msgstr ""
-
-#: content/overview.php:440
-msgid "Check this if you need to temporarily disable booking on this site."
-msgstr ""
-
-#: content/setup-booking-page.php:3
-msgid "Connect to StartBooking.com"
-msgstr ""
-
-#: content/setup-booking-page.php:6
-msgid "Do you want us to create a booking page for you?"
-msgstr ""
-
-#: content/setup-booking-page.php:12
-msgid "Page Title"
-msgstr ""
-
-#: content/setup-booking-page.php:15 inc/copy.php:22
-msgid "Book Now"
-msgstr ""
-
-#: content/setup-booking-page.php:21
-msgid "No, I'll do it later"
-msgstr ""
-
-#: content/setup-booking-page.php:22
-msgid "Yes, create page"
-msgstr ""
-
-#: content/setup.php:14
+#: admin/connected/settings/integrations.php:13
 msgid ""
-"Please connect to <a href=\"https://www.startbooking.com\">Start Booking</a> "
-"or create a new account today. <br />This process will connect the Start "
-"Booking App with your website for amazing online booking."
+"Easily view and manage your appointments and availability straight from your "
+"Google Calendar. This integrations comes with <strong>two-way syncing</"
+"strong> between Google and the Start Booking platform and even allows you to "
+"monitor other calendars when we display your availability on your booking "
+"flow."
 msgstr ""
 
-#: content/setup.php:17 content/setup.php:88
-msgid "Get Started"
+#: admin/connected/settings/integrations.php:14
+#: admin/connected/settings/integrations.php:22
+msgid "Connect on Start Booking &rarr;"
 msgstr ""
 
-#: content/setup.php:18
-msgid "Or"
-msgstr ""
-
-#: content/setup.php:19
-msgid "Connect My Account"
-msgstr ""
-
-#: content/setup.php:39
+#: admin/connected/settings/integrations.php:21
 msgid ""
-"Enter your <a href=\"https://www.startbooking.com\">Start Booking</a> email "
-"and password and we will automatically connect your WordPress site with the "
-"Start Booking App."
+"To accept payments on your booking flow, connect your Start Booking account "
+"with Stripe. The Stripe integration will automatically add the payment form "
+"to your booking flow and you can control the display settings and "
+"requirements from the details tab of the <a href=\""
 msgstr ""
 
-#: content/setup.php:55
-msgid "Password"
+#: admin/connected/settings/timezone.php:14
+msgid ""
+"Define what timezone the available appointments should display to your "
+"customers."
 msgstr ""
 
-#: content/setup.php:66
+#: admin/connected/settings/timezone.php:19
+msgid "Timezone"
+msgstr ""
+
+#: admin/connected/settings/timezone.php:24
+msgid "Visitor"
+msgstr ""
+
+#: admin/connected/settings/timezone.php:25
 msgid "Account"
 msgstr ""
 
-#: content/setup.php:76
+#: admin/connected/settings/timezone.php:35
+msgid "Calendar Locale"
+msgstr ""
+
+#: admin/pricing.php:29
+msgid "Select the plan that fits your needs"
+msgstr ""
+
+#: admin/pricing.php:30
+msgid "Finally Easy Booking Without the High Costs"
+msgstr ""
+
+#: admin/pricing.php:37
+msgid "Monthly"
+msgstr ""
+
+#: admin/pricing.php:40
+msgid "Annually"
+msgstr ""
+
+#: admin/pricing.php:52
+msgid "Free"
+msgstr ""
+
+#: admin/pricing.php:53 admin/pricing.php:64 admin/pricing.php:75
+msgid "month"
+msgstr ""
+
+#: admin/pricing.php:57 admin/pricing.php:68 admin/pricing.php:79
+msgid "Select this plan"
+msgstr ""
+
+#: admin/pricing.php:63
+msgid "Individual"
+msgstr ""
+
+#: admin/pricing.php:74
+msgid "Business"
+msgstr ""
+
+#: admin/pricing.php:93 inc/base.php:1017 inc/copy.php:22 inc/copy.php:71
+#: inc/enqueue.php:136 public/js/admin/dashboard.js:34306
+#: public/js/admin/editor.js:57327 public/js/admin/editor.js:81450
+#: public/js/admin/services.js:38558
+#: public/js/flows/default-appointment.js:55711
+#: resources/assets/js/admin/reducers/editorReducer.js:147
+msgid "Continue"
+msgstr ""
+
+#: admin/signup.php:16
+msgid "Signup to Get Started"
+msgstr ""
+
+#: admin/signup.php:17
+msgid ""
+"Start Booking powers thousands of service based individuals and businesses. "
+"Get started booking today!"
+msgstr ""
+
+#: admin/signup.php:27 inc/copy.php:19 public/js/admin/dashboard.js:34255
+#: public/js/admin/editor.js:57276 public/js/admin/editor.js:80198
+#: public/js/admin/editor.js:80213 public/js/admin/services.js:38507
+#: public/js/flows/default-appointment.js:55660
+#: resources/assets/js/admin/reducers/editorReducer.js:94
+msgid "First Name"
+msgstr ""
+
+#: admin/signup.php:38 inc/copy.php:20 public/js/admin/dashboard.js:34257
+#: public/js/admin/editor.js:57278 public/js/admin/editor.js:80250
+#: public/js/admin/editor.js:80265 public/js/admin/services.js:38509
+#: public/js/flows/default-appointment.js:55662
+#: resources/assets/js/admin/reducers/editorReducer.js:96
+msgid "Last Name"
+msgstr ""
+
+#: admin/signup.php:58 inc/copy.php:21
+msgid "Phone Number"
+msgstr ""
+
+#: admin/signup.php:78
+msgid "Continue to next step"
+msgstr ""
+
+#: admin/signup.php:83
+msgid "Testimonials"
+msgstr ""
+
+#: admin/signup.php:85
+msgid ""
+"Start Booking was game changing in helping us schedule and manage our "
+"customers. Won't open another location without it."
+msgstr ""
+
+#: admin/signup.php:106
+msgid "Barbershop Owner"
+msgstr ""
+
+#: admin/signup.php:115
+msgid "Already have an account with us?"
+msgstr ""
+
+#: admin/signup.php:115
+msgid "Let's get your site connected"
+msgstr ""
+
+#: admin/signup.php:121 admin/signup.php:123
+msgid "Connect Account"
+msgstr ""
+
+#: inc/base.php:981 inc/enqueue.php:100 public/js/admin/dashboard.js:34298
+#: public/js/admin/editor.js:57319 public/js/admin/editor.js:81328
+#: public/js/admin/services.js:38550
+#: public/js/flows/default-appointment.js:55703
+#: resources/assets/js/admin/reducers/editorReducer.js:139
+msgid "Select"
+msgstr ""
+
+#: inc/base.php:999 inc/enqueue.php:118 public/js/admin/dashboard.js:34302
+#: public/js/admin/editor.js:57323 public/js/admin/editor.js:81389
+#: public/js/admin/services.js:38554
+#: public/js/flows/default-appointment.js:55707
+#: resources/assets/js/admin/reducers/editorReducer.js:143
+msgid "Selected"
+msgstr ""
+
+#: inc/base.php:1035 inc/enqueue.php:154 public/js/admin/dashboard.js:34310
+#: public/js/admin/editor.js:57331 public/js/admin/editor.js:81511
+#: public/js/admin/services.js:38562
+#: public/js/flows/default-appointment.js:55715
+#: resources/assets/js/admin/reducers/editorReducer.js:151
 msgid "Back"
 msgstr ""
 
-#: content/setup.php:77
-msgid "Connect"
-msgstr ""
-
-#: content/setup.php:88
-msgid "Don't have a StartBooking.com account?"
+#. Plugin Name of the plugin/theme
+#. Author of the plugin/theme
+#: inc/blocks.php:11
+msgid "Start Booking"
 msgstr ""
 
 #: inc/copy.php:6
@@ -406,6 +574,14 @@ msgstr ""
 msgid "Secure Profile Loaded from StartBooking.com"
 msgstr ""
 
+#: inc/copy.php:18 public/js/admin/dashboard.js:34253
+#: public/js/admin/editor.js:57274 public/js/admin/editor.js:80146
+#: public/js/admin/editor.js:80161 public/js/admin/services.js:38505
+#: public/js/flows/default-appointment.js:55658
+#: resources/assets/js/admin/reducers/editorReducer.js:92
+msgid "Email"
+msgstr ""
+
 #: inc/copy.php:25
 msgid "Review & Confirm"
 msgstr ""
@@ -418,8 +594,12 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: inc/copy.php:28
+#: inc/copy.php:28 inc/copy.php:85
 msgid "Time"
+msgstr ""
+
+#: inc/copy.php:29 inc/copy.php:75 public/js/admin/editor.js:82729
+msgid "Duration"
 msgstr ""
 
 #: inc/copy.php:30
@@ -438,7 +618,10 @@ msgstr ""
 msgid "Select Another Service"
 msgstr ""
 
-#: inc/copy.php:36
+#: inc/copy.php:36 public/js/admin/dashboard.js:34189
+#: public/js/admin/editor.js:57210 public/js/admin/services.js:38441
+#: public/js/flows/default-appointment.js:55594
+#: resources/assets/js/admin/reducers/editorReducer.js:23
 msgid "Select a Service Type"
 msgstr ""
 
@@ -451,135 +634,747 @@ msgid "Please select a service to continue."
 msgstr ""
 
 #: inc/copy.php:43
-msgid "Thank You!"
+msgid "Summary"
 msgstr ""
 
 #: inc/copy.php:44
-msgid "We have confirmed your appointment on "
+msgid "Payment Information"
 msgstr ""
 
-#: inc/copy.php:45
-msgid "Customer"
+#: inc/copy.php:45 inc/copy.php:60 inc/copy.php:84
+#: public/js/admin/editor.js:67902
+msgid "Appointment"
 msgstr ""
 
-#: inc/copy.php:47
-msgid "Address"
+#: inc/copy.php:46
+msgid "Service"
 msgstr ""
 
 #: inc/copy.php:48
-msgid "We look forward to seeing you!"
+msgid "Total Amount Due"
 msgstr ""
 
-#: inc/copy.php:49
-msgid "Done"
+#: inc/copy.php:49 public/js/admin/editor.js:80431
+msgid "Credit Card"
+msgstr ""
+
+#: inc/copy.php:50
+msgid "Month / Year"
+msgstr ""
+
+#: inc/copy.php:51
+msgid "CVC"
 msgstr ""
 
 #: inc/copy.php:52
-msgid "Booking Currently Unavailable"
+msgid "Postal Code"
 msgstr ""
 
 #: inc/copy.php:53
-msgid ""
-"Booking appointments are currently unavailable. Please check again later."
+msgid "Pay Now"
+msgstr ""
+
+#: inc/copy.php:54
+msgid "Loading Secure Checkout"
 msgstr ""
 
 #: inc/copy.php:57
-msgid "Continue"
+msgid "Thank You!"
+msgstr ""
+
+#: inc/copy.php:58
+msgid "We have confirmed your appointment on "
+msgstr ""
+
+#: inc/copy.php:59
+msgid "Customer"
+msgstr ""
+
+#: inc/copy.php:62
+msgid "We look forward to seeing you!"
+msgstr ""
+
+#: inc/copy.php:63
+msgid "Done"
+msgstr ""
+
+#: inc/copy.php:66
+msgid "Booking Currently Unavailable"
+msgstr ""
+
+#: inc/copy.php:67
+msgid ""
+"Booking appointments is currently unavailable. Please check again later."
+msgstr ""
+
+#: inc/copy.php:74 public/js/admin/editor.js:82660
+msgid "Price"
+msgstr ""
+
+#: inc/copy.php:76
+msgid "Minutes"
+msgstr ""
+
+#: inc/copy.php:79
+msgid "services"
+msgstr ""
+
+#: inc/copy.php:86 public/js/admin/editor.js:67913
+msgid "Details"
+msgstr ""
+
+#: inc/copy.php:87
+msgid "Booked"
 msgstr ""
 
 #: inc/widgets.php:7 inc/widgets.php:9
-msgid "Start Booking Location Hours"
+msgid "Start Booking Hours"
 msgstr ""
 
-#: inc/widgets.php:27
+#: inc/widgets.php:38
 msgid "Closed"
 msgstr ""
 
-#: inc/widgets.php:39 inc/widgets.php:100
+#: inc/widgets.php:51 inc/widgets.php:116
 msgid "Title"
 msgstr ""
 
-#: inc/widgets.php:42
+#: inc/widgets.php:55 public/js/admin/editor.js:68421
+msgid "Hide Icon"
+msgstr ""
+
+#: inc/widgets.php:58
 msgid ""
-"Location hours are loaded from your account profile at StartBooking.com."
+"Your hours are loaded from your account availability at Start Booking.com."
 msgstr ""
 
-#: inc/widgets.php:42 inc/widgets.php:132
-msgid "account"
+#: inc/widgets.php:58
+msgid "account/availability"
 msgstr ""
 
-#: inc/widgets.php:42
-msgid "Manage Hours"
+#: inc/widgets.php:58
+msgid "Manage Availability Hours"
 msgstr ""
 
-#: inc/widgets.php:51 inc/widgets.php:53
+#: inc/widgets.php:67 inc/widgets.php:69
 msgid "Start Booking Location Address"
 msgstr ""
 
-#: inc/widgets.php:105
+#: inc/widgets.php:121
 msgid "Map Type"
 msgstr ""
 
-#: inc/widgets.php:107
+#: inc/widgets.php:123
 msgid "Road Map"
 msgstr ""
 
-#: inc/widgets.php:108
+#: inc/widgets.php:124
 msgid "Satellite"
 msgstr ""
 
-#: inc/widgets.php:113
+#: inc/widgets.php:129
 msgid "Map Zoom"
 msgstr ""
 
-#: inc/widgets.php:115
+#: inc/widgets.php:131
 msgid "No Zoom"
 msgstr ""
 
-#: inc/widgets.php:116
+#: inc/widgets.php:132
 msgid "Level 1"
 msgstr ""
 
-#: inc/widgets.php:117
+#: inc/widgets.php:133
 msgid "Level 2"
 msgstr ""
 
-#: inc/widgets.php:118
+#: inc/widgets.php:134
 msgid "Level 3"
 msgstr ""
 
-#: inc/widgets.php:119
+#: inc/widgets.php:135
 msgid "Level 4"
 msgstr ""
 
-#: inc/widgets.php:124
+#: inc/widgets.php:140
 msgid "Marker Color"
 msgstr ""
 
-#: inc/widgets.php:126
+#: inc/widgets.php:142
 msgid "Red"
 msgstr ""
 
-#: inc/widgets.php:127
+#: inc/widgets.php:143
 msgid "Blue"
 msgstr ""
 
-#: inc/widgets.php:128
+#: inc/widgets.php:144
 msgid "Green"
 msgstr ""
 
-#: inc/widgets.php:132
+#: inc/widgets.php:148
 msgid ""
 "Location address is loaded from your account profile at StartBooking.com."
 msgstr ""
 
-#: inc/widgets.php:132
+#: inc/widgets.php:148
+msgid "account"
+msgstr ""
+
+#: inc/widgets.php:148
 msgid "Update Address"
 msgstr ""
 
-#. Plugin Name of the plugin/theme
-#. Author of the plugin/theme
-msgid "Start Booking"
+#: public/js/admin/dashboard.js:34202 public/js/admin/editor.js:57223
+#: public/js/admin/services.js:38454
+#: public/js/flows/default-appointment.js:55607
+#: resources/assets/js/admin/reducers/editorReducer.js:37
+msgid "Select a Service"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34218 public/js/admin/editor.js:57239
+#: public/js/admin/editor.js:81967 public/js/admin/services.js:38470
+#: public/js/flows/default-appointment.js:55623
+#: resources/assets/js/admin/reducers/editorReducer.js:54
+msgid "Select a Provider"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34230 public/js/admin/editor.js:57251
+#: public/js/admin/services.js:38482
+#: public/js/flows/default-appointment.js:55635
+#: resources/assets/js/admin/reducers/editorReducer.js:68
+msgid "Select a Date & Time"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34236 public/js/admin/editor.js:57257
+#: public/js/admin/editor.js:68327 public/js/admin/services.js:38488
+#: public/js/flows/default-appointment.js:55641
+#: resources/assets/js/admin/reducers/editorReducer.js:74
+msgid "Available times for"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34238 public/js/admin/editor.js:57259
+#: public/js/admin/editor.js:68403 public/js/admin/services.js:38490
+#: public/js/flows/default-appointment.js:55643
+#: resources/assets/js/admin/reducers/editorReducer.js:76
+msgid "There are no available times for this date"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34240 public/js/admin/editor.js:57261
+#: public/js/admin/editor.js:68374 public/js/admin/services.js:38492
+#: public/js/flows/default-appointment.js:55645
+#: public/js/flows/default-appointment.js:65464
+#: resources/assets/js/admin/reducers/editorReducer.js:78
+msgid "Searching Availability"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34251 public/js/admin/editor.js:57272
+#: public/js/admin/editor.js:80114 public/js/admin/services.js:38503
+#: public/js/flows/default-appointment.js:55656
+#: resources/assets/js/admin/reducers/editorReducer.js:90
+msgid "Complete Appointment"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34254 public/js/admin/editor.js:57275
+#: public/js/admin/services.js:38506
+#: public/js/flows/default-appointment.js:55659
+#: resources/assets/js/admin/reducers/editorReducer.js:93
+msgid "jane@gmail.com"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34256 public/js/admin/editor.js:57277
+#: public/js/admin/services.js:38508
+#: public/js/flows/default-appointment.js:55661
+#: resources/assets/js/admin/reducers/editorReducer.js:95
+msgid "Jane"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34258 public/js/admin/editor.js:57279
+#: public/js/admin/services.js:38510
+#: public/js/flows/default-appointment.js:55663
+#: resources/assets/js/admin/reducers/editorReducer.js:97
+msgid "Doe"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34259 public/js/admin/editor.js:57280
+#: public/js/admin/editor.js:80302 public/js/admin/editor.js:80317
+#: public/js/admin/services.js:38511
+#: public/js/flows/default-appointment.js:55664
+#: resources/assets/js/admin/reducers/editorReducer.js:98
+msgid "Phone"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34264 public/js/admin/editor.js:57285
+#: public/js/admin/editor.js:80446 public/js/admin/services.js:38516
+#: public/js/flows/default-appointment.js:55669
+#: resources/assets/js/admin/reducers/editorReducer.js:103
+msgid "Card Number"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34266 public/js/admin/editor.js:57287
+#: public/js/admin/editor.js:80483 public/js/admin/editor.js:80498
+#: public/js/admin/services.js:38518
+#: public/js/flows/default-appointment.js:55671
+#: resources/assets/js/admin/reducers/editorReducer.js:105
+msgid "Expiration"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34267 public/js/admin/editor.js:57288
+#: public/js/admin/editor.js:80511 public/js/admin/editor.js:80526
+#: public/js/admin/services.js:38519
+#: public/js/flows/default-appointment.js:55672
+#: resources/assets/js/admin/reducers/editorReducer.js:106
+msgid "CVV"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34268 public/js/admin/editor.js:57289
+#: public/js/admin/editor.js:80571 public/js/admin/services.js:38520
+#: public/js/flows/default-appointment.js:55673
+#: resources/assets/js/admin/reducers/editorReducer.js:107
+msgid "Submit"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34269 public/js/admin/editor.js:57290
+#: public/js/admin/editor.js:80598 public/js/admin/services.js:38521
+#: public/js/flows/default-appointment.js:55674
+#: resources/assets/js/admin/reducers/editorReducer.js:108
+msgid "Book and Pay Later"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34271 public/js/admin/editor.js:57292
+#: public/js/admin/services.js:38523
+#: public/js/flows/default-appointment.js:55676
+#: resources/assets/js/admin/reducers/editorReducer.js:110
+msgid ""
+"By Clicking “<strong>Submit</strong>” you agree to our <a href=\"#\">Terms "
+"of Service</a> and <a href=\"#\">Privacy Policy</a>."
+msgstr ""
+
+#: public/js/admin/dashboard.js:34282 public/js/admin/editor.js:57303
+#: public/js/admin/editor.js:82999 public/js/admin/services.js:38534
+#: public/js/flows/default-appointment.js:55687
+#: resources/assets/js/admin/reducers/editorReducer.js:122
+msgid "Thank you for booking!"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34283 public/js/admin/editor.js:57304
+#: public/js/admin/services.js:38535
+#: public/js/flows/default-appointment.js:55688
+#: resources/assets/js/admin/reducers/editorReducer.js:123
+msgid "We look forward to seeing you soon"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34285 public/js/admin/editor.js:57306
+#: public/js/admin/services.js:38537
+#: public/js/flows/default-appointment.js:55690
+#: resources/assets/js/admin/reducers/editorReducer.js:125
+msgid "Return back"
+msgstr ""
+
+#: public/js/admin/dashboard.js:34328 public/js/admin/editor.js:57349
+#: public/js/admin/services.js:38580
+#: public/js/flows/default-appointment.js:55733
+#: resources/assets/js/admin/reducers/editorReducer.js:170
+msgid "Saved"
+msgstr ""
+
+#: public/js/admin/dashboard.js:36787 public/js/admin/dashboard.js:36809
+#: public/js/admin/dashboard.js:36853
+msgid "Latest Bookings"
+msgstr ""
+
+#: public/js/admin/dashboard.js:36985 public/js/admin/dashboard.js:37021
+#: public/js/admin/dashboard.js:37062
+msgid "View All"
+msgstr ""
+
+#: public/js/admin/dashboard.js:36990 public/js/admin/dashboard.js:37026
+#: public/js/admin/dashboard.js:37067
+msgid "Latest Customers"
+msgstr ""
+
+#: public/js/admin/editor.js:67842
+msgid "A visual editor for your booking form"
+msgstr ""
+
+#: public/js/admin/editor.js:67847
+msgid "Customize each step of your booking flow below."
+msgstr ""
+
+#: public/js/admin/editor.js:67869
+msgid "Types"
+msgstr ""
+
+#: public/js/admin/editor.js:67891 public/js/admin/editor.js:81662
+msgid "Providers"
+msgstr ""
+
+#: public/js/admin/editor.js:67924
+msgid "Success"
+msgstr ""
+
+#: public/js/admin/editor.js:67935
+msgid "General"
+msgstr ""
+
+#: public/js/admin/editor.js:68246 public/js/admin/editor.js:80099
+#: public/js/admin/editor.js:81952 public/js/admin/editor.js:82245
+#: public/js/admin/editor.js:82612 public/js/admin/editor.js:82989
+msgid "Heading"
+msgstr ""
+
+#: public/js/admin/editor.js:68251 public/js/admin/editor.js:68317
+#: public/js/admin/editor.js:68364 public/js/admin/editor.js:68393
+#: public/js/admin/editor.js:80104 public/js/admin/editor.js:80561
+#: public/js/admin/editor.js:81318 public/js/admin/editor.js:81379
+#: public/js/admin/editor.js:81440 public/js/admin/editor.js:81501
+#: public/js/admin/editor.js:81957 public/js/admin/editor.js:82250
+#: public/js/admin/editor.js:82617 public/js/admin/editor.js:83070
+msgid "Text"
+msgstr ""
+
+#: public/js/admin/editor.js:68261
+msgid "Select a date and time"
+msgstr ""
+
+#: public/js/admin/editor.js:68278 public/js/admin/editor.js:68344
+#: public/js/admin/editor.js:80131 public/js/admin/editor.js:80416
+#: public/js/admin/editor.js:81985 public/js/admin/editor.js:82278
+#: public/js/admin/editor.js:82304 public/js/admin/editor.js:82645
+#: public/js/admin/editor.js:82689 public/js/admin/editor.js:82715
+#: public/js/admin/editor.js:82740
+msgid "Hide"
+msgstr ""
+
+#: public/js/admin/editor.js:68312
+msgid "Available Times"
+msgstr ""
+
+#: public/js/admin/editor.js:68359
+msgid "Searching"
+msgstr ""
+
+#: public/js/admin/editor.js:68388
+msgid "No Availability"
+msgstr ""
+
+#: public/js/admin/editor.js:68671 public/js/admin/editor.js:68747
+#: public/js/admin/editor.js:68823
+msgid "Calendar"
+msgstr ""
+
+#: public/js/admin/editor.js:68687 public/js/admin/editor.js:68763
+#: public/js/admin/editor.js:68839
+msgid "Current Day"
+msgstr ""
+
+#: public/js/admin/editor.js:68692 public/js/admin/editor.js:68768
+#: public/js/admin/editor.js:68844
+msgid "Selected Day"
+msgstr ""
+
+#: public/js/admin/editor.js:68700 public/js/admin/editor.js:68776
+#: public/js/admin/editor.js:68852
+msgid "Day Number"
+msgstr ""
+
+#: public/js/admin/editor.js:68719 public/js/admin/editor.js:68795
+#: public/js/admin/editor.js:68871
+msgid "Background"
+msgstr ""
+
+#: public/js/admin/editor.js:80151 public/js/admin/editor.js:80203
+#: public/js/admin/editor.js:80255 public/js/admin/editor.js:80307
+#: public/js/admin/editor.js:80436 public/js/admin/editor.js:80488
+#: public/js/admin/editor.js:80516
+msgid "Label"
+msgstr ""
+
+#: public/js/admin/editor.js:80174 public/js/admin/editor.js:80226
+#: public/js/admin/editor.js:80278 public/js/admin/editor.js:80330
+#: public/js/admin/editor.js:80459
+msgid "Placeholder"
+msgstr ""
+
+#: public/js/admin/editor.js:80357
+msgid "Required"
+msgstr ""
+
+#: public/js/admin/editor.js:80372
+msgid "Payments"
+msgstr ""
+
+#: public/js/admin/editor.js:80385
+msgid "Enable"
+msgstr ""
+
+#: public/js/admin/editor.js:80403
+msgid "Credit Card Icons"
+msgstr ""
+
+#: public/js/admin/editor.js:80543
+msgid "To use payments, first connect your Stripe account with Start Booking."
+msgstr ""
+
+#: public/js/admin/editor.js:80548
+msgid "Connect"
+msgstr ""
+
+#: public/js/admin/editor.js:80556 public/js/admin/editor.js:83065
+msgid "Button"
+msgstr ""
+
+#: public/js/admin/editor.js:80588
+msgid "Pay Later Text"
+msgstr ""
+
+#: public/js/admin/editor.js:80613
+msgid "Legal"
+msgstr ""
+
+#: public/js/admin/editor.js:80626
+msgid "Display legal links"
+msgstr ""
+
+#: public/js/admin/editor.js:80640
+msgid "Legal Copy"
+msgstr ""
+
+#: public/js/admin/editor.js:80907 public/js/flows/default-appointment.js:64647
+msgid "Total"
+msgstr ""
+
+#: public/js/admin/editor.js:81313 public/js/admin/editor.js:81687
+msgid "Card Button"
+msgstr ""
+
+#: public/js/admin/editor.js:81341 public/js/admin/editor.js:81463
+#: public/js/admin/editor.js:81524
+msgid "Text Color"
+msgstr ""
+
+#: public/js/admin/editor.js:81357 public/js/admin/editor.js:81418
+#: public/js/admin/editor.js:81479 public/js/admin/editor.js:81540
+msgid "Background Color"
+msgstr ""
+
+#: public/js/admin/editor.js:81374 public/js/admin/editor.js:81698
+msgid "Card Button Selected"
+msgstr ""
+
+#: public/js/admin/editor.js:81402
+msgid "Text & Border Color"
+msgstr ""
+
+#: public/js/admin/editor.js:81435 public/js/admin/editor.js:81721
+msgid "Navigation Continue Button"
+msgstr ""
+
+#: public/js/admin/editor.js:81496 public/js/admin/editor.js:81732
+msgid "Navigation Back Button"
+msgstr ""
+
+#: public/js/admin/editor.js:81557
+msgid "Navigation"
+msgstr ""
+
+#: public/js/admin/editor.js:81573
+msgid "Contextual"
+msgstr ""
+
+#: public/js/admin/editor.js:81578
+msgid "Floating"
+msgstr ""
+
+#: public/js/admin/editor.js:81587
+msgid "Service Types"
+msgstr ""
+
+#: public/js/admin/editor.js:81597 public/js/admin/editor.js:81669
+msgid "Skip Step"
+msgstr ""
+
+#: public/js/admin/editor.js:81611
+msgid "Skip straight to services if there is only one service type."
+msgstr ""
+
+#: public/js/admin/editor.js:81625
+msgid "Skip straight to services if there is less than five service types."
+msgstr ""
+
+#: public/js/admin/editor.js:81648
+msgid "Skip to the next step if there is only one service."
+msgstr ""
+
+#: public/js/admin/editor.js:82293 public/js/admin/editor.js:82704
+msgid "Description"
+msgstr ""
+
+#: public/js/admin/editor.js:82627
+msgid "Select a service"
+msgstr ""
+
+#: public/js/admin/editor.js:82665
+msgid "Color"
+msgstr ""
+
+#: public/js/admin/editor.js:82984
+msgid "Confirmation"
+msgstr ""
+
+#: public/js/admin/editor.js:83012
+msgid "Paragraph"
+msgstr ""
+
+#: public/js/admin/editor.js:83022
+msgid "We look forward to seeing you soon."
+msgstr ""
+
+#: public/js/admin/editor.js:83037
+msgid "Confetti"
+msgstr ""
+
+#: public/js/admin/editor.js:83050
+msgid "Display Confetti"
+msgstr ""
+
+#: public/js/admin/editor.js:83080
+msgid "View"
+msgstr ""
+
+#: public/js/admin/editor.js:83093
+msgid "URL"
+msgstr ""
+
+#: public/js/admin/graph/graph.js:13
+#: resources/assets/js/admin/jquery/graph/graph.js:13
+msgid "Yesterday"
+msgstr ""
+
+#: public/js/admin/graph/graph.js:14
+#: resources/assets/js/admin/jquery/graph/graph.js:14
+msgid "Today"
+msgstr ""
+
+#: public/js/blocks/default-appointment.js:88
+msgid "Embed the service flow to capture new appointments."
+msgstr ""
+
+#: public/js/blocks/default-appointment.js:101
+msgid "Services booking flow"
+msgstr ""
+
+#: public/js/blocks/default-appointment.js:106
+msgid "Edit Booking Form"
+msgstr ""
+
+#: public/js/blocks/default-appointment.js:129
+#: public/js/blocks/legacy-class.js:87
+msgid "Embed the classes flow to capture new attendees."
+msgstr ""
+
+#: public/js/blocks/default-appointment.js:141
+msgid "Classes booking flow"
+msgstr ""
+
+#: public/js/blocks/default-appointment.js:202
+msgid "Loading the booking application..."
+msgstr ""
+
+#: public/js/blocks/default-appointment.js:224
+msgid "Upgrade to gain access to Start Booking class functionality."
+msgstr ""
+
+#: public/js/blocks/default-appointment.js:236
+msgid "Upgrade to gain access to class functionality."
+msgstr ""
+
+#: public/js/blocks/default-appointment.js:241
+msgid "Upgrade"
+msgstr ""
+
+#: public/js/blocks/legacy-class.js:99
+msgid "Embed for your Start Booking form."
+msgstr ""
+
+#: public/js/flows/default-appointment.js:58662
+msgid "Loading"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:62010
+#: public/js/flows/default-appointment.js:65004
+msgid "Remove"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:62082
+#: public/js/flows/default-appointment.js:65045
+#: public/js/flows/default-appointment.js:65076
+msgid "Skip"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:63570
+msgid "We have securely populated a profile that matches this email address."
+msgstr ""
+
+#: public/js/flows/default-appointment.js:65642
+msgid "Please select a date between"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:65642
+msgid "and"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:65644
+msgid "Please select a date after"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:65646
+msgid "Please select a date before"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:65659
+msgid "Selected date is outside available options."
+msgstr ""
+
+#: public/js/flows/default-appointment.js:66282
+#: public/js/flows/default-appointment.js:67480
+msgid "Processing Appointment"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:66982
+msgid "There are no services for this service type."
+msgstr ""
+
+#: public/js/flows/default-appointment.js:66990
+msgid "Go Back"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:67010
+msgid "Oops... Looks like you don't have any services."
+msgstr ""
+
+#: public/js/flows/default-appointment.js:67015
+msgid "Add Services"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:67027
+msgid "A great online booking experience is coming soon..."
+msgstr ""
+
+#: public/js/flows/default-appointment.js:67208
+msgid "hour"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:67210
+msgid "hours"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:67214
+msgid "minute"
+msgstr ""
+
+#: public/js/flows/default-appointment.js:67216
+msgid "minutes"
 msgstr ""
 
 #. Plugin URI of the plugin/theme

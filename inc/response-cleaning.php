@@ -38,8 +38,10 @@ function cbsb_clean_services( $services ) {
 					}
 				}
 			}
-			update_option( 'cbsb_service_map', $service_map );
-			update_option( 'cbsb_service_type_map', $type_map );
+			if (cbsb_is_connected() ) {
+				update_option( 'cbsb_service_map', $service_map );
+				update_option( 'cbsb_service_type_map', $type_map );
+			}
 		}
 	}
 	return $clean_services;
@@ -58,6 +60,13 @@ function cbsb_clean_customer_validate( $customer ) {
 	return $clean_customer;
 }
 add_filter( 'cbsb_clean_data_customer/validate', 'cbsb_clean_customer_validate' );
+
+function cbsb_clean_editor_settings( $editors ) {
+	if (property_exists($editors, 'data')) {
+		return $editors->data;
+	}
+}
+add_filter( 'cbsb_clean_data_editors/general', 'cbsb_clean_editor_settings' );
 
 function cbsb_clean_account_details( $details ) {
 	if ( property_exists( $details, 'billing' ) && property_exists( $details->billing, 'subscriptions' ) ) {

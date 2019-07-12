@@ -1,44 +1,22 @@
 <?php
 
-function cbsb_auth_to_token() {
-	if ( ! empty ( $_POST['email'] ) && ! empty( $_POST['password'] ) ) {
-		$email = sanitize_email( $_POST['email'] );
-		$password = sanitize_post( $_POST['password'] );
-		$account_id = ( isset( $_POST['account_id'] ) ) ? sanitize_text_field( $_POST['account_id'] ) : false;
-		$body = array_filter( array(
-			'email'       => $email,
-			'password'    => $password,
-			'website'     => get_site_url(),
-			'account_id'  => $account_id
-		) );
-
-		$http_response = wp_remote_post( CBSB_APP_URL . 'api/v1/initialize', array( 'timeout' => 20, 'body' => $body ) );
-		$http_body = wp_remote_retrieve_body( $http_response );
-
-		$json = json_decode( $http_body );
-
-		if ( property_exists( $json, 'error' ) ) {
-			$response = array( 'status' => 'error', 'message' => 'Invalid Authentication.', 'reload' => false );
-		} else {
-			if ( isset( $json->token ) ) {
-				update_option( 'cbsb_connection', array( 'token' => $json->token, 'account' => $json->account ) );
-				if ( false == get_option( 'cbsb_booking_page' ) ) {
-					cbsb_create_booking_page( 'Book Now' );
-				}
-				update_option( 'cbsb_overview_step', 'overview' );
-				$response = array( 'status' => 'success', 'message' => 'Connection Established.', 'reload' => true );
-			} elseif ( isset( $json->select_account ) ) {
-				$response = array( 'status' => 'info', 'message' => 'Select an Account.', 'accounts' => $json->select_account, 'reload' => false );
-			} else {
-				$response = array( 'status' => 'error', 'message' => 'Invalid response from StartBooking.com.', 'reload' => false );
+function cbsb_app_connect() {
+	$response = false;
+	$single_use_token = get_option( 'cbsb_single_use_token' );
+	if ( isset( $_POST['app_token'] ) && isset( $_POST['app_account_key'] ) && isset( $_POST['single_use_token'] ) && $_POST['single_use_token'] == $single_use_token ) {
+		$response = add_option( 'cbsb_connection', array( 'token' => sanitize_text_field( $_POST['app_token'] ), 'account' => sanitize_text_field( $_POST['app_account_key'] ) ) );
+		if ( $response ) {
+			if ( false == get_option( 'cbsb_booking_page' ) ) {
+				cbsb_create_booking_page( 'Book Now' );
 			}
+			update_option( 'cbsb_overview_step', 'overview' );
+			delete_option( 'cbsb_single_use_token' );
 		}
-	} else {
-		$response = array( 'status' => 'error', 'message' => 'Email & Password Required.', 'reload' => false );
 	}
-	wp_send_json( $response );
+	wp_send_json( (string) $response );
 }
-add_action( 'wp_ajax_cbsb_auth_to_token', 'cbsb_auth_to_token' );
+add_action( 'wp_ajax_cbsb_app_connect', 'cbsb_app_connect' );
+add_action( 'wp_ajax_nopriv_cbsb_app_connect', 'cbsb_app_connect' );
 
 function cbsb_account() {
 	$response = array(
@@ -51,6 +29,137 @@ function cbsb_account() {
 }
 add_action( 'wp_ajax_cbsb_account', 'cbsb_account' );
 add_action( 'wp_ajax_nopriv_cbsb_account', 'cbsb_account' );
+
+function cbsb_get_latest_bookings() {
+	global $cbsb;
+	$bookings = $cbsb->get( 'activity', array( 'recent'=> true, 'graph' => true ), 30 );
+
+	if ( isset( $bookings['status'] ) && $bookings['status'] == 'success' ) {
+		wp_send_json( array(
+			'status'  => 'success',
+			'data' => $bookings['data']->data,
+			'graph' => $bookings['data']->graph,
+			'yesterday' => $bookings['data']->yesterday,
+			'today' => $bookings['data']->today,
+			'code' => 200
+		));
+	}
+}
+add_action( 'wp_ajax_cbsb_get_latest_bookings', 'cbsb_get_latest_bookings' );
+
+function cbsb_get_admin_services() {
+	global $cbsb;
+	$services = $cbsb->get( 'services', null, 60 );
+	if ( isset( $services['status'] ) && $services['status'] == 'success' ) {
+		wp_send_json( array(
+			'status'  => 'success',
+			'services' => $services['data']->all_services,
+			'types' => $services['data']->service_types,
+			'code' => 200
+		));
+	}
+}
+add_action( 'wp_ajax_cbsb_get_admin_services', 'cbsb_get_admin_services' );
+add_action( 'wp_ajax_nopriv_cbsb_get_admin_services', 'cbsb_get_admin_services' );
+
+function cbsb_get_services() {
+	global $cbsb;
+	$services = $cbsb->get( 'services', null, 60 );
+	if ( isset( $services['status'] ) && $services['status'] == 'success' ) {
+		wp_send_json( $services['data'] );
+	}
+}
+add_action( 'wp_ajax_cbsb_get_services', 'cbsb_get_services' );
+add_action( 'wp_ajax_nopriv_cbsb_get_services', 'cbsb_get_services' );
+
+function cbsb_check_connection() {
+	global $cbsb;
+	$connection = $cbsb->get( 'connection', null, false );
+	wp_send_json( array(
+		'status'  => 'success',
+		'data' => $connection['data'],
+		'code' => 200
+	));
+}
+add_action( 'wp_ajax_cbsb_check_connection', 'cbsb_check_connection' );
+
+function cbsb_app_reconnect_account() {
+	
+	if ( ! empty ( $_POST['email'] ) && ! empty( $_POST['password'] ) ) {
+		
+		$email = sanitize_email( $_POST['email'] );
+		$password = sanitize_post( $_POST['password'] );
+		$account_id = ( isset( $_POST['account_id'] ) ) ? sanitize_text_field( $_POST['account_id'] ) : false;
+		
+		$body = array_filter( array(
+			'email'       => $email,
+			'password'    => $password,
+			'website'     => get_site_url(),
+			'account_id'  => $account_id
+		) );
+
+		$http_response = wp_remote_post( CBSB_APP_URL . 'api/v1/initialize', array( 'timeout' => 20, 'body' => $body ) );
+		$http_body = wp_remote_retrieve_body( $http_response );
+		$json = json_decode( $http_body );
+
+		if ( property_exists( $json, 'error' ) ) {
+			
+			$response = array( 'status' => 'error', 'message' => 'Invalid Authentication.', 'reload' => false );
+		
+		} else {
+			
+			if ( isset( $json->token ) ) {
+				
+				update_option( 'cbsb_connection', array( 'token' => $json->token, 'account' => $json->account ) );
+				
+				$response = array( 'status' => 'success', 'message' => 'Connection Established.', 'reload' => true );
+			
+			} elseif ( isset( $json->select_account ) ) {
+				
+				$response = array( 'status' => 'info', 'message' => 'Select an Account.', 'accounts' => $json->select_account, 'reload' => false );
+
+			} else {
+				
+				$response = array( 'status' => 'error', 'message' => 'Invalid response from StartBooking.com.', 'reload' => false );
+			}
+		}
+	} else {
+		
+		$response = array( 'status' => 'error', 'message' => 'Email & Password Required.', 'reload' => false );
+	
+	}
+	
+	wp_send_json( $response );
+}
+add_action( 'wp_ajax_cbsb_app_reconnect_account', 'cbsb_app_reconnect_account' );
+
+function cbsb_disconnect() {
+	if ( isset( $_POST['confirm_disconnect'] ) && 'true' == $_POST['confirm_disconnect'] ) {
+		global $cbsb;
+		
+		// $cbsb->clear_transients();
+		// delete_option( 'cbsb_connection' );
+		// delete_option( 'cbsb_service_map' );
+		// delete_option( 'cbsb_service_type_map' );
+		// delete_option( 'widget_startbooking_hours_widget' );
+		// delete_option( 'widget_startbooking_address_widget' );
+
+		// if ( delete_option( 'cbsb_connection' ) ) {
+		// 	$response = array(
+		// 		'status'  => 'success',
+		// 		'message' => 'Successfully disconnected.',
+		// 		'reload'  => true
+		// 	);
+		// } else {
+		// 	$response = array(
+		// 		'status' => 'error',
+		// 		'message' => 'Unable to remove connection token.'
+		// 	);
+		// }
+		// wp_send_json( $response );
+	}
+}
+add_action( 'wp_ajax_cbsb_disconnect', 'cbsb_disconnect' );
 
 function cbsb_process_appointment() {
 
@@ -281,7 +390,7 @@ function cbsb_join_group() {
 	}
 
 	$can_pay_options = array(
-		( 'https:' == $_POST['protocol'] ),
+		( false !== strpos( get_option( 'siteurl' ), 'https:' ) && ( 'https:' == $_POST['protocol'] ) ),
 		( false !== strpos( $details->payments->payment_key, '_test' ) ),
 	);
 
@@ -375,16 +484,6 @@ function cbsb_join_group() {
 add_action( 'wp_ajax_cbsb_join_group', 'cbsb_join_group' );
 add_action( 'wp_ajax_nopriv_cbsb_join_group', 'cbsb_join_group' );
 
-function cbsb_get_services() {
-	global $cbsb;
-	$services = $cbsb->get( 'services', null, 60 );
-	if ( isset( $services['status'] ) && $services['status'] == 'success' ) {
-		wp_send_json( $services['data'] );
-	}
-}
-add_action( 'wp_ajax_cbsb_get_services', 'cbsb_get_services' );
-add_action( 'wp_ajax_nopriv_cbsb_get_services', 'cbsb_get_services' );
-
 function cbsb_get_openings() {
 	$response = array( 'data' => null );
 	if ( isset( $_POST['date'] ) && isset( $_POST['services'] ) && is_array( $_POST['services'] ) ) {
@@ -421,7 +520,7 @@ function cbsb_get_customer() {
 	global $cbsb;
 	if ( isset( $_POST['email'] ) ) {
 		$email = sanitize_email( $_POST['email'] );
-		$customer = $cbsb->post( 'customer/validate', array( 'email'=> $email ), false );
+		$customer = $cbsb->post( 'customer/validate', array( 'email'=> $email ) );
 		if ( isset( $customer['status'] ) && $customer['status'] == 'success' ) {
 			if ( is_null( $customer['data']->email ) ) {
 				$customer['data']->email = $email;
@@ -465,29 +564,11 @@ add_action( 'wp_ajax_nopriv_cbsb_get_calendar', 'cbsb_get_calendar' );
 
 function cbsb_get_groups() {
 	global $cbsb;
-	$groups = $cbsb->get( 'classes', null, false );
+	$groups = $cbsb->get( 'classes', null, 30 );
 	wp_send_json( $groups );
 }
 add_action( 'wp_ajax_cbsb_get_groups', 'cbsb_get_groups' );
 add_action( 'wp_ajax_nopriv_cbsb_get_groups', 'cbsb_get_groups' );
-
-function cbsb_app_connect() {
-	$response = false;
-	$single_use_token = get_option( 'cbsb_single_use_token' );
-	if ( isset( $_POST['app_token'] ) && isset( $_POST['app_account_key'] ) && isset( $_POST['single_use_token'] ) && $_POST['single_use_token'] == $single_use_token ) {
-		$response = add_option( 'cbsb_connection', array( 'token' => sanitize_text_field( $_POST['app_token'] ), 'account' => sanitize_text_field( $_POST['app_account_key'] ) ) );
-		if ( $response ) {
-			if ( false == get_option( 'cbsb_booking_page' ) ) {
-				cbsb_create_booking_page( 'Book Now' );
-			}
-			update_option( 'cbsb_overview_step', 'overview' );
-			delete_option( 'cbsb_single_use_token' );
-		}
-	}
-	wp_send_json( (string) $response );
-}
-add_action( 'wp_ajax_cbsb_app_connect', 'cbsb_app_connect' );
-add_action( 'wp_ajax_nopriv_cbsb_app_connect', 'cbsb_app_connect' );
 
 function cbsb_settings_update() {
 	if ( isset( $_POST['settings'] ) && is_array( $_POST['settings'] ) ) {
@@ -547,27 +628,6 @@ function cbsb_content_reset() {
 	wp_send_json( $response );
 }
 add_action( 'wp_ajax_cbsb_content_reset', 'cbsb_content_reset' );
-
-function cbsb_disconnect() {
-	if ( isset( $_POST['confirm_disconnect'] ) && 'true' == $_POST['confirm_disconnect'] ) {
-		global $cbsb;
-		$cbsb->clear_transients();
-		if ( delete_option( 'cbsb_connection' ) ) {
-			$response = array(
-				'status'  => 'success',
-				'message' => 'Successfully disconnected.',
-				'reload'  => true
-			);
-		} else {
-			$response = array(
-				'status' => 'error',
-				'message' => 'Unable to remove connection token.'
-			);
-		}
-		wp_send_json( $response );
-	}
-}
-add_action( 'wp_ajax_cbsb_disconnect', 'cbsb_disconnect' );
 
 function cbsb_array_filter_recursive( array $array, callable $callback = null ) {
     $array = is_callable( $callback ) ? array_filter( $array, $callback ) : array_filter( $array );
