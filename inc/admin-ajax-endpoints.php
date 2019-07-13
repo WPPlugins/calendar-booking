@@ -133,34 +133,6 @@ function cbsb_app_reconnect_account() {
 }
 add_action( 'wp_ajax_cbsb_app_reconnect_account', 'cbsb_app_reconnect_account' );
 
-function cbsb_disconnect() {
-	if ( isset( $_POST['confirm_disconnect'] ) && 'true' == $_POST['confirm_disconnect'] ) {
-		global $cbsb;
-		
-		// $cbsb->clear_transients();
-		// delete_option( 'cbsb_connection' );
-		// delete_option( 'cbsb_service_map' );
-		// delete_option( 'cbsb_service_type_map' );
-		// delete_option( 'widget_startbooking_hours_widget' );
-		// delete_option( 'widget_startbooking_address_widget' );
-
-		// if ( delete_option( 'cbsb_connection' ) ) {
-		// 	$response = array(
-		// 		'status'  => 'success',
-		// 		'message' => 'Successfully disconnected.',
-		// 		'reload'  => true
-		// 	);
-		// } else {
-		// 	$response = array(
-		// 		'status' => 'error',
-		// 		'message' => 'Unable to remove connection token.'
-		// 	);
-		// }
-		// wp_send_json( $response );
-	}
-}
-add_action( 'wp_ajax_cbsb_disconnect', 'cbsb_disconnect' );
-
 function cbsb_process_appointment() {
 
 	if ( ! isset( $_POST ) ) { echo 'error'; }

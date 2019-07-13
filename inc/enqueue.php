@@ -330,7 +330,7 @@ function cbsb_fe_styles() {
 	wp_enqueue_style( 'startbooking-flow', CBSB_BASE_URL . 'public/css/flows/legacy-booking-flow-layout.css' );
 	$settings = cbsb_current_settings();
 	$background_brightness = cbsb_get_brightness( $settings['btn_bg_color'] );
-	if ($background_brightness < 130 ) {
+	if ( $background_brightness < 130 ) {
 		$default_text = '#ffffff';
 	} else {
 		$default_text = '#5e5e5e';

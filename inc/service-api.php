@@ -76,7 +76,7 @@ if ( ! class_exists( 'CBSB_Api' ) ) {
 			$response = wp_remote_post( $endpoint, $args );
 			$status_code = wp_remote_retrieve_response_code( $response );
 			$this->timing = time() - $start_timing;
-			if ( ! is_wp_error( $response ) && 200 == $status ) {
+			if ( ! is_wp_error( $response ) && 200 == $status_code ) {
 				$data = $response['body'];
 				$data = json_decode( $data );
 				$data = apply_filters( 'cbsb_clean_data_' . $action, $data );
@@ -126,7 +126,7 @@ if ( ! class_exists( 'CBSB_Api' ) ) {
 							$key = md5( $action . serialize( $payload ) );
 							$this->set_request_cache( $key, $data, $use_cache );
 						}
-						return $this->format_response( 'success', $data, $this->get_key( 'post', $action, $payload ) );
+						return $this->format_response( 'success', $data, $this->get_key( 'get', $action, $payload ) );
 					} else {
 						return $this->format_response( 'error', 'Response had no body.' );
 					}
