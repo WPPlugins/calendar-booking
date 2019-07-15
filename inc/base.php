@@ -1118,3 +1118,19 @@ function cbsb_get_startbooking_global() {
 		'product'         => ( isset( $account['data']->billing->product ) ) ? $account['data']->billing->product : null,
 	);
 }
+
+function cbsb_suppress_notices() {
+	if ( isset( $_GET['page'] ) && false !== strpos( $_GET['page'], 'cbsb-' ) ) {
+		?>
+		<style type="text/css">
+			.notice,
+			.notice-error,
+			.notice-warning,
+			.notice-success,
+			.notice-info {
+				display:none;
+			}
+		</style>
+		<?php
+	}
+}

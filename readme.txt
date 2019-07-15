@@ -3,7 +3,7 @@ Contributors: startbooking
 Tags: calendar booking, booking calendar, booking system, appointments, scheduling, booking, availability calendar, group booking, booking form, fitness booking, fitness scheduling, class scheduling, class booking, class calendar, group classes, yoga scheduling, yoga classes, salon scheduling, salon booking form, salon appointments, barbers, salon calendar, med spa scheduling, med spa booking, booking for med spas, appointment calendar for spa, appointmenets for salon
 Requires at least: 4.0
 Tested up to: 5.2.2
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GNU General Public License v2.0 or later
 
 The best WordPress calendar booking plugin. Easily schedule and book online appointments directly from your WordPress website.
@@ -12,41 +12,43 @@ The best WordPress calendar booking plugin. Easily schedule and book online appo
 
 = WordPress Calendar Booking Plugin =
 
-At Start Booking, we believe that a simple online booking experience is critical to any highly converting website. <a href="https://www.startbooking.com/?utm_source=wprepo&utm_medium=link&utm_campaign=plugindescription" rel="friend" title="Start Booking">Start Booking</a> is a WordPress calendar booking plugin that is focused on helping individuals and businesses manage customers, book more appointments, and sell!.
+At Start Booking, we believe that a simple online booking experience is critical to any highly converting website. <a href="https://www.startbooking.com/?utm_source=wprepo&utm_medium=link&utm_campaign=plugindescription" rel="friend" title="Start Booking">Start Booking</a> is a WordPress calendar booking plugin that is focused on helping individuals and businesses manage customers, book more appointments, and sell their services.
 
 The calendar booking plugin seamlessly connects with the Start Booking platform which powers a optimized booking calendar to display anywhere on your WordPress site and drive your users to book appointments directly from your own domain. The plugin has been developed to adopt and inherit your WordPress theme styles, so minimal (if any) updates are needed to give your website a performant and professional looking booking calendar.
 
 With the Start Booking calendar plugin, you will find a nice balance between the booking tools available to you straight from the WordPress admin and that which is available from within the Start Booking platform itself. From our experience, most businesses don’t want to run the day-day of their business directly within their WordPress admin. Because of this, we developed the Start Booking <a href="https://www.startbooking.com/?utm_source=wprepo&utm_medium=link&utm_campaign=plugindescription" rel="friend" title="online scheduling software">online scheduling software</a> to help you manage your services, appointments, classes and business better while leveraging your WordPress website as a tool and integral part of the experience.
 
-== Managing the Booking Calendar ==
+== Embedding the Booking Calendar ==
 
-Once the plugin is installed and setup, there are a few options for displaying your calendar booking experience.
+Once the plugin is installed, there are a few options for displaying your calendar booking experience. If you are using the Gutenberg editor (WordPress 5.0+), you will have the option to use our blocks to embed your booking form. If you are not using Gutenber, we still support shortcodes for the legacy booking experience.
 
-= Service Availability =
+= Gutenberg Blocks = 
 
-The first and most popular option is the service availability shortcode. This shortcode will display a booking flow for a user to select a service and date they want to book and the plugin will return available openings based on your Start Booking settings.
+To use the Gutenberg blocks, navigate to any page or post that you want to display your booking form.
 
-To use this shortcode, place the `[startbooking]` shortcode in your post, page, widget etc.
+= Services Block =
+
+The first and most popular option is the services block. This block will display a booking flow (which is configurable) for a user to select a service and date they want to book and the plugin will return available openings based on your Start Booking settings.
 
 = Single Service Availability =
 
-The second calendar booking option is a lot like the service availability shortcode except with the single service availability shortcode, you predefine what service you want selected so that the user skips selecting a service and only selects a date & time. 
+The second calendar booking option is a lot like the services block except with the single service availability shortcode, you predefine what service you want selected so that the user skips selecting a service and only selects a date & time. 
 
 Example usage for this would be if you have single pages on your website for each of your services. You could embed the single service availability shortcode directly into each page so your user could book that service in context. This really helps your user by not having to search for the service in the general service availability booking experience.
 
 To use this shortcode, place `[startbooking_cta services="YOUR SERVICE ID" ]Book Now[/startbooking_cta]` shortcode in your post, page, widget etc. Be sure to replace "YOUR SERVICE ID" with your actual service ID. You can view your service ID's directly from the plugin wp-admin settings page. Lastly, you can add multiple service ID’s (comma separated) to have a bundle of services preselected for booking appointments.
 
-= Class & Group Booking =
+= Class & Group Booking Block =
 
 The third calendar booking option is to display a list of your classes that your users can join. Classes can be anything from yoga classes to group meetups. The main difference between the service and class booking experiences is that services will display to your customers available openings (times that you have open) where as the classes experience displays times that were predefined and can support multiple users joining a class. 
 
-To use this shortcode, place the `[startbooking_classes]` shortcode in your post, page, widget etc.
+To use the the classes block, add the block in any of your posts or pages that you want.
 
 For each of these options, there are additional settings such as the ability to change the booking button colors so they better match the look of your online calendar, changing the text in the flow, etc. To learn more about the available options of the <a href="https://www.startbooking.com/wordpress-booking-plugin/?utm_source=wprepo&utm_medium=link&utm_campaign=plugindescription" rel="friend" title="WordPress booking plugin">WordPress booking plugin</a> please visit the <a href="https://www.startbooking.com/knowledge-base/wordpress/?utm_source=wprepo&utm_medium=link&utm_campaign=plugindescription" rel="friend" title="Start Booking WordPress Articles">Start Booking plugin knowledge base</a>.
 
 == Booking Calendar Integrations ==
 
-= Google Calendar =
+= Google Calendar (Two-way Sync) =
 
 The <a href="https://www.startbooking.com/knowledge-base/google-integration-overview/?utm_source=wprepo&utm_medium=link&utm_campaign=plugindescription" rel="friend" title="Google Calendar Integration">Google Calendar integration</a> takes all your appointments and pushes them (including a brief description) directly into your Google Calendar.
 
@@ -59,11 +61,14 @@ The Stripe integration enables you to accept payments from customers directly fr
 Learn more about <a href="https://www.startbooking.com/knowledge-base/how-to-setup-stripe-payments-for-online-booking/?utm_source=wprepo&utm_medium=link&utm_campaign=plugindescription" rel="friend" title="how to setup Stripe payments for online booking">how to setup Stripe payments for online booking</a>.
 
 == Screenshots ==
-1. Calendar overview
-2. Appointment opening search
-3. Plugin admin settings
-4. Plugin admin settings
-5. Plugin booking screen
+1. Start Booking Dashboard
+2. Start Booking Service Management
+3. Start Booking Form Editor
+4. Start Booking Gutenberg Blocks
+5. Start Booking Services Example
+6. Start Booking Date Example
+7. Start Booking Details and Payment Example
+8. Start Booking Thank You Example
 
 == Full Feature List ==
 
@@ -128,6 +133,15 @@ While we strive to provide the best calendar booking plugin, we know sometimes i
 6. Feel free to make changes to the settings and configuration for your calendar booking experience from wp-admin and the Start Booking platform.
 
 == Changelog ==
+= 2.0.2: July 15 2019 =
+- Fix telephone flags on signup
+- Suppress notices on Booking specific admin pages
+- Allow menu strings to be translated
+= 2.0.1: July 12 2019 =
+- Minor bug fixes
+= 2.0.0: July 12 2019 =
+- Updated design and booking experience
+- Implemented Gutenberg blocks for booking
 = 1.7.2: April 22 2019 =
 - Fix bug with second appointment after reset
 - Add support for 24 hour display time
