@@ -32,7 +32,7 @@ add_action( 'wp_ajax_nopriv_cbsb_account', 'cbsb_account' );
 
 function cbsb_get_latest_bookings() {
 	global $cbsb;
-	$bookings = $cbsb->get( 'activity', array( 'recent'=> true, 'graph' => true ), 30 );
+	$bookings = $cbsb->get( 'activity', array( 'recent'=> true, 'graph' => 'rolling' ), 30 );
 
 	if ( isset( $bookings['status'] ) && $bookings['status'] == 'success' ) {
 		wp_send_json( array(

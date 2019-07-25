@@ -326,6 +326,41 @@ function cbsb_fe_script() {
 	wp_enqueue_script( 'cbsb-react-js' );
 }
 
+function cbsb_load_service_block_scripts_styles() {
+		wp_register_style(
+			'cbsb-default-booking-flow-style',
+			CBSB_BASE_URL . 'public/css/flows/default.css',
+			array(),
+			CBSB_VERSION
+		);
+
+		wp_register_script(
+			'cbsb-stripe-v3',
+			'https://js.stripe.com/v3/',
+			array(),
+			CBSB_VERSION
+		);
+
+		wp_register_script(
+			'cbsb-default-booking-flow',
+			CBSB_BASE_URL . 'public/js/flows/default-appointment.js',
+			array( 'wp-blocks', 'wp-i18n', 'wp-element', 'cbsb-stripe-v3' ),
+			CBSB_VERSION,
+			true
+		);
+
+		wp_enqueue_script( 'cbsb-default-booking-flow' );
+		wp_enqueue_style( 'cbsb-default-booking-flow-style' );
+		add_filter( 'print_late_styles', '__return_true', 30 );
+
+		$startbooking_js_global = cbsb_get_startbooking_global();
+		if ( function_exists( 'wp_set_script_translations' ) ) {
+			wp_set_script_translations( 'cbsb-default-booking-flow-editor', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
+			wp_set_script_translations( 'cbsb-default-booking-flow', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
+		}
+		wp_localize_script( 'cbsb-default-booking-flow', 'startbooking', $startbooking_js_global );
+}
+
 function cbsb_fe_styles() {
 	wp_enqueue_style( 'startbooking-flow', CBSB_BASE_URL . 'public/css/flows/legacy-booking-flow-layout.css' );
 	$settings = cbsb_current_settings();

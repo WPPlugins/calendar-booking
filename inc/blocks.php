@@ -16,4 +16,5 @@ function cbsb_block_category( $categories, $post ) {
 add_filter( 'block_categories', 'cbsb_block_category', 10, 2 );
 
 require_once( CBSB_BASE_DIR . 'blocks/default-appointment.php' );
+require_once( CBSB_BASE_DIR . 'blocks/single-service.php' );
 require_once( CBSB_BASE_DIR . 'blocks/legacy-class.php' );

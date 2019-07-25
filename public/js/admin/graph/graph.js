@@ -25,7 +25,7 @@ jQuery( document ).ready( function( $ ) {
 					hasBookings = true;
 				}
 
-				$dataPoint = { x: new Date(date.getYear(), date.getMonth(), day), y: count}
+				$dataPoint = { x: new Date(day), y: count}
 				dataPointsArray.push($dataPoint);
 			});
 

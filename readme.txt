@@ -3,7 +3,7 @@ Contributors: startbooking
 Tags: calendar booking, booking calendar, booking system, appointments, scheduling, booking, availability calendar, group booking, booking form, fitness booking, fitness scheduling, class scheduling, class booking, class calendar, group classes, yoga scheduling, yoga classes, salon scheduling, salon booking form, salon appointments, barbers, salon calendar, med spa scheduling, med spa booking, booking for med spas, appointment calendar for spa, appointmenets for salon
 Requires at least: 4.0
 Tested up to: 5.2.2
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GNU General Public License v2.0 or later
 
 The best WordPress calendar booking plugin. Easily schedule and book online appointments directly from your WordPress website.
@@ -133,7 +133,13 @@ While we strive to provide the best calendar booking plugin, we know sometimes i
 6. Feel free to make changes to the settings and configuration for your calendar booking experience from wp-admin and the Start Booking platform.
 
 == Changelog ==
-= 2.0.3: July 16 2019 = 
+= 2.0.4: July 25 2019 =
+- Allow new booking form to be used with shortcode
+- Dashboard graph is now a rolling 30 days
+- Single service block is exposed
+- CTA shortcode markup syntax fixed
+- Fix bug with bottom nav when processing appointment
+= 2.0.3: July 16 2019 =
 - Fix linked appointments
 - Minor calendar CSS improvements
 = 2.0.2: July 15 2019 =

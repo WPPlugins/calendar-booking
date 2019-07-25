@@ -21,10 +21,9 @@
 		<br />
 
 		<h4><?php _e( 'Services', 'calendar-booking' ); ?></h4>
-		<div class="badge">[startbooking]</div>
+		<div class="badge">[startbooking flow="services"]</div>
 		<div class="text-sm">
 			<p><?php _e( 'This shortcode is best used on a page that you want to display the full booking experience. This will provide users with a list of your available services for booking.', 'calendar-booking' ); ?></p>
-			<p><?php _e( '<strong>Note</strong>: This shortcode should be on your booking page selected above.', 'calendar-booking' ); ?></p>
 		</div>
 
 		<hr />
@@ -38,7 +37,7 @@
 		<hr />
 
 		<h4><?php _e( 'Classes', 'calendar-booking' ); ?></h4>
-		<div class="badge">[startbooking_classes]</div>
+		<div class="badge">[startbooking flow="classes"]</div>
 		<div class="text-sm">
 			<p><?php _e( 'This shortcode allows your customers to book classes from a calendar or list view with filtering and date range selection.', 'calendar-booking' ); ?></p>
 			<p><?php _e( '<strong>Note</strong>: This shortcode requires a paid plan.', 'calendar-booking' ); ?></p>
