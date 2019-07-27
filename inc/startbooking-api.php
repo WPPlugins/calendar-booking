@@ -17,15 +17,16 @@ class StartBookingComAPI {
 				'Content-Type'        => 'application/json',
 				'X-Requested-With'    => 'XMLHttpRequest',
 				'X-WP-Version'        => $wp_version,
-				'X-WP-Plugin-Version' => CBSB_VERSION
+				'X-WP-Plugin-Version' => CBSB_VERSION,
 			),
 			'timeout' => 30,
 		);
 	}
 
 	public function proxy( $request ) {
-
-		if ( $request->get_header( 'x-startbooking-token' ) === get_transient( 'cbsb_rest_token' ) ) {
+		$offered_token = $request->get_header( 'x-startbooking-token' ) || null;
+		$token_status = cbsb_check_token( $offered_token );
+		if ( 'invalid' !== $token_status ) {
 			$method = $request->get_method();
 			$route = str_replace( '/startbooking/v1/', '', $request->get_route() );
 			$route = CBSB_APP_URL . 'api/v1/' . $route;
@@ -37,11 +38,12 @@ class StartBookingComAPI {
 			}
 
 			$this->args['method']  = $method;
+			$this->args['headers']['X-WP-Token-Status'] = $token_status;
 			$response = wp_remote_request( $route, $this->args );
 			$status_code = wp_remote_retrieve_response_code( $response );
 			wp_send_json( json_decode( wp_remote_retrieve_body( $response ) ), $status_code );
 		} else {
-			wp_send_json(array(), 403);
+			wp_send_json( array(), 403 );
 		}
 	}
 

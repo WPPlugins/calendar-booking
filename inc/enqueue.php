@@ -67,8 +67,7 @@ function cbsb_admin_data() {
 	if ( isset( $_GET['page'] ) && false !== strpos( $_GET['page'], 'cbsb-' ) ) {
 		$rest_token = get_transient( 'cbsb_rest_token', false );
 		if ( false === $rest_token ) {
-			$rest_token = wp_generate_password( 10, false );
-			set_transient( 'cbsb_rest_token', $rest_token, 4 * HOUR_IN_SECONDS );
+			$rest_token = cbsb_generate_rest_token();
 		}
 	}
 

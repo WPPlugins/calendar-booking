@@ -1102,8 +1102,7 @@ function cbsb_get_startbooking_global() {
 
 	$rest_token = get_transient( 'cbsb_rest_token', false );
 	if ( false === $rest_token ) {
-		$rest_token = wp_generate_password( 10, false );
-		set_transient( 'cbsb_rest_token', $rest_token, 4 * HOUR_IN_SECONDS );
+		$rest_token = cbsb_generate_rest_token();
 	}
 
 	return array(
@@ -1117,6 +1116,34 @@ function cbsb_get_startbooking_global() {
 		'connected'       => ( cbsb_is_connected() ) ? 'true' : 'false',
 		'product'         => ( isset( $account['data']->billing->product ) ) ? $account['data']->billing->product : null,
 	);
+}
+
+function cbsb_check_token( $token ) {
+	$active_token = get_transient( 'cbsb_rest_token', false );
+	$recent_tokens = get_option( 'cbsb_rest_token_history', array() );
+	if ( $token === $active_token ) {
+		return 'active';
+	}
+
+	if ( in_array( $token, $recent_tokens ) ) {
+		return 'recent';
+	}
+
+	return 'invalid';
+}
+
+function cbsb_generate_rest_token() {
+	$rest_token = wp_generate_password( 10, false );
+	set_transient( 'cbsb_rest_token', $rest_token, 4 * HOUR_IN_SECONDS );
+	$rest_token_history = get_option( 'cbsb_rest_token_history', array() );
+	foreach ( $rest_token_history as $timestamp => $token ) {
+		if ( $timestamp < ( time() -  ( DAY_IN_SECONDS * 2 ) ) ) {
+			unset( $rest_token_history[ $timestamp ] );
+		}
+	}
+	$rest_token_history[time()] = $rest_token;
+	update_option( 'cbsb_rest_token_history', $rest_token_history );
+	return $rest_token;
 }
 
 function cbsb_suppress_notices() {
