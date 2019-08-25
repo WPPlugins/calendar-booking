@@ -54,6 +54,7 @@ function cbsb_admin_main_js() {
 			wp_set_script_translations( 'cbsb-admin-react-editor', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
 		}
 		wp_enqueue_script( 'cbsb-admin-react-editor', CBSB_BASE_URL . 'public/js/admin/editor.js', array('wp-i18n'), CBSB_VERSION, true );
+		wp_enqueue_style( 'cbsb-admin-custom-fields', CBSB_BASE_URL . 'public/css/admin/custom-fields.css' );
 	}
 
 	// Settings
