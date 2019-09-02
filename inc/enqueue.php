@@ -66,6 +66,7 @@ add_action( 'admin_init', 'cbsb_admin_main_js' );
 
 function cbsb_admin_data() {
 	if ( isset( $_GET['page'] ) && false !== strpos( $_GET['page'], 'cbsb-' ) ) {
+		$settings = cbsb_current_settings();
 		$rest_token = get_transient( 'cbsb_rest_token', false );
 		if ( false === $rest_token ) {
 			$rest_token = cbsb_generate_rest_token();
@@ -79,7 +80,7 @@ function cbsb_admin_data() {
 	<script type="text/javascript">
 		var startbooking = {};
 		startbooking.app_url = '<?php echo CBSB_APP_URL; ?>';
-		startbooking.rest_api = '<?php echo get_rest_url(); echo 'startbooking'; ?>';
+		startbooking.rest_api = '<?php echo cbsb_get_rest_api(); ?>';
 		startbooking.wp_admin_url = '<?php echo admin_url(); ?>';
 		startbooking.pricing = <?php echo json_encode( $pricing['data'] ); ?>;
 		startbooking.token = '<?php echo $rest_token; ?>';
@@ -92,10 +93,26 @@ function cbsb_admin_data() {
 			var startbooking = {};
 			startbooking.app_url = '<?php echo CBSB_APP_URL; ?>';
 			startbooking.base_url = '<?php echo CBSB_BASE_URL; ?>';
-			startbooking.rest_api = '<?php echo get_rest_url(); echo 'startbooking'; ?>';
+			startbooking.rest_api = '<?php echo cbsb_get_rest_api(); ?>';
 			startbooking.wp_admin_url = '<?php echo admin_url(); ?>';
 			startbooking.pricing = '';
 			startbooking.token = '<?php echo $rest_token; ?>';
+			startbooking.settings = <?php echo json_encode( cbsb_current_settings() ); ?>;
+			<?php
+
+			global $wp_version;
+			$connection = get_option( 'cbsb_connection' );
+			$token = isset( $connection['token'] ) ? $connection['token'] : null;
+			$account = isset( $connection['account'] ) ? $connection['account'] : null;
+			$direct = array(
+				'user-agent'  => 'WP:BK:Direct/' . $wp_version . ':' . CBSB_VERSION . ':StartBookingComAPI; ' . home_url(),
+				'token'       => $token,
+				'account'     => $account
+			);
+
+			if ( $settings['api_communication'] == 'direct' ) { ?>
+				startbooking.direct = <?php echo json_encode( $direct ); ?>;
+			<?php } ?>
 		</script>
 	<?php }
 
@@ -103,7 +120,7 @@ function cbsb_admin_data() {
 		global $cbsb;
 
 		$account = $cbsb->get( 'account/details' );
-		$general = $cbsb->get( 'editors/general', array(), false );
+		$general = $cbsb->get( 'editors/general',  array(), false );
 
 		$general_values = array(
 			'loading' => false
@@ -229,6 +246,7 @@ function cbsb_admin_data() {
 add_action( 'admin_head', 'cbsb_admin_data' );
 
 function cbsb_fe_data() {
+	global $wp_version;
 	global $cbsb;
 	$settings = cbsb_current_settings();
 	if ( $settings['booking_window_start'] ) {
@@ -326,39 +344,88 @@ function cbsb_fe_script() {
 	wp_enqueue_script( 'cbsb-react-js' );
 }
 
+function cbsb_load_single_service_block_scripts_styles() {
+	wp_register_style(
+		'cbsb-single-service-flow-editor-style',
+		CBSB_BASE_URL . 'public/css/admin/block-editor.css',
+		array(),
+		CBSB_VERSION
+	);
+
+	wp_register_style(
+		'cbsb-single-service-flow-style',
+		CBSB_BASE_URL . 'public/css/flows/single-service.css',
+		array(),
+		CBSB_VERSION
+	);
+
+	wp_register_script(
+		'cbsb-stripe-v3',
+		'https://js.stripe.com/v3/',
+		array(),
+		CBSB_VERSION
+	);
+
+	wp_register_script(
+		'cbsb-single-service-flow-editor',
+		CBSB_BASE_URL . 'public/js/blocks/single-service.js',
+		array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-components' ),
+		CBSB_VERSION
+	);
+
+	wp_register_script(
+		'cbsb-single-service-flow',
+		CBSB_BASE_URL . 'public/js/flows/single-service.js',
+		array( 'wp-blocks', 'wp-i18n', 'wp-element', 'cbsb-stripe-v3' ),
+		CBSB_VERSION,
+		true
+	);
+
+	wp_enqueue_script( 'cbsb-single-service-flow' );
+	wp_enqueue_style( 'cbsb-single-service-flow-style' );
+	add_filter( 'print_late_styles', '__return_true', 30 );
+
+	$startbooking_js_global = cbsb_get_startbooking_global();
+	if ( function_exists( 'wp_set_script_translations' ) ) {
+		wp_set_script_translations( 'cbsb-single-service-flow-editor', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
+		wp_set_script_translations( 'cbsb-single-service-flow', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
+	}
+	wp_localize_script( 'cbsb-single-service-flow', 'startbooking', $startbooking_js_global );
+}
+
 function cbsb_load_service_block_scripts_styles() {
-		wp_register_style(
-			'cbsb-default-booking-flow-style',
-			CBSB_BASE_URL . 'public/css/flows/default.css',
-			array(),
-			CBSB_VERSION
-		);
+	wp_register_style(
+		'cbsb-default-booking-flow-style',
+		CBSB_BASE_URL . 'public/css/flows/default.css',
+		array(),
+		CBSB_VERSION
+	);
 
-		wp_register_script(
-			'cbsb-stripe-v3',
-			'https://js.stripe.com/v3/',
-			array(),
-			CBSB_VERSION
-		);
+	wp_register_script(
+		'cbsb-stripe-v3',
+		'https://js.stripe.com/v3/',
+		array(),
+		CBSB_VERSION
+	);
 
-		wp_register_script(
-			'cbsb-default-booking-flow',
-			CBSB_BASE_URL . 'public/js/flows/default-appointment.js',
-			array( 'wp-blocks', 'wp-i18n', 'wp-element', 'cbsb-stripe-v3' ),
-			CBSB_VERSION,
-			true
-		);
+	wp_register_script(
+		'cbsb-default-booking-flow',
+		CBSB_BASE_URL . 'public/js/flows/default-appointment.js',
+		array( 'wp-blocks', 'wp-i18n', 'wp-element', 'cbsb-stripe-v3' ),
+		CBSB_VERSION,
+		true
+	);
 
-		wp_enqueue_script( 'cbsb-default-booking-flow' );
-		wp_enqueue_style( 'cbsb-default-booking-flow-style' );
-		add_filter( 'print_late_styles', '__return_true', 30 );
+	wp_enqueue_script( 'cbsb-default-booking-flow' );
+	wp_enqueue_style( 'cbsb-default-booking-flow-style' );
+	add_filter( 'print_late_styles', '__return_true', 30 );
 
-		$startbooking_js_global = cbsb_get_startbooking_global();
-		if ( function_exists( 'wp_set_script_translations' ) ) {
-			wp_set_script_translations( 'cbsb-default-booking-flow-editor', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
-			wp_set_script_translations( 'cbsb-default-booking-flow', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
-		}
-		wp_localize_script( 'cbsb-default-booking-flow', 'startbooking', $startbooking_js_global );
+	$startbooking_js_global = cbsb_get_startbooking_global();
+	if ( function_exists( 'wp_set_script_translations' ) ) {
+		wp_set_script_translations( 'cbsb-default-booking-flow-editor', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
+		wp_set_script_translations( 'cbsb-default-booking-flow', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
+	}
+	wp_localize_script( 'cbsb-default-booking-flow', 'startbooking', $startbooking_js_global );
 }
 
 function cbsb_fe_styles() {

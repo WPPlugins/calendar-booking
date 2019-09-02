@@ -24,6 +24,29 @@ $current_settings = cbsb_current_settings();
 
 			<hr />
 
+			<h4><?php _e( 'API Settings', 'calendar-booking' ); ?></h4><br />
+
+			<div class="row">
+				<label for="api-communication"><?php _e( 'Method', 'calendar-booking' ); ?></label>
+				<div class="form-field">
+
+					<div class="fake-select">
+						<select name="api-communication" id="api-communication">
+								<option <?php selected( $current_settings['api_communication'], null ); ?>><?php _e( 'Default', 'calendar-booking' ); ?></option>
+								<option value="proxy" <?php selected( $current_settings['api_communication'], 'proxy' ); ?>><?php _e( 'Proxy', 'calendar-booking' ); ?></option>
+								<option value="direct" <?php selected( $current_settings['api_communication'], 'direct' ); ?>><?php _e( 'Direct', 'calendar-booking' ); ?></option>
+						</select>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="text-sm">
+				<p><?php _e( 'If you are experiencing problems with your server cache causing duplicate appointments or settings not saving, try updating to the Direct method. Direct allows your plugin to communicate directly with the Start Booking service. Proxy, which is the default setting, runs all the communication with Start Booking through your WordPress site. When communication is handled via the proxy option, those communications can be delayed due to your server configuration.', 'calendar-booking' ); ?></p>
+			</div>
+
+			<hr />
+
 			<h4><?php _e( 'Reconnect', 'calendar-booking' ); ?></h4><br />
 
 			<div class="text-sm">

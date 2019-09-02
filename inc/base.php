@@ -20,15 +20,19 @@ function cbsb_url_string_to_id( $services ) {
 
 function cbsb_create_booking_page( $title ) {
 	
-	$sb_block = '
-		<!-- wp:calendar-booking/default-booking-flow -->
-		<div id="startbooking-block-default" class="wp-block-calendar-booking-default-booking-flow"></div>
-		<!-- /wp:calendar-booking/default-booking-flow -->
-	';
+	if ( function_exists( 'register_block_type' ) ) {
+		$content = '
+			<!-- wp:calendar-booking/default-booking-flow -->
+			<div id="startbooking-block-default" class="wp-block-calendar-booking-default-booking-flow"></div>
+			<!-- /wp:calendar-booking/default-booking-flow -->
+		';
+	} else {
+		$content = '[startbooking flow="services"]';
+	}
 
 	$post = array(
 		'post_title'     => $title,
-		'post_content'   => $sb_block,
+		'post_content'   => $content,
 		'post_status'    => 'publish',
 		'post_type'      => 'page',
 	);
@@ -152,7 +156,8 @@ function cbsb_current_settings() {
 		'booking_window_start_type'         => 'none',
 		'booking_window_end_type'           => 'none',
 		'calendar_locale'                   => $locale,
-		'hour_format'                       => 12
+		'hour_format'                       => 12,
+		'api_communication'                 => null
 	);
 
 	$current_settings = get_option( 'start_booking_settings' );
@@ -231,6 +236,16 @@ function cbsb_active_subscription( $wp_data ) {
 }
 add_filter( 'cbsb_react_fe', 'cbsb_active_subscription', 10, 1 );
 
+function cbsb_get_rest_api() {
+	$settings = cbsb_current_settings();
+	if ( $settings['api_communication'] == 'direct' ) {
+		$rest_api = CBSB_APP_URL . 'api';
+	} else {
+		$rest_api = get_rest_url() . 'startbooking';
+	}
+	return $rest_api;
+}
+
 function cbsb_copy_transfer( $wp_data ) {
 	$wp_data['copy'] = cbsb_get_copy();
 	return $wp_data;
@@ -239,30 +254,30 @@ add_filter( 'cbsb_react_fe', 'cbsb_copy_transfer', 10, 1 );
 
 function cbsb_array_merge_recursive_simple() {
 
-    if (func_num_args() < 2) {
-        trigger_error(__FUNCTION__ .' needs two or more array arguments', E_USER_WARNING);
-        return;
-    }
-    $arrays = func_get_args();
-    $merged = array();
-    while ($arrays) {
-        $array = array_shift($arrays);
-        if (!is_array($array)) {
-            trigger_error(__FUNCTION__ .' encountered a non array argument', E_USER_WARNING);
-            return;
-        }
-        if (!$array)
-            continue;
-        foreach ($array as $key => $value)
-            if (is_string($key))
-                if (is_array($value) && array_key_exists($key, $merged) && is_array($merged[$key]))
-                    $merged[$key] = call_user_func(__FUNCTION__, $merged[$key], $value);
-                else
-                    $merged[$key] = $value;
-            else
-                $merged[] = $value;
-    }
-    return $merged;
+	if (func_num_args() < 2) {
+		trigger_error(__FUNCTION__ .' needs two or more array arguments', E_USER_WARNING);
+		return;
+	}
+	$arrays = func_get_args();
+	$merged = array();
+	while ($arrays) {
+		$array = array_shift($arrays);
+		if (!is_array($array)) {
+			trigger_error(__FUNCTION__ .' encountered a non array argument', E_USER_WARNING);
+			return;
+		}
+		if (!$array)
+			continue;
+		foreach ($array as $key => $value)
+			if (is_string($key))
+				if (is_array($value) && array_key_exists($key, $merged) && is_array($merged[$key]))
+					$merged[$key] = call_user_func(__FUNCTION__, $merged[$key], $value);
+				else
+					$merged[$key] = $value;
+			else
+				$merged[] = $value;
+	}
+	return $merged;
 }
 
 function cbsb_get_brightness($hex) {
@@ -324,48 +339,52 @@ function cbsb_get_plan() {
 	return $plan;
 }
 
-function cdsb_get_application_loader() {
+function cbsb_get_application_loader() {
 	return '
 	<div class="sb-loader">
-		<svg width="120" height="30" viewBox="0 0 120 30" xmlns="http://www.w3.org/2000/svg" fill="#000000">
-			<circle cx="15" cy="15" r="15">
-				<animate attributeName="r" from="15" to="15"
-						 begin="0s" dur="0.8s"
-						 values="15;9;15" calcMode="linear"
-						 repeatCount="indefinite" />
-				<animate attributeName="fill-opacity" from="1" to="1"
-						 begin="0s" dur="0.8s"
-						 values="1;.5;1" calcMode="linear"
-						 repeatCount="indefinite" />
-			</circle>
-			<circle cx="60" cy="15" r="9" fill-opacity="0.3">
-				<animate attributeName="r" from="9" to="9"
-						 begin="0s" dur="0.8s"
-						 values="9;15;9" calcMode="linear"
-						 repeatCount="indefinite" />
-				<animate attributeName="fill-opacity" from="0.5" to="0.5"
-						 begin="0s" dur="0.8s"
-						 values=".5;1;.5" calcMode="linear"
-						 repeatCount="indefinite" />
-			</circle>
-			<circle cx="105" cy="15" r="15">
-				<animate attributeName="r" from="15" to="15"
-						 begin="0s" dur="0.8s"
-						 values="15;9;15" calcMode="linear"
-						 repeatCount="indefinite" />
-				<animate attributeName="fill-opacity" from="1" to="1"
-						 begin="0s" dur="0.8s"
-						 values="1;.5;1" calcMode="linear"
-						 repeatCount="indefinite" />
-			</circle>
-		</svg>
-		<br/>
-		<p><small>Loading the booking application...</small></p>
+		<div style="width: 300px; text-align: \'center\'; line-height:\'initial\'; margin:\'auto\'">
+			<p>' . __( 'Loading', 'calendar-booking' ) . '</p>
+			<svg style="display: \'block\'; margin: \'auto\'"
+				version="1.1"
+				xmlns="http://www.w3.org/2000/svg"
+				xmlnsXlink="http://www.w3.org/1999/xlink"
+				enableBackground="new 0 0 0 0"
+				xmlSpace="preserve"
+			>
+				<circle fill="#888" stroke="none" cx="100" cy="50" r="6">
+					<animate
+						attributeName="opacity"
+						dur="2s"
+						values="0;1;0"
+						repeatCount="indefinite"
+						begin="0"
+					/>
+				</circle>
+				<circle fill="#888" stroke="none" cx="150" cy="50" r="6">
+					<animate
+						attributeName="opacity"
+						dur="2s"
+						values="0;1;0"
+						repeatCount="indefinite"
+						begin="0.5"
+					/>
+				</circle>
+				<circle fill="#888" stroke="none" cx="200" cy="50" r="6">
+					<animate
+						attributeName="opacity"
+						dur="2s"
+						values="0;1;0"
+						repeatCount="indefinite"
+						begin="1"
+					/>
+				</circle>
+			</svg>
+		</div>
 		<noscript>
-            For online booking to function it is necessary to enable JavaScript.
-            Here are the <a href="https://www.enable-javascript.com/" target="_blank">
-            instructions how to enable JavaScript in your web browser</a>.
-        </noscript>
+			For online booking to function it is necessary to enable JavaScript.
+			Here are the <a href="https://www.enable-javascript.com/" target="_blank">
+			instructions to enable JavaScript in your web browser</a>.
+		</noscript>
 	</div>';
 }
 
@@ -969,7 +988,7 @@ function cbsb_get_startbooking_global() {
 
 	if ( cbsb_is_connected() ) {
 		$account = $cbsb->get( 'account/details' );
-		$editors = $cbsb->get( 'editors/general', array(), false );
+		$editors = $cbsb->get( 'editors/general', array(), 10 );
 	} else {
 		$account = null;
 		$editors = null;
@@ -1105,8 +1124,21 @@ function cbsb_get_startbooking_global() {
 		$rest_token = cbsb_generate_rest_token();
 	}
 
-	return array(
-		'rest_api'        => get_rest_url() . 'startbooking',
+	$settings = cbsb_current_settings();
+	if ( $settings['api_communication'] == 'direct' ) {
+		global $wp_version;
+		$connection = get_option( 'cbsb_connection' );
+		$token = isset( $connection['token'] ) ? $connection['token'] : null;
+		$account = isset( $connection['account'] ) ? $connection['account'] : null;
+		$direct = array(
+			'user-agent'  => 'WP:BK:Direct/' . $wp_version . ':' . CBSB_VERSION . ':StartBookingComAPI; ' . home_url(),
+			'token'       => $token,
+			'account'     => $account
+		);
+	}
+
+	$return = array(
+		'rest_api'        => cbsb_get_rest_api(),
 		'default_store'   => $default_store,
 		'base_url'        => CBSB_BASE_URL,
 		'app_url'         => CBSB_APP_URL,
@@ -1115,7 +1147,10 @@ function cbsb_get_startbooking_global() {
 		'token'           => $rest_token,
 		'connected'       => ( cbsb_is_connected() ) ? 'true' : 'false',
 		'product'         => ( isset( $account['data']->billing->product ) ) ? $account['data']->billing->product : null,
+		'direct'          => ( isset( $direct ) ) ? $direct : null ,
 	);
+
+	return array_filter( $return );
 }
 
 function cbsb_check_token( $token ) {

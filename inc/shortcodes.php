@@ -6,7 +6,7 @@ function cbsb_legacy_service_flow() {
 	$markup = '
 	<div id="startbooking-flow">
 		<div id="startbooking-appointment-flow">
-			' . cdsb_get_application_loader() . '
+			' . cbsb_get_application_loader() . '
 		</div>
 	</div>';
 	return $markup;
@@ -18,7 +18,7 @@ function cbsb_legacy_classes_flow() {
 	$markup = '
 	<div id="startbooking-flow">
 		<div id="startbooking-class-flow">
-			' . cdsb_get_application_loader() . '
+			' . cbsb_get_application_loader() . '
 		</div>
 	</div>';
 	return $markup;
@@ -28,14 +28,31 @@ function cbsb_service_block_to_shortcode() {
 	cbsb_load_service_block_scripts_styles();
 	$markup = '
 		<div class="wp-block-calendar-booking-default-booking-flow">
-			<div id="startbooking-block-default">' . cdsb_get_application_loader() . '</div>
+			<div id="startbooking-block-default">' . cbsb_get_application_loader() . '</div>
 		</div>
 	';
 	return $markup;
 }
 
+function cbsb_single_service_block_to_shortcode( $atts ) {
+	cbsb_load_single_service_block_scripts_styles();
+	if ( ! isset( $atts['service'] ) ) {
+		return '<div><p style="color: red; font-weight:bold;">Service is a required parameter with single service shortcode.</p></div>';
+	}
+
+	if ( ! isset( $atts['details'] ) || ! in_array( $atts['details'], array( 'true', 'false' ) ) ) {
+		$atts['details'] = 'false';
+	}
+
+	$markup = '<div id="startbooking-block-single-service" class="wp-block-calendar-booking-single-service-flow"
+				data-block-service="' . $atts['service'] . '"
+				data-block-display-service="' . $atts['details'] . '"
+			></div>';
+	return $markup;
+}
+
 function cbsb_sc_flow( $atts ) {
-	$atts = wp_parse_args( $atts, array( 'flow' => null ) );
+	$atts = wp_parse_args( $atts, array( 'flow' => null, 'service' => null ) );
 	switch ( $atts['flow'] ) {
 		case 'services':
 			$markup = cbsb_service_block_to_shortcode();
@@ -45,6 +62,9 @@ function cbsb_sc_flow( $atts ) {
 			break;
 		case 'class':
 			$markup = cbsb_legacy_classes_flow();
+			break;
+		case 'single-service':
+			$markup = cbsb_single_service_block_to_shortcode( $atts );
 			break;
 		default:
 			$markup = cbsb_legacy_service_flow();
@@ -90,7 +110,7 @@ function cbsb_sc_book_items( $atts, $content = 'Book Now' ) {
 		$booking_url = add_query_arg( $args, $booking_url );
 		$href = $booking_url . '#appointment-page';
 	}
-	return "<a href='" . $href . "''>" . $content . "</a>";
+	return "<a href='" . $href . "'>" . $content . "</a>";
 }
 add_shortcode( 'startbooking_cta', 'cbsb_sc_book_items' );
 
@@ -100,7 +120,7 @@ function cbsb_sc_class_flow($atts = array(), $content = null) {
 	$markup = '
 	<div id="startbooking-flow">
 		<div id="startbooking-class-flow">
-			' . cdsb_get_application_loader() . '
+			' . cbsb_get_application_loader() . '
 		</div>
 	</div>';
 	return $markup;

@@ -29,9 +29,9 @@
 		<hr />
 
 		<h4><?php _e( 'Single Service', 'calendar-booking' ); ?></h4>
-		<div class="badge">[startbooking_cta services="4K59oyjEP" ]</div>
+		<div class="badge">[startbooking flow="single-service" service="4K59oyjEP" details="true"]</div>
 		<div class="text-sm">
-			<p><?php _e( 'Use this shortcode if you want to predefine a specific service to be booked. The user will be taken directly to select a date and time.', 'calendar-booking' ); ?></p>
+			<p><?php _e( 'Use this shortcode if you want to predefine a specific service to be booked. Use the details option to either show the service details or skip directly to the calendar.', 'calendar-booking' ); ?></p>
 		</div>
 
 		<hr />

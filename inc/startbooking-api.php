@@ -39,7 +39,14 @@ class StartBookingComAPI {
 
 			$this->args['method']  = $method;
 			$this->args['headers']['X-WP-Token-Status'] = $token_status;
+			if ( $request->get_header( 'x-startbooking-timezone' ) ) {
+				$this->args['headers']['X-Visitor-Timezone'] = $request->get_header( 'x-startbooking-timezone' );
+			}
+			do_action( 'cbsb_request', $request->get_route(), $request->get_params(), $this->args );
+			do_action( 'cbsb_request_' . $request->get_route(), $request->get_params(), $this->args );
 			$response = wp_remote_request( $route, $this->args );
+			do_action( 'cbsb_response', $request->get_route(), $request->get_params(), $this->args, $response );
+			do_action( 'cbsb_response_' . $request->get_route(), $request->get_params(), $this->args, $response );
 			$status_code = wp_remote_retrieve_response_code( $response );
 			wp_send_json( json_decode( wp_remote_retrieve_body( $response ) ), $status_code );
 		} else {

@@ -98,7 +98,7 @@ function cbsb_app_connect_account() {
 			'X-Requested-With' => 'XMLHttpRequest'
 		),
 		'timeout'     => 20,
-		'body' => json_encode($body)
+		'body' => json_encode( $body )
 	);
 
 	$http_response = wp_remote_post( CBSB_APP_URL . 'api/v1/initialize', $args );

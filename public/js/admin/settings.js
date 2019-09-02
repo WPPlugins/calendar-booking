@@ -135,6 +135,10 @@ jQuery( document ).ready( function( $ ) {
 		}
 	});
 
+	$('#api-communication').change(function() {
+		cbsb_update_setting( 'api_communication', $( '#api-communication' ).val() );
+	} );
+
 	$('#endorse').click(function() {
 		cbsb_update_setting( 'endorse_us', $(this).is(':checked') );
 	});
