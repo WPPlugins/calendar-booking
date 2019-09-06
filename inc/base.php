@@ -1185,6 +1185,7 @@ function cbsb_suppress_notices() {
 	if ( isset( $_GET['page'] ) && false !== strpos( $_GET['page'], 'cbsb-' ) ) {
 		?>
 		<style type="text/css">
+			.update-nag,
 			.notice,
 			.notice-error,
 			.notice-warning,
