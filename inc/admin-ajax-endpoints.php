@@ -525,7 +525,7 @@ function cbsb_get_calendar() {
 	if ( ! isset( $_POST['range_start'] ) && ! isset( $_POST['range_end'] ) ||
 		'' == $_POST['range_start'] && '' == $_POST['range_end'] ) {
 		$args['range_start'] = date( 'Y-m-d', time() );
-		$args['range_end'] = date( 'Y-m-d', time() + WEEK_IN_SECONDS );
+		$args['range_end'] = date( 'Y-m-d', time() + ( MONTH_IN_SECONDS * 2 ) );
 	}
 
 	$calendar = $cbsb->get( 'calendar', array_filter( $args ), false );
