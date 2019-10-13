@@ -44,9 +44,10 @@ class CBSB_Block_Legacy_Class {
 			$this->enqueue();
 		}
 	}
+
 	function register_styles() {
 		wp_register_style(
-			'cbsb-legacy-class-editor-style',
+			'cbsb-legacy-class-flow-editor-style',
 			CBSB_BASE_URL . 'public/css/admin/block-editor.css',
 			array(),
 			CBSB_VERSION
@@ -69,9 +70,9 @@ class CBSB_Block_Legacy_Class {
 		);
 
 		wp_register_script(
-			'cbsb-legacy-class-editor',
+			'cbsb-legacy-class-flow-editor',
 			CBSB_BASE_URL . 'public/js/blocks/legacy-class.js',
-			array( 'wp-blocks', 'wp-i18n', 'wp-element' ),
+			array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-components' ),
 			CBSB_VERSION
 		);
 
@@ -85,6 +86,8 @@ class CBSB_Block_Legacy_Class {
 	}
 
 	function enqueue() {
+		$this->enqueued = true;
+
 		global $cbsb;
 		$account = $cbsb->get( 'account/details' );
 
@@ -104,20 +107,24 @@ class CBSB_Block_Legacy_Class {
 				);
 		}
 
-		$cbsbData = cbsb_fe_data();
 		if ( function_exists( 'wp_set_script_translations' ) ) {
-			wp_set_script_translations( 'cbsb-legacy-class-editor', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
+			wp_set_script_translations( 'cbsb-legacy-class-flow-editor', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
 			wp_set_script_translations( 'cbsb-legacy-class-flow', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
 		}
+
+		$cbsbData = cbsb_fe_data();
 		wp_localize_script( 'cbsb-legacy-class-flow', 'cbsbData', $cbsbData );
+		$startbooking_js_global = cbsb_get_startbooking_global();
+		wp_localize_script( 'cbsb-legacy-class-flow', 'startbooking', $startbooking_js_global );
+
 	}
 
 	function register_block() {
 		register_block_type( $this->slug, array(
-			'editor'          => 'cbsb-legacy-class-editor',
-			'editor_style'    => 'cbsb-legacy-class-editor-style',
-			'script'          => 'cbsb-legacy-class-flow',
+			'editor_style'    => 'cbsb-legacy-class-flow-editor-style',
 			'style'           => 'cbsb-legacy-class-flow-style',
+			'editor_script'          => 'cbsb-legacy-class-flow-editor',
+			'script'          => 'cbsb-legacy-class-flow',
 		) );
 	}
 }

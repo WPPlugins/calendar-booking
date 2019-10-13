@@ -1146,7 +1146,7 @@ function cbsb_get_startbooking_global() {
 		'settings'        => cbsb_current_settings(),
 		'token'           => $rest_token,
 		'connected'       => ( cbsb_is_connected() ) ? 'true' : 'false',
-		'product'         => ( isset( $account['data']->billing->product ) ) ? $account['data']->billing->product : null,
+		'product'         => ( isset( $default_store['account']->billing->product ) ) ? $default_store['account']->billing->product : null,
 		'direct'          => ( isset( $direct ) ) ? $direct : null ,
 	);
 
@@ -1176,7 +1176,7 @@ function cbsb_generate_rest_token() {
 			unset( $rest_token_history[ $timestamp ] );
 		}
 	}
-	$rest_token_history[time()] = $rest_token;
+	$rest_token_history[ time() ] = $rest_token;
 	update_option( 'cbsb_rest_token_history', $rest_token_history );
 	return $rest_token;
 }
@@ -1197,3 +1197,27 @@ function cbsb_suppress_notices() {
 		<?php
 	}
 }
+
+function cbsb_activate( $plugin ) {
+	if ( $plugin == 'calendar-booking/start-booking.php' && get_option( 'cbsb_connection', false ) == false && 50 > mt_rand( 0, 99 ) ) {
+		set_transient( 'cbsb_onboard_details', array( 'time' => time(), 'type' => 'notice' ), ( 7 * DAY_IN_SECONDS ) );
+		exit( wp_redirect( admin_url( 'plugins.php' ) ) );
+	}
+	if ( $plugin == 'calendar-booking/start-booking.php' && get_option( 'cbsb_connection', false ) == false ) {
+		set_transient( 'cbsb_onboard_details', array( 'time' => time(), 'type' => 'redirect' ), DAY_IN_SECONDS * 7 );
+		exit( wp_redirect( admin_url( 'admin.php?page=cbsb-signup' ) ) );
+	}
+}
+add_action( 'activated_plugin', 'cbsb_activate' );
+
+function cbsb_not_connected_notice(){
+	if ( get_option( 'cbsb_connection', false ) == false ) {
+		$onboard_details = get_transient( 'cbsb_onboard_details', false );
+		if ( $onboard_details !== false && isset( $onboard_details['type'] ) && 'notice' == $onboard_details['type'] ) {
+			echo '<div class="notice notice-info">
+				<p>Connect your Start Booking account to <a href="admin.php?page=cbsb-signup">get started</a>.</p>
+				</div>';
+		}
+	}
+}
+add_action( 'admin_notices', 'cbsb_not_connected_notice' );

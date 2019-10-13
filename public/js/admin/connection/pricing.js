@@ -105,7 +105,7 @@ jQuery( document ).ready( function( $ ) {
 		$('.plan-list .plan').removeClass('selected');
 		
 		$(this).closest('.plan').addClass('selected');
-		$(this).html('<i class="icon-check1"></i>You have selected this plan');
+		$(this).html('<i class="icon-check1"></i>Selected');
 
 		$('input#plan_selected').val(plan);
 

@@ -23,6 +23,8 @@ function cbsb_app_signup() {
 	global $cbsb;
 	global $wp_version;
 
+	$onboarding_details = get_transient( 'cbsb_onboard_details', false );
+
 	$create_user = array(
 		'first_name' => sanitize_text_field( $_REQUEST['first_name'] ),
 		'last_name' => sanitize_text_field( $_REQUEST['last_name'] ),
@@ -34,6 +36,11 @@ function cbsb_app_signup() {
 		'notification_url' => admin_url( 'admin-ajax.php' )
 	);
 
+	if ( isset( $onboarding_details['time'] ) && isset( $onboarding_details['type'] ) ) {
+		$create_user['time'] = time() - $onboarding_details['time'];
+		$create_user['type'] = $onboarding_details['type'];
+	}
+
 	$args = array(
 		'user-agent'  => 'WP:BK:API/' . $wp_version . ':' . CBSB_VERSION . ':CBSB_Api; ' . home_url(),
 		'blocking'    => true,
@@ -43,7 +50,7 @@ function cbsb_app_signup() {
 			'X-Requested-With' => 'XMLHttpRequest'
 		),
 		'timeout'     => 20,
-		'body' => json_encode($create_user)
+		'body'        => json_encode( $create_user )
 	);
 
 	$http_response = wp_remote_post( CBSB_APP_URL . 'api/v1/onboard/user', $args );
@@ -105,6 +112,10 @@ function cbsb_app_connect_account() {
 	$http_body = wp_remote_retrieve_body( $http_response );
 	$json = json_decode( $http_body );
 
+	if ( property_exists( $json, 'error' ) && 'Invalid API Credentials' == $json->error ) {
+		$json->errors = array( 'password' => 'Invalid Password' );
+	}
+
 	if ( property_exists( $json, 'errors' ) ) {
 		
 		$response = array( 
@@ -116,7 +127,7 @@ function cbsb_app_connect_account() {
 		);
 	
 	} else {
-		
+
 		if ( isset( $json->token ) ) {
 			
 			update_option( 'cbsb_connection', array( 'token' => $json->token, 'account' => $json->account ) );
