@@ -55,18 +55,6 @@
 					</div>
 					<div class="row">
 						<div class="col-sm">
-							<label for="phone_selector"><?php _e( 'Phone Number', 'calendar-booking' ); ?> *</label>
-						</div>
-						<div class="col-md">
-							<div class="form-field form-field-phone">
-								<input class="text-input" tabindex="4" name="phone_selector" type="number" id="phone_selector" placeholder="(201) 555-2222" data-validation="valid_phone">
-								<input id="phone" type="hidden" name="phone" value="" />
-                                <input id="phone_type" type="hidden" name="phone_type" value="mobile_phone" />
-							</div>
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-sm">
 							<label for="password"><?php _e( 'Password', 'calendar-booking' ); ?> *</label>
 						</div>
 						<div class="col-md">

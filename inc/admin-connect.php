@@ -29,8 +29,6 @@ function cbsb_app_signup() {
 		'first_name' => sanitize_text_field( $_REQUEST['first_name'] ),
 		'last_name' => sanitize_text_field( $_REQUEST['last_name'] ),
 		'email' => sanitize_email( $_REQUEST['email'] ),
-		'phone_type' => 'mobile_phone',
-		'phone' => sanitize_text_field( $_REQUEST['phone'] ),
 		'password' => sanitize_text_field( $_REQUEST['password'] ),
 		'single_use_token' => wp_generate_password(),
 		'notification_url' => admin_url( 'admin-ajax.php' )

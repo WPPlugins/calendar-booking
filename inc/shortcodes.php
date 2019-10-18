@@ -35,6 +35,7 @@ function cbsb_service_block_to_shortcode() {
 }
 
 function cbsb_single_service_block_to_shortcode( $atts ) {
+	$atts = array_map( 'trim', $atts );
 	cbsb_load_single_service_block_scripts_styles();
 	if ( ! isset( $atts['service'] ) ) {
 		return '<div><p style="color: red; font-weight:bold;">Service is a required parameter with single service shortcode.</p></div>';
@@ -45,13 +46,14 @@ function cbsb_single_service_block_to_shortcode( $atts ) {
 	}
 
 	$markup = '<div id="startbooking-block-single-service" class="wp-block-calendar-booking-single-service-flow"
-				data-block-service="' . $atts['service'] . '"
-				data-block-display-service="' . $atts['details'] . '"
+				data-block-service="' . trim( $atts['service'] ) . '"
+				data-block-display-service="' . trim( $atts['details'] ) . '"
 			></div>';
 	return $markup;
 }
 
 function cbsb_sc_flow( $atts ) {
+	$atts = array_map( 'trim', $atts );
 	$atts = wp_parse_args( $atts, array( 'flow' => null, 'service' => null ) );
 	switch ( $atts['flow'] ) {
 		case 'services':
@@ -75,6 +77,7 @@ function cbsb_sc_flow( $atts ) {
 add_shortcode( 'startbooking', 'cbsb_sc_flow' );
 
 function cbsb_sc_book_items( $atts, $content = 'Book Now' ) {
+	$atts = array_map( 'trim', $atts );
 	$booking_page_id = get_option( 'cbsb_booking_page' );
 
 	if ( false === get_option( 'cbsb_connection' ) ) {
@@ -114,7 +117,7 @@ function cbsb_sc_book_items( $atts, $content = 'Book Now' ) {
 }
 add_shortcode( 'startbooking_cta', 'cbsb_sc_book_items' );
 
-function cbsb_sc_class_flow($atts = array(), $content = null) {
+function cbsb_sc_class_flow( $atts = array(), $content = null ) {
 	add_action( 'wp_footer', 'cbsb_fe_styles' );
 	add_action( 'wp_footer', 'cbsb_fe_script' );
 	$markup = '
