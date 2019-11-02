@@ -135,6 +135,8 @@ While we strive to provide the best calendar booking plugin, we know sometimes i
 6. Feel free to make changes to the settings and configuration for your calendar booking experience from wp-admin and the Start Booking platform.
 
 == Changelog ==
+= 2.2.10 October 23 2019 =
+- Fix stripe error on class form when stripe not connected
 = 2.2.9: October 18 2019 = 
 - Add check that variable is array before mapping over it
 = 2.2.8: October 18 2019 =
