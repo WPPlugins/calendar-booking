@@ -19,16 +19,8 @@ function cbsb_url_string_to_id( $services ) {
 }
 
 function cbsb_create_booking_page( $title ) {
-	
-	if ( function_exists( 'register_block_type' ) ) {
-		$content = '
-			<!-- wp:calendar-booking/default-booking-flow -->
-			<div id="startbooking-block-default" class="wp-block-calendar-booking-default-booking-flow"></div>
-			<!-- /wp:calendar-booking/default-booking-flow -->
-		';
-	} else {
-		$content = '[startbooking flow="services"]';
-	}
+
+	$content = '[startbooking flow="services"]';
 
 	$post = array(
 		'post_title'     => $title,
