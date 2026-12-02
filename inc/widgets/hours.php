@@ -11,7 +11,7 @@ class StartBooking_Hours_Widget extends WP_Widget {
 	function widget( $args, $instance ) {
 		global $cbsb;
 
-		wp_enqueue_style( 'startbooking-widgets', CBSB_BASE_URL . 'public/css/widgets/widgets.css' );
+wp_enqueue_style( 'startbooking-widgets', CBSB_BASE_URL . 'public/css/widgets/widgets.css', array(), CBSB_VERSION );
 		$duration_icon = CBSB_BASE_URL . '/public/images/icons/time.svg';
 		$hide_icon = ( isset( $instance['hide_icon'] ) && 'on' == $instance['hide_icon'] ) ? true : false;
 
@@ -22,10 +22,10 @@ class StartBooking_Hours_Widget extends WP_Widget {
 		if ( $hide_icon == false ) {
 			$title .= '<img style="vertical-align:middle;margin-right:5px;" src="' . $duration_icon . '" />';
 		}
-		$title .= $instance['title'];
+		$title .= ( isset( $instance['title'] ) ) ? esc_html( $instance['title'] ) : '';
 		$title .= $args['after_title'];
 		echo  $title;
-		if ( 'success' == $details['status'] && isset( $details['data'] ) && property_exists( $details['data'], 'location_hours' ) ) {
+		if ( 'success' == $details['status'] && isset( $details['data'] ) && ! is_null( $details['data'] ) && property_exists( $details['data'], 'location_hours' ) ) {
 			$hours = $details['data']->location_hours;
 
 			echo '<dl class="working-hours">';

@@ -1,23 +1,34 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
 if ( ! class_exists( 'CBSB_Api' ) ) {
 	class CBSB_Api {
 
+public $api_base = null;
+public $api_version = null;
+public $api = null;
+public $cache_prefix = null;
+public $connection = null;
+public $runtime_cache = array();
+public $timing = null;
+public $default_args = array();
+
 		function __construct() {
 			global $wp_version;
-			$this->api_base = CBSB_APP_URL . 'api/';
+			$this->api_base = CBSB_API_URL . 'api/';
 			$this->api_version = 'v1';
 			$this->api = $this->api_base . $this->api_version . '/';
 			$this->cache_prefix = 'cbsb_api_cache_';
 			$this->connection = get_option( 'cbsb_connection' );
 			$this->runtime_cache = array();
 			$this->timing = null;
+			$authorization = ( isset( $this->connection['wp-admin'] ) ) ? 'Bearer ' . $this->connection['wp-admin'] : null;
 			$this->default_args = array(
 				'user-agent'  => 'WP:BK:API/' . $wp_version . ':' . CBSB_VERSION . ':CBSB_Api; ' . home_url(),
 				'blocking'    => true,
 				'headers'     => array(
 					'Accept'              => 'application/json',
-					'Authorization'       => 'Bearer ' . $this->connection['token'],
-					'Account'             => $this->connection['account'],
+					'Authorization'       => $authorization,
 					'Content-Type'        => 'application/json',
 					'X-Requested-With'    => 'XMLHttpRequest',
 					'X-WP-Version'        => $wp_version,

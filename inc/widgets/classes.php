@@ -13,7 +13,7 @@ class StartBooking_Group_Booking extends WP_Widget {
 		add_action( 'wp_footer', 'cbsb_fe_script' );
 		echo $args['before_widget'];
 		if ( isset( $instance['title'] ) && ! empty( $instance['title'] ) ) {
-			echo $args['before_title'] . $instance['title'] . $args['after_title'];
+			echo $args['before_title'] . esc_html( $instance['title'] ) . $args['after_title'];
 		}
 		$markup = '
 		<div id="startbooking-flow">

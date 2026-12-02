@@ -1,12 +1,20 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
 if ( ! class_exists( 'CBSB_Expedited_Booking' ) ) {
 	class CBSB_Expedited_Booking {
 
+public $hook = null;
+public $actions = array();
+public $settings = array();
+
 		function __construct() {
-			$this->hook = 'cbsb_react_fe';
-			$this->actions = array( 'qty_services', 'single_service_type', 'single_service' );
-			$this->settings = cbsb_current_settings();
-			$this->hooks();
+			if (!defined( 'DOING_AJAX' ) || DOING_AJAX === false) {
+				$this->hook = 'cbsb_react_fe';
+				$this->actions = array( 'qty_services', 'single_service_type', 'single_service' );
+				$this->settings = cbsb_current_settings();
+				$this->hooks();
+			}
 		}
 		
 		function hooks() {
@@ -35,7 +43,7 @@ if ( ! class_exists( 'CBSB_Expedited_Booking' ) ) {
 		function select_single_service( $wp_data ) {
 			$services = $this->services();
 			if ( isset( $services['status'] ) && 'success' == $services['status'] ) {
-				if ( isset( $wp_data['initialState'] ) && isset( $services['data'] ) &&	property_exists( $services['data'], 'all_services' ) ) {
+				if ( isset( $wp_data['initialState'] ) && isset( $services['data'] ) && ! is_null( $services['data'] ) &&	property_exists( $services['data'], 'all_services' ) ) {
 					if ( count( $services['data']->all_services ) == 1 ) {
 						$wp_data['initialState']->service_types = $services['data']->service_types;
 						$wp_data['initialState']->available_services = $services['data']->all_services;
@@ -55,7 +63,7 @@ if ( ! class_exists( 'CBSB_Expedited_Booking' ) ) {
 		function single_service( $wp_data ) {
 			$services = $this->services();
 			if ( isset( $services['status'] ) && 'success' == $services['status'] ) {
-				if ( isset( $wp_data['initialState'] ) && isset( $services['data'] ) &&	property_exists( $services['data'], 'all_services' ) ) {
+				if ( isset( $wp_data['initialState'] ) && isset( $services['data'] )&& !is_null( $services['data'] ) &&	property_exists( $services['data'], 'all_services' ) ) {
 					if ( count( $services['data']->all_services ) == 1 ) {
 						$wp_data['skipSteps'][] = 'services';
 					}
@@ -67,7 +75,7 @@ if ( ! class_exists( 'CBSB_Expedited_Booking' ) ) {
 		function single_service_type( $wp_data ) {
 			$services = $this->services();
 			if ( isset( $services['status'] ) && 'success' == $services['status'] ) {
-				if ( isset( $wp_data['initialState'] ) && isset( $services['data'] ) &&	property_exists( $services['data'], 'all_services' ) && count( $services['data']->service_types ) == 1 ) {
+				if ( isset( $wp_data['initialState'] ) && isset( $services['data'] ) && ! is_null( $services['data'] ) && property_exists( $services['data'], 'all_services' ) && count( $services['data']->service_types ) == 1 ) {
 					$wp_data['initialState']->service_types = array( 'all' => $services['data']->all_services );
 					$wp_data['initialState']->available_services = (array) $services['data']->all_services;
 					$wp_data['initialState']->all_services = (array) $services['data']->all_services;
@@ -83,7 +91,7 @@ if ( ! class_exists( 'CBSB_Expedited_Booking' ) ) {
 			$services = $this->services();
 
 			if ( isset( $services['status'] ) && 'success' == $services['status'] ) {
-				if ( isset( $wp_data['initialState'] ) && isset( $services['data'] ) &&	property_exists( $services['data'], 'all_services' ) && count( $services['data']->all_services ) < 5 ) {
+				if ( isset( $wp_data['initialState'] ) && isset( $services['data'] ) && ! is_null( $services['data'] ) && property_exists( $services['data'], 'all_services' ) && count( $services['data']->all_services ) < 5 ) {
 					$wp_data['initialState']->service_types = array( 'all' => $services['data']->all_services );
 					$wp_data['initialState']->available_services = (array) $services['data']->all_services;
 					$wp_data['initialState']->all_services = (array) $services['data']->all_services;

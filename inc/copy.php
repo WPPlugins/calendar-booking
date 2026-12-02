@@ -1,4 +1,6 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
 
 function cbsb_get_default_copy() {
 	$copy = array(

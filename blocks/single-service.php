@@ -55,7 +55,7 @@ class CBSB_Block_Single_Service {
 
 		wp_register_style(
 			'cbsb-single-service-flow-style',
-			CBSB_BASE_URL . 'public/css/flows/single-service.css',
+			CBSB_BASE_URL . 'public/css/flows/default.css',
 			array(),
 			CBSB_VERSION
 		);

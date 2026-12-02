@@ -24,7 +24,7 @@ class StartBooking_Single_Service extends WP_Widget {
 
 		echo $args['before_widget'];
 		if ( isset( $instance['title'] ) && ! empty( $instance['title'] ) ) {
-			echo $args['before_title'] . $instance['title'] . $args['after_title'];
+			echo $args['before_title'] . esc_html( $instance['title'] ) . $args['after_title'];
 		}
 		
 		echo $markup;

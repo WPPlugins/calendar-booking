@@ -12,8 +12,8 @@ class StartBooking_Address_Widget extends WP_Widget {
 		global $cbsb;
 		$details = $cbsb->get( 'account/details' );
 		echo $args['before_widget'];
-		echo $args['before_title'] . $instance['title'] . $args['after_title'];
-		if ( 'success' == $details['status'] && isset( $details['data'] ) && property_exists( $details['data'], 'location' ) ) {
+		echo $args['before_title'] . ( isset( $instance['title'] ) ? esc_html( $instance['title'] ) : '' ) . $args['after_title'];
+		if ( 'success' == $details['status'] && isset( $details['data'] ) && ! is_null( $details['data'] ) && property_exists( $details['data'], 'location' ) && ! is_null( $details['data']->location ) ) {
 			$address = $details['data']->location;
 			$full_address = $address->street_1 . ' ' . $address->street_2 . ' ' . $address->city . ' ' . $address->state . ' ' . $address->zip;
 			$map_settings = array(
@@ -33,7 +33,7 @@ class StartBooking_Address_Widget extends WP_Widget {
 			echo '<a href="https://www.google.com/maps/place/' . urlencode( $full_address ) . '" target="_blank">';
 			echo ( ! is_null( $address->street_1 ) ) ? $address->street_1 . '<br/>' : '';
 			echo ( ! is_null( $address->street_2 ) ) ? $address->street_2 . '<br/>' : '';
-			echo $address->city . ', ' . strtoupper( $address->state ) . ' ' . $address->zip . '<br/>';
+			echo $address->city . ', ' . strtoupper( (string) $address->state ) . ' ' . $address->zip . '<br/>';
 			echo '</a>';
 			echo '</div>';
 		}

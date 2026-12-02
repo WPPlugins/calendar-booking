@@ -1,8 +1,10 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
 
 function cbsb_clean_services( $services ) {
 	$clean_services = new stdClass;
-	if ( property_exists( $services, 'services' ) ) {
+	if ( is_object( $services ) && property_exists( $services, 'services' ) ) {
 		$services = $services->services;
 		$service_map = array();
 		$type_map = array();
@@ -19,7 +21,7 @@ function cbsb_clean_services( $services ) {
 				$service_map[ $service->uid ] = $service;
 
 				$clean_services->all_services[ $service->uid ] = $service;
-				foreach ( $service->types as $type ) {
+				foreach ( is_array( $service->types ) ? $service->types : array() as $type ) {
 					$type->uid = $type->url_string;
 					$type_map[ $type->uid ] = $type;
 
@@ -69,7 +71,7 @@ function cbsb_clean_editor_settings( $editors ) {
 add_filter( 'cbsb_clean_data_editors/general', 'cbsb_clean_editor_settings' );
 
 function cbsb_clean_account_details( $details ) {
-	if ( property_exists( $details, 'billing' ) && property_exists( $details->billing, 'subscriptions' ) ) {
+	if ( is_object( $details ) && property_exists( $details, 'billing' ) && property_exists( $details->billing, 'subscriptions' ) ) {
 		$initial_subscription = $details->billing->subscriptions[0]->plan;
 		if ( strpos( strtolower( $initial_subscription ), 'business' ) !== false ) {
 			$plan = 'business';
@@ -102,7 +104,12 @@ function cbsb_clean_openings( $openings ) {
 						} else {
 							$appointment->readable_time = date_format( date_create( $appointment->start_time ), 'g:i a' );
 						}
-						$clean_appointments[ strtotime( $appointment->start_time ) ] = $appointment;
+							if ( isset( $appointment->booking_mode, $appointment->window_key, $appointment->end_time ) && $appointment->booking_mode === 'window' ) {
+								$appointment->readable_time .= ' – ' . date_format( date_create( $appointment->end_time ), (int) $settings['hour_format'] === 24 ? 'G:i' : 'g:i a' );
+								$clean_appointments[ 'window:' . $appointment->window_key ] = $appointment;
+							} else {
+								$clean_appointments[ strtotime( $appointment->start_time ) ] = $appointment;
+							}
 					}
 				} else {
 					if ( (int) $settings['hour_format'] == 24 || $settings['hour_format'] == "24" ){
@@ -110,7 +117,12 @@ function cbsb_clean_openings( $openings ) {
 					} else {
 						$appointment->readable_time = date_format( date_create( $appointment->start_time ), 'g:i a' );
 					}
-					$clean_appointments[ strtotime( $appointment->start_time ) ] = $appointment;
+						if ( isset( $appointment->booking_mode, $appointment->window_key, $appointment->end_time ) && $appointment->booking_mode === 'window' ) {
+							$appointment->readable_time .= ' – ' . date_format( date_create( $appointment->end_time ), (int) $settings['hour_format'] === 24 ? 'G:i' : 'g:i a' );
+							$clean_appointments[ 'window:' . $appointment->window_key ] = $appointment;
+						} else {
+							$clean_appointments[ strtotime( $appointment->start_time ) ] = $appointment;
+						}
 				}
 			}
 			$openings->bookable_appointments = array_values( $clean_appointments );

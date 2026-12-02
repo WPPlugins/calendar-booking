@@ -11,7 +11,7 @@ class StartBooking_Services extends WP_Widget {
 	function widget( $args, $instance ) {
 		echo $args['before_widget'];
 		if ( isset( $instance['title'] ) && ! empty( $instance['title'] ) ) {
-			echo $args['before_title'] . $instance['title'] . $args['after_title'];
+			echo $args['before_title'] . esc_html( $instance['title'] ) . $args['after_title'];
 		}
 		cbsb_load_service_block_scripts_styles();
 		$markup = '

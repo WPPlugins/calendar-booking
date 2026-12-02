@@ -1,14 +1,16 @@
 msgid ""
 msgstr ""
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: Start Booking\n"
-"POT-Creation-Date: 2019-07-11 08:13-0600\n"
-"PO-Revision-Date: 2019-07-11 08:15-0600\n"
+"POT-Creation-Date: 2023-04-21 07:09-0600\n"
+"PO-Revision-Date: 2023-04-21 07:09-0600\n"
+"Last-Translator: \n"
 "Language-Team: \n"
+"Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.2.3\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Poedit 3.2.2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: start-booking.php\n"
@@ -16,8 +18,6 @@ msgstr ""
 "X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
 "esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
 "_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"Last-Translator: \n"
-"Language: fr\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: node_modules\n"
@@ -26,692 +26,766 @@ msgstr ""
 msgid "Content not found."
 msgstr "Aucun résultat trouvé."
 
-#: admin/account.php:16
-#, fuzzy
-msgid "Last step, finish creating your account."
-msgstr "Dernière étape, terminez la création de votre compte."
-
-#: admin/account.php:17
-#, fuzzy
-msgid "The last step is to create your account name and location."
-msgstr ""
-"La dernière étape consiste à créer le nom et l'emplacement de votre compte."
-
-#: admin/account.php:27
-msgid "Account Name"
-msgstr "Nom du compte"
-
-#: admin/account.php:37 inc/copy.php:61
-msgid "Address"
-msgstr "Adresse"
-
-#: admin/account.php:48
-msgid "City"
-msgstr "Ville"
-
-#: admin/account.php:59
-msgid "State"
-msgstr "État"
-
-#: admin/account.php:70
-msgid "Zip"
-msgstr "Code postal"
-
-#: admin/account.php:81
-msgid "Country"
-msgstr "Pays"
-
-#: admin/account.php:90
-#, fuzzy
-msgid "Complete and get started"
-msgstr "Terminer et commencer"
-
-#: admin/connect.php:16
-#, fuzzy
-msgid "Connect your account."
-msgstr "Connectez votre compte."
-
-#: admin/connect.php:17
-#, fuzzy
-msgid ""
-"Connect your Start Booking account with your WordPress website by entering "
-"your Start Booking email and password."
-msgstr ""
-"Connectez votre compte Start Booking à votre site Web WordPress en entrant "
-"votre e-mail et mot de passe Start Booking."
-
-#: admin/connect.php:27 admin/signup.php:48
-msgid "Email Address"
-msgstr "Adresse e-mail"
-
-#: admin/connect.php:37 admin/signup.php:70
-msgid "Password"
-msgstr "Mot de passe"
-
-#: admin/connect.php:45
-#, fuzzy
-msgid "Connect with Start Booking"
-msgstr "Connectez-vous à Start Booking"
-
-#: admin/connect.php:48
-msgid "Forgot your password?"
-msgstr "Mot de passe oublié?"
-
-#: admin/connect.php:57
-#, fuzzy
-msgid "Back to Signup"
-msgstr "Revenir à L'inscription"
-
-#: admin/connect.php:59
-msgid "Don't have an account?"
-msgstr "Vous n'avez pas de compte?"
-
-#: admin/connected/dashboard.php:15 public/js/admin/graph/graph.js:54
-#: resources/assets/js/admin/jquery/graph/graph.js:54
-msgid "Bookings"
-msgstr "Réservations"
-
-#: admin/connected/header.php:22
+#: admin/connected/header.php:26
 msgid "Dashboard"
 msgstr "Tableau de bord"
 
-#: admin/connected/header.php:23 admin/connected/settings/embed.php:23
-#: inc/copy.php:47 inc/copy.php:83 public/js/admin/editor.js:67856
-#: public/js/admin/editor.js:67880 public/js/admin/editor.js:81638
-#: public/js/blocks/default-appointment.js:87
+#: admin/connected/header.php:29 inc/content.php:26 inc/copy.php:47
+#: inc/copy.php:83 inc/widgets/single-service.php:54
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:95
 msgid "Services"
 msgstr "Services"
 
-#: admin/connected/header.php:24
-msgid "Form Editor"
-msgstr "Editeur Formulaire"
-
-#: admin/connected/header.php:25
-msgid "Settings"
-msgstr "Paramètres"
-
-#: admin/connected/header.php:28
-#, fuzzy
-msgid "Go to Start Booking &rarr;"
-msgstr "Aller à commencer à réserver 'rarr;"
-
-#: admin/connected/settings.php:44
-msgid "NAVIGATION"
-msgstr "NAVIGATION"
-
-#: admin/connected/settings.php:48 admin/connected/settings/embed.php:5
-msgid "Embed Options"
-msgstr "Incorporer les Options"
-
-#: admin/connected/settings.php:49 admin/connected/settings/general.php:21
-msgid "General Settings"
-msgstr "Réglages généraux"
-
-#: admin/connected/settings.php:50 admin/connected/settings/timezone.php:9
-#, fuzzy
-msgid "Timezone & Locale"
-msgstr "Fuseau horaire et local"
-
-#: admin/connected/settings.php:51 admin/connected/settings/integrations.php:8
-msgid "Integrations"
-msgstr "Intégrations"
-
-#: admin/connected/settings.php:52 admin/connected/settings/connection.php:7
-msgid "Connection"
-msgstr "Connexion"
-
-#: admin/connected/settings/connection.php:12
-#, fuzzy
-msgid "Disable Booking"
-msgstr "Désactiver la réservation"
-
-#: admin/connected/settings/connection.php:16
-#: admin/connected/settings/general.php:123
-#: admin/connected/settings/general.php:138
-msgid "Yes"
-msgstr "Oui"
-
-#: admin/connected/settings/connection.php:22
-#, fuzzy
-msgid ""
-"Disabling Start Booking will not remove your connection but will stop your "
-"customers from being able to book new appointments with you."
-msgstr ""
-"Désactiver La réservation démarrer ne supprimera pas votre connexion, mais "
-"empêchera vos clients de pouvoir prendre de nouveaux rendez-vous avec vous."
-
-#: admin/connected/settings/connection.php:27
-msgid "Reconnect"
-msgstr "Se reconnecter"
-
-#: admin/connected/settings/connection.php:30
-#, fuzzy
-msgid ""
-"If you are having some issues with your connection, reconnect to establish a "
-"new connection. This process will not delete any of your other settings."
-msgstr ""
-"Si vous rencontrez des problèmes avec votre connexion, reconnectez-vous pour "
-"établir une nouvelle connexion. Ce processus ne supprimera aucun de vos "
-"autres paramètres."
-
-#: admin/connected/settings/connection.php:61
-#: admin/connected/settings/connection.php:70
-msgid "Disconnect"
-msgstr "Déconnecter"
-
-#: admin/connected/settings/connection.php:64
-#, fuzzy
-msgid ""
-"Disconnecting Start Booking will delete all settings from your WordPress "
-"website. This does not cancel your account or delete anything on the Start "
-"Booking application."
-msgstr ""
-"Déconnecter Démarrer la réservation supprimera tous les paramètres de votre "
-"site Web WordPress. Cela n'annule pas votre compte ou ne supprime rien sur "
-"l'application Start Booking."
-
-#: admin/connected/settings/embed.php:7
-#, fuzzy
-msgid ""
-"Embedding the Start Booking form on a page or post is really simple. If you "
-"are using the Gutenberg editor (<a target=\"_blank\" href=\"https://"
-"wordpress.org/gutenberg/\">Learn More</a>) you have the option to use our "
-"block embed which is listed below. If you are not using Gutenberg, we still "
-"support implementing shortcodes on any page or post as well."
-msgstr ""
-"L'intégration du formulaire De réservation de démarrage sur une page ou un "
-"message est vraiment simple. Si vous utilisez l'éditeur Gutenberg (<a target="
-"\"_blank\" href=\"https://wordpress.org/gutenberg/\">En savoir plus</a>) "
-"vous avez la possibilité d'utiliser notre bloc embed qui est répertorié ci-"
-"dessous. Si vous n'utilisez pas Gutenberg, nous prenons toujours en charge "
-"la mise en œuvre de codes courts sur n'importe quelle page ou poste ainsi."
-
-#: admin/connected/settings/embed.php:12
-msgid "Blocks"
-msgstr "Blocs"
-
-#: admin/connected/settings/embed.php:14
-#, fuzzy
-msgid ""
-"To use the Gutenberg blocks, navigate to any page or post that you want to "
-"display your booking form. The services block will display a booking form "
-"for your services and the classes block will display a booking form to join "
-"one of your classes."
-msgstr ""
-"Pour utiliser les blocs Gutenberg, naviguez vers n'importe quelle page ou "
-"message que vous souhaitez afficher votre formulaire de réservation. Le bloc "
-"de services affichera un formulaire de réservation pour vos services et le "
-"bloc de classes affichera un formulaire de réservation pour rejoindre l'une "
-"de vos classes."
-
-#: admin/connected/settings/embed.php:20
-#, fuzzy
-msgid "Legacy Options - Shortcodes"
-msgstr "Options Héritage - Shortcodes"
-
-#: admin/connected/settings/embed.php:26
-#, fuzzy
-msgid ""
-"This shortcode is best used on a page that you want to display the full "
-"booking experience. This will provide users with a list of your available "
-"services for booking."
-msgstr ""
-"Ce code court est mieux utilisé sur une page que vous souhaitez afficher "
-"l'expérience de réservation complète. Cela fournira aux utilisateurs une "
-"liste de vos services disponibles pour la réservation."
-
-#: admin/connected/settings/embed.php:27
-#, fuzzy
-msgid ""
-"<strong>Note</strong>: This shortcode should be on your booking page "
-"selected above."
-msgstr ""
-"<strong>Remarque</strong>: Ce code court doit figurer sur votre page de "
-"réservation sélectionnée ci-dessus."
-
-#: admin/connected/settings/embed.php:32
-msgid "Single Service"
-msgstr "Service"
-
-#: admin/connected/settings/embed.php:35
-#, fuzzy
-msgid ""
-"Use this shortcode if you want to predefine a specific service to be booked. "
-"The user will be taken directly to select a date and time."
-msgstr ""
-"Utilisez ce code court si vous souhaitez prédéfinir un service spécifique à "
-"réserver. L'utilisateur sera pris directement pour sélectionner une date et "
-"une heure."
-
-#: admin/connected/settings/embed.php:40
-#: public/js/blocks/default-appointment.js:128
-#: public/js/blocks/default-appointment.js:223
-#: public/js/blocks/legacy-class.js:86
+#: admin/connected/header.php:32 inc/content.php:43
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:111
 msgid "Classes"
 msgstr "Classes"
 
-#: admin/connected/settings/embed.php:43
-#, fuzzy
-msgid ""
-"This shortcode allows your customers to book classes from a calendar or list "
-"view with filtering and date range selection."
+#: admin/connected/header.php:35
+msgid "Form Editor"
+msgstr "Editeur de Formulaire"
+
+#: admin/connected/header.php:38
+msgid "Settings"
+msgstr "Paramètres"
+
+#: admin/connected/header.php:42
+msgid "Go to Start Booking"
+msgstr "Aller à Commencer la réservation"
+
+#: inc/admin-connect.php:52
+msgid "Processing"
+msgstr "En cours"
+
+#: inc/admin-connect.php:56 inc/admin-connect.php:255 inc/partners/wpcom.php:92
+#: inc/partners/wpcom.php:96
+msgid "Invalid response from startbooking.com."
+msgstr "Réponse invalide de startbooking.com."
+
+#: inc/admin-connect.php:111 inc/admin-connect.php:179
+msgid "Invalid Credentials"
+msgstr "Les informations d'identification sont invalides"
+
+#: inc/admin-connect.php:112 inc/admin-connect.php:180
+msgid "Invalid Password"
+msgstr "Mot de passe incorrect"
+
+#: inc/admin-connect.php:119 inc/admin-connect.php:187
+msgid "Invalid Authentication."
+msgstr "Authentification non valide."
+
+#: inc/admin-connect.php:131 inc/admin-connect.php:210
+#: inc/admin-connect.php:251 inc/partners/wpcom.php:88
+msgid "Connection Established."
+msgstr "Connexion établie."
+
+#: inc/admin-connect.php:135 inc/admin-connect.php:214
+msgid "Invalid credentials. Contact Support at startbooking.com"
 msgstr ""
-"Ce code court permet à vos clients de réserver des cours à partir d'un "
-"calendrier ou d'une vue de liste avec le filtrage et la sélection de la "
-"plage de dates."
+"Informations d'identification invalides. Contactez le support à startbooking."
+"com"
 
-#: admin/connected/settings/embed.php:44
-#, fuzzy
-msgid "<strong>Note</strong>: This shortcode requires a paid plan."
-msgstr "<strong>Remarque</strong>: Ce code court nécessite un plan payant."
-
-#: admin/connected/settings/general.php:26
-#, fuzzy
-msgid "Booking Limits"
-msgstr "Limites de réservation"
-
-#: admin/connected/settings/general.php:29
-#, fuzzy
-msgid ""
-"Define the earliest time from now that a customer can book an appointment. "
-"For example, change to 1 day if you don't accept same day appointments."
+#: inc/admin-connect.php:471
+msgid "would like access to use Start Booking in the WordPress admin."
 msgstr ""
-"Définissez le plus tôt à partir de maintenant qu'un client peut prendre "
-"rendez-vous. Par exemple, changez à 1 jour si vous n'acceptez pas les rendez-"
-"vous le jour même."
+"souhaite avoir accès à l'utilisation de Start Booking dans l'administration "
+"de WordPress."
 
-#: admin/connected/settings/general.php:33
-#, fuzzy
-msgid "Earliest time"
-msgstr "Heure la plus ancienne"
+#: inc/admin-connect.php:473
+msgid "Click link to grant access, otherwise do nothing."
+msgstr "Cliquez sur le lien pour autoriser l'accès, sinon ne faites rien."
 
-#: admin/connected/settings/general.php:38
-msgid "Immediately"
-msgstr "Immédiatement"
+#: inc/admin-connect.php:477
+msgid "requesting access to Start Booking"
+msgstr "demander l'accès à Start Booking"
 
-#: admin/connected/settings/general.php:39
-#: admin/connected/settings/general.php:65
-msgid "Day(s)"
-msgstr "Jour(s)"
+#: inc/admin-connect.php:480
+msgid "has been sent an email requesting access."
+msgstr "a reçu un courriel de demande d'accès."
 
-#: admin/connected/settings/general.php:40
-#: admin/connected/settings/general.php:66
-msgid "Week(s)"
-msgstr "Semaine(s)"
+#: inc/admin-connect.php:482
+msgid "Unable to send email to request access."
+msgstr "Impossible d'envoyer un courriel pour demander l'accès."
 
-#: admin/connected/settings/general.php:56
-#, fuzzy
-msgid ""
-"Define the furthest time from now that a customer can book an appointment. "
-"For example, change to 90 days if you want customers to be limited to "
-"booking within the next 90 days."
+#: inc/admin-connect.php:504
+msgid "granted access."
+msgstr "accès accordé."
+
+#: inc/admin-connect.php:505
+msgid "has granted access to"
+msgstr "a accordé l'accès à"
+
+#: inc/admin-connect.php:511 inc/admin-connect.php:517
+msgid "Access granted to"
+msgstr "Accès accordé aux"
+
+#: inc/admin-connect.php:512
+msgid "You have granted access to"
+msgstr "Vous avez accordé l'accès à"
+
+#: inc/admin-connect.php:513
+msgid "If this is not your intention please contact Start Booking support."
 msgstr ""
-"Définissez le moment le plus éloigné à partir de maintenant qu'un client "
-"peut prendre rendez-vous. Par exemple, passer à 90 jours si vous souhaitez "
-"que les clients soient limités à la réservation dans les 90 prochains jours."
+"Si ce n'est pas votre intention, veuillez contacter le service d'assistance "
+"de Start Booking."
 
-#: admin/connected/settings/general.php:60
-#, fuzzy
-msgid "Furthest time"
-msgstr "Heure la plus éloignée"
+#: inc/admin-connect.php:529
+msgid "Unable to grant access to"
+msgstr "Impossible d'accorder l'accès à"
 
-#: admin/connected/settings/general.php:67
-msgid "Month(s)"
-msgstr "Mois"
+#: inc/base.php:198
+msgid "Get started with online scheduling from"
+msgstr "Commencez avec la programmation en ligne de"
 
-#: admin/connected/settings/general.php:68
-msgid "No Limit"
-msgstr "Aucune limite"
-
-#: admin/connected/settings/general.php:85
-#, fuzzy
-msgid "Openings Interval"
-msgstr "Horaires D'intervalle"
-
-#: admin/connected/settings/general.php:87
-#, fuzzy
+#: inc/base.php:199
 msgid ""
-"Set the interval of time for available openings. Default is every 30 minutes."
+"Great news, your booking page is live! Activate your account to ensure you "
+"don't miss appointments."
 msgstr ""
-"Définir l'intervalle de temps pour les ouvertures disponibles. Par défaut "
-"est toutes les 30 minutes."
+"Bonne nouvelle, votre page de réservation est en ligne ! Activez votre "
+"compte pour vous assurer de ne pas manquer de rendez-vous."
 
-#: admin/connected/settings/general.php:88
-#: admin/connected/settings/general.php:96
-#: admin/connected/settings/general.php:104
-#: admin/connected/settings/general.php:112
-#, fuzzy
-msgid "Adjust on Start Booking &rarr;"
-msgstr "Ajuster sur la réservation de démarrage 'rarr;"
+#: inc/base.php:201
+msgid "Activate"
+msgstr "Activer"
 
-#: admin/connected/settings/general.php:93
-#, fuzzy
-msgid "Type of Location"
-msgstr "Type d'emplacement"
+#: inc/base.php:202
+msgid "Continue setup"
+msgstr "Continuer la configuration"
 
-#: admin/connected/settings/general.php:95
-#, fuzzy
-msgid ""
-"This setting will change whether we display your address to customers. i.e. "
-"physical or digital."
-msgstr ""
-"Ce paramètre changera si nous affichons votre adresse aux clients. physique "
-"ou numérique."
+#: inc/base.php:258
+msgid "Booking Page Created."
+msgstr "Page de réservation créée."
 
-#: admin/connected/settings/general.php:101
-msgid "Currency"
-msgstr "Devise"
+#: inc/base.php:260
+msgid "Unable to create page."
+msgstr "Impossible de créer une page."
 
-#: admin/connected/settings/general.php:103
-#, fuzzy
-msgid "Change the currency that is displayed."
-msgstr "Modifier la devise qui s'affiche."
+#: inc/base.php:608 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Loading"
+msgstr "Chargement"
 
-#: admin/connected/settings/general.php:109
-msgid "Cancellations"
-msgstr "Annulations"
+#: inc/base.php:707 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/time.js:12
+msgid "hour"
+msgstr "heure"
 
-#: admin/connected/settings/general.php:111
-#, fuzzy
-msgid ""
-"This setting will add a link to the appointment confirmation email allowing "
-"the customer to cancel their own appointments."
-msgstr ""
-"Ce paramètre ajoutera un lien vers l'e-mail de confirmation de rendez-vous "
-"permettant au client d'annuler ses propres rendez-vous."
+#: inc/base.php:709 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/time.js:14
+msgid "hours"
+msgstr "heures"
 
-#: admin/connected/settings/general.php:119
-#, fuzzy
-msgid "Endorse Us"
-msgstr "Approuvez-nous"
+#: inc/base.php:713 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/time.js:18
+msgid "minute"
+msgstr "minute"
 
-#: admin/connected/settings/general.php:128
-#, fuzzy
-msgid ""
-"Display a small powered by Start Booking at the end of checkout to help "
-"support Start Booking."
-msgstr ""
-"Affichez un petit alimenté par Start Booking à la fin de la caisse pour "
-"aider à prendre en charge Start Booking."
-
-#: admin/connected/settings/general.php:134
-#, fuzzy
-msgid "Additional Data"
-msgstr "Données supplémentaires"
-
-#: admin/connected/settings/general.php:143
-#, fuzzy
-msgid ""
-"Empower the Start Booking team to make data driven decisions by sharing "
-"basic information with us. This does not contain any confidential or "
-"sensitive information."
-msgstr ""
-"Autonomisez l'équipe Start Booking pour prendre des décisions axées sur les "
-"données en partageant des informations de base avec nous. Cela ne contient "
-"aucune information confidentielle ou sensible."
-
-#: admin/connected/settings/integrations.php:13
-#, fuzzy
-msgid ""
-"Easily view and manage your appointments and availability straight from your "
-"Google Calendar. This integrations comes with <strong>two-way syncing</"
-"strong> between Google and the Start Booking platform and even allows you to "
-"monitor other calendars when we display your availability on your booking "
-"flow."
-msgstr ""
-"Affichez et gérez facilement vos rendez-vous et disponibilitédirectement à "
-"partir de votre calendrier Google. Cette intégration est livré avec la "
-"<strong>synchronisation bidirectionnelle</strong> entre Google et la plate-"
-"forme Start Booking et vous permet même de surveiller d'autres calendriers "
-"lorsque nous affichons votre disponibilité sur votre flux de réservation."
-
-#: admin/connected/settings/integrations.php:14
-#: admin/connected/settings/integrations.php:22
-#, fuzzy
-msgid "Connect on Start Booking &rarr;"
-msgstr "Connectez-vous sur La réservation de démarrage 'rarr;"
-
-#: admin/connected/settings/integrations.php:21
-#, fuzzy
-msgid ""
-"To accept payments on your booking flow, connect your Start Booking account "
-"with Stripe. The Stripe integration will automatically add the payment form "
-"to your booking flow and you can control the display settings and "
-"requirements from the details tab of the <a href=\""
-msgstr ""
-"Pour accepter les paiements sur votre flux de réservation, connectez votre "
-"compte Start Booking à Stripe. L'intégration Stripe ajoutera automatiquement "
-"le formulaire de paiement à votre flux de réservation et vous pouvez "
-"contrôler les paramètres d'affichage et les exigences à partir de l'onglet "
-"détails de la « href »"
-
-#: admin/connected/settings/timezone.php:14
-#, fuzzy
-msgid ""
-"Define what timezone the available appointments should display to your "
-"customers."
-msgstr ""
-"Définissez le fuseau horaire que les rendez-vous disponibles doivent "
-"afficher à vos clients."
-
-#: admin/connected/settings/timezone.php:19
-msgid "Timezone"
-msgstr "Fuseau horaire"
-
-#: admin/connected/settings/timezone.php:24
-msgid "Visitor"
-msgstr "Visiteur"
-
-#: admin/connected/settings/timezone.php:25
-msgid "Account"
-msgstr "Compte"
-
-#: admin/connected/settings/timezone.php:35
-#, fuzzy
-msgid "Calendar Locale"
-msgstr "Calendrier Locale"
-
-#: admin/pricing.php:29
-#, fuzzy
-msgid "Select the plan that fits your needs"
-msgstr "Sélectionnez le plan qui répond à vos besoins"
-
-#: admin/pricing.php:30
-#, fuzzy
-msgid "Finally Easy Booking Without the High Costs"
-msgstr "Enfin réservation facile sans les coûts élevés"
-
-#: admin/pricing.php:37
-msgid "Monthly"
-msgstr "Mensuel"
-
-#: admin/pricing.php:40
-msgid "Annually"
-msgstr "Annuelle"
-
-#: admin/pricing.php:52
-msgid "Free"
-msgstr "Gratuit"
-
-#: admin/pricing.php:53 admin/pricing.php:64 admin/pricing.php:75
-msgid "month"
-msgstr "mois"
-
-#: admin/pricing.php:57 admin/pricing.php:68 admin/pricing.php:79
-msgid "Select this plan"
-msgstr "Sélectionner cet abonnement"
-
-#: admin/pricing.php:63
-msgid "Individual"
-msgstr "Individuel"
-
-#: admin/pricing.php:74
-msgid "Business"
-msgstr "Entreprise"
-
-#: admin/pricing.php:93 inc/base.php:1017 inc/copy.php:22 inc/copy.php:71
-#: inc/enqueue.php:136 public/js/admin/dashboard.js:34306
-#: public/js/admin/editor.js:57327 public/js/admin/editor.js:81450
-#: public/js/admin/services.js:38558
-#: public/js/flows/default-appointment.js:55711
-#: resources/assets/js/admin/reducers/editorReducer.js:147
-msgid "Continue"
-msgstr "Continuer"
-
-#: admin/signup.php:16
-#, fuzzy
-msgid "Signup to Get Started"
-msgstr "Inscrivez-vous pour démarrer"
-
-#: admin/signup.php:17
-#, fuzzy
-msgid ""
-"Start Booking powers thousands of service based individuals and businesses. "
-"Get started booking today!"
-msgstr ""
-"Start Booking alimente des milliers de personnes et d'entreprises basées sur "
-"le service. Commencer à réserver dès aujourd'hui!"
-
-#: admin/signup.php:27 inc/copy.php:19 public/js/admin/dashboard.js:34255
-#: public/js/admin/editor.js:57276 public/js/admin/editor.js:80198
-#: public/js/admin/editor.js:80213 public/js/admin/services.js:38507
-#: public/js/flows/default-appointment.js:55660
-#: resources/assets/js/admin/reducers/editorReducer.js:94
-msgid "First Name"
-msgstr "Prénom"
-
-#: admin/signup.php:38 inc/copy.php:20 public/js/admin/dashboard.js:34257
-#: public/js/admin/editor.js:57278 public/js/admin/editor.js:80250
-#: public/js/admin/editor.js:80265 public/js/admin/services.js:38509
-#: public/js/flows/default-appointment.js:55662
-#: resources/assets/js/admin/reducers/editorReducer.js:96
-msgid "Last Name"
-msgstr "Nom"
-
-#: admin/signup.php:58 inc/copy.php:21
-msgid "Phone Number"
-msgstr "Numéro de téléphone"
-
-#: admin/signup.php:78
-#, fuzzy
-msgid "Continue to next step"
-msgstr "Continuer à l'étape suivante"
-
-#: admin/signup.php:83
-msgid "Testimonials"
-msgstr "Témoignages"
-
-#: admin/signup.php:85
-#, fuzzy
-msgid ""
-"Start Booking was game changing in helping us schedule and manage our "
-"customers. Won't open another location without it."
-msgstr ""
-"Start Booking a changé la donne en nous aidant à planifier et à gérer nos "
-"clients. Il n'ouvrira pas un autre endroit sans elle."
-
-#: admin/signup.php:106
-#, fuzzy
-msgid "Barbershop Owner"
-msgstr "Propriétaire de Barbershop"
-
-#: admin/signup.php:115
-msgid "Already have an account with us?"
-msgstr "Vous avez déjà un compte chez nous ?"
-
-#: admin/signup.php:115
-#, fuzzy
-msgid "Let's get your site connected"
-msgstr "Connectons votre site"
-
-#: admin/signup.php:121 admin/signup.php:123
-#, fuzzy
-msgid "Connect Account"
-msgstr "Compte de connexion"
-
-#: inc/base.php:981 inc/enqueue.php:100 public/js/admin/dashboard.js:34298
-#: public/js/admin/editor.js:57319 public/js/admin/editor.js:81328
-#: public/js/admin/services.js:38550
-#: public/js/flows/default-appointment.js:55703
-#: resources/assets/js/admin/reducers/editorReducer.js:139
-msgid "Select"
-msgstr "Sélectionner"
-
-#: inc/base.php:999 inc/enqueue.php:118 public/js/admin/dashboard.js:34302
-#: public/js/admin/editor.js:57323 public/js/admin/editor.js:81389
-#: public/js/admin/services.js:38554
-#: public/js/flows/default-appointment.js:55707
-#: resources/assets/js/admin/reducers/editorReducer.js:143
-msgid "Selected"
-msgstr "Sélectionné"
-
-#: inc/base.php:1035 inc/enqueue.php:154 public/js/admin/dashboard.js:34310
-#: public/js/admin/editor.js:57331 public/js/admin/editor.js:81511
-#: public/js/admin/services.js:38562
-#: public/js/flows/default-appointment.js:55715
-#: resources/assets/js/admin/reducers/editorReducer.js:151
-msgid "Back"
-msgstr "Retour"
+#: inc/base.php:715 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/time.js:21
+msgid "minutes"
+msgstr "minutes"
 
 #. Plugin Name of the plugin/theme
 #. Author of the plugin/theme
-#: inc/blocks.php:11
-#, fuzzy
+#: inc/blocks.php:11 inc/routes.php:7
 msgid "Start Booking"
-msgstr "Démarrer la réservation"
+msgstr "Début de la réservation"
+
+#: inc/content.php:3 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:72
+msgid "Select Service Type"
+msgstr "Sélectionner le type de service"
+
+#: inc/content.php:4 inc/widgets/single-service.php:56
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:73
+msgid "Select a Service"
+msgstr "Choisir un service"
+
+#: inc/content.php:5 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:74
+#, fuzzy
+msgid "Select a Provider"
+msgstr "Fournisseur sélectionné"
+
+#: inc/content.php:6 inc/content.php:41
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:75
+#: resources/assets/js/front-end/utils/translate.js:109
+msgid "Additional Options"
+msgstr "Options supplémentaires"
+
+#: inc/content.php:7 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:76
+msgid "Select"
+msgstr "Sélectionner"
+
+#: inc/content.php:8 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:77
+msgid "Selected"
+msgstr "Sélectionné"
+
+#: inc/content.php:9 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:78
+msgid "Select a Date & Time"
+msgstr "Sélectionner une date et une heure"
+
+#: inc/content.php:10 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:79
+msgid "Available times for"
+msgstr "Horaires disponibles pour"
+
+#: inc/content.php:11 inc/content.php:38
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:80
+msgid "Searching Availability"
+msgstr "Recherche de disponibilité"
+
+#: inc/content.php:12 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:81
+msgid "There are no available times for this date"
+msgstr "Il n'y a pas de temps disponible pour cette date"
+
+#: inc/content.php:13 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:82
+msgid "Morning"
+msgstr "Matin"
+
+#: inc/content.php:14 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:83
+msgid "Afternoon"
+msgstr "Après-midi"
+
+#: inc/content.php:15 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:84
+msgid "Evening"
+msgstr "Soir"
+
+#: inc/content.php:16 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:85
+msgid "Complete Appointment"
+msgstr "Compléter le rendez-vous"
+
+#: inc/content.php:17 inc/copy.php:18 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:86
+#, fuzzy
+msgid "Email"
+msgstr "E-mail"
+
+#: inc/content.php:18 inc/copy.php:19 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:87
+#, fuzzy
+msgid "First Name"
+msgstr "Prénom"
+
+#: inc/content.php:19 inc/copy.php:20 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:88
+msgid "Last Name"
+msgstr "Nom"
+
+#: inc/content.php:20 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:89
+msgid "Phone"
+msgstr "Téléphone"
+
+#: inc/content.php:21 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:90
+msgid "Submit"
+msgstr "Envoyer"
+
+#: inc/content.php:22 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:91
+msgid "Card Number"
+msgstr "Numéro de la carte"
+
+#: inc/content.php:23 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:92
+msgid "Expiration"
+msgstr "Expiration"
+
+#: inc/content.php:24 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:93
+msgid "Book and Pay Later"
+msgstr "Réserver et payer plus tard"
+
+#: inc/content.php:25 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:94
+msgid "Review Booking"
+msgstr "Révision de la réservation"
+
+#: inc/content.php:27 inc/content.php:44
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:96
+msgid "Addons"
+msgstr "Addons"
+
+#: inc/content.php:28 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:97
+msgid "Date & Time"
+msgstr "Date & Heure"
+
+#: inc/content.php:29 inc/copy.php:29 inc/copy.php:75
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:98
+msgid "Duration"
+msgstr "Durée"
+
+#: inc/content.php:30 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:99
+msgid "Total"
+msgstr "Total"
+
+#: inc/content.php:31 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:100
+msgid "Thank you for booking!"
+msgstr "Merci de réserver !"
+
+#: inc/content.php:32 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:101
+msgid "We look forward to seeing you soon"
+msgstr "Nous nous réjouissons de vous voir bientôt"
+
+#: inc/content.php:33 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:102
+msgid "Return back"
+msgstr "Retourner"
+
+#: inc/content.php:34 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:103
+msgid "Day"
+msgstr "Jour"
+
+#: inc/content.php:35 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:104
+msgid "Range"
+msgstr "Gamme"
+
+#: inc/content.php:36 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:105
+msgid "There are no available classes for the selected dates"
+msgstr "Il n'y a pas de cours disponibles pour les dates sélectionnées"
+
+#: inc/content.php:37 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:106
+msgid "Filter"
+msgstr "Filtre"
+
+#: inc/content.php:39 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:107
+msgid "Remaining"
+msgstr "Restant"
+
+#: inc/content.php:40
+msgid "Sole Out"
+msgstr "Sole Out"
+
+#: inc/content.php:42 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:110
+msgid "Complete Booking"
+msgstr "Réservation terminée"
+
+#: inc/content.php:45 inc/copy.php:22 inc/copy.php:71 inc/shortcodes.php:161
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:112
+msgid "Continue"
+msgstr "Continuer"
+
+#: inc/content.php:46 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:113
+msgid "Back"
+msgstr "Retour"
+
+#: inc/content.php:47 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:114
+msgid "Book Now"
+msgstr "Réserver"
+
+#: inc/content.php:48 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:115
+msgid ""
+"By clicking checkout you agree to our Terms of Service and Privacy Policy."
+msgstr ""
+"En cliquant sur \"checkout\", vous acceptez nos conditions de service et "
+"notre politique de confidentialité."
+
+#: inc/content.php:49 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:116
+msgid "home"
+msgstr "accueil"
+
+#: inc/content.php:50 inc/copy.php:79 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:117
+msgid "services"
+msgstr "services"
+
+#: inc/content.php:51 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:118
+msgid "classes"
+msgstr "cours"
+
+#: inc/content.php:52 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:119
+msgid "packages"
+msgstr "paquets"
+
+#: inc/content.php:53 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:120
+msgid "login"
+msgstr "connexion"
+
+#: inc/content.php:54 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:121
+msgid "my account"
+msgstr "mon compte"
+
+#: inc/content.php:55 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:122
+msgid "about us"
+msgstr "à propos"
+
+#: inc/content.php:56
+msgid "continue"
+msgstr "continuer"
+
+#: inc/content.php:57
+msgid "select"
+msgstr "sélectionner"
+
+#: inc/content.php:58 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:123
+msgid "remove"
+msgstr "supprimer"
+
+#: inc/content.php:59
+msgid "back"
+msgstr "retour"
+
+#: inc/content.php:60 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:124
+msgid "skip"
+msgstr "passer"
+
+#: inc/content.php:61
+msgid "selected"
+msgstr "sélectionné"
+
+#: inc/content.php:62 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:125
+msgid "free"
+msgstr "gratuit"
+
+#: inc/content.php:63 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:126
+msgid "forgot password"
+msgstr "mot de passe oublié"
+
+#: inc/content.php:64 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:127
+msgid "remember me"
+msgstr "Se souvenir de moi"
+
+#: inc/content.php:65 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:128
+msgid "password"
+msgstr "mot de passe"
+
+#: inc/content.php:66 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:129
+msgid "next"
+msgstr "suivant"
+
+#: inc/content.php:67 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:130
+msgid "enter a valid address"
+msgstr "saisir une adresse valide"
+
+#: inc/content.php:68 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:131
+msgid "email address"
+msgstr "adresse e-mail"
+
+#: inc/content.php:69 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:132
+msgid "customer information"
+msgstr "informations sur les clients"
+
+#: inc/content.php:70 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:133
+msgid "customers"
+msgstr "clients"
+
+#: inc/content.php:71 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:134
+msgid "sign in to your account"
+msgstr "connectez-vous à votre compte"
+
+#: inc/content.php:72 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:135
+msgid "reset password"
+msgstr "réinitialiser le mot de passe"
+
+#: inc/content.php:73 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:136
+msgid "enter your email and we'll send you a link to reset your password"
+msgstr ""
+"entrez votre email et nous vous enverrons un lien pour réinitialiser votre "
+"mot de passe"
+
+#: inc/content.php:74 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:137
+msgid "we have securely populated a profile that matches this email address"
+msgstr ""
+"nous avons établi en toute sécurité un profil correspondant à cette adresse "
+"électronique"
+
+#: inc/content.php:75 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:138
+msgid "booking"
+msgstr "réservation"
+
+#: inc/content.php:76 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:139
+msgid "cancel"
+msgstr "annuler"
+
+#: inc/content.php:77 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:140
+msgid "book again"
+msgstr "réserver à nouveau"
+
+#: inc/content.php:78 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:141
+msgid "booking cancelled"
+msgstr "réservation annulée"
+
+#: inc/content.php:79 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:142
+msgid "service"
+msgstr "service"
+
+#: inc/content.php:80 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:143
+msgid "class"
+msgstr "classe"
+
+#: inc/content.php:81 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:144
+msgid "date"
+msgstr "date"
+
+#: inc/content.php:82 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:145
+msgid "zoom"
+msgstr "zoom"
+
+#: inc/content.php:83 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:146
+msgid "join zoom"
+msgstr "rejoindre le zoom"
+
+#: inc/content.php:84 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:147
+msgid "charges"
+msgstr "charges"
+
+#: inc/content.php:85 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:148
+msgid "paid"
+msgstr "payé"
+
+#: inc/content.php:86 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:149
+msgid "view receipt"
+msgstr "voir le reçu"
+
+#: inc/content.php:87 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:150
+msgid "ending in"
+msgstr "termine dans"
+
+#: inc/content.php:88 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:151
+msgid "user"
+msgstr "utilisateur"
+
+#: inc/content.php:89 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:152
+msgid "first name"
+msgstr "prénom"
+
+#: inc/content.php:90 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:153
+msgid "last name"
+msgstr "nom"
+
+#: inc/content.php:91 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:154
+msgid "mobile phone"
+msgstr "téléphone portable"
+
+#: inc/content.php:92 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:155
+msgid "password requirements"
+msgstr "exigences en matière de mot de passe"
+
+#: inc/content.php:93 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:156
+msgid "minimum 6 characters in length"
+msgstr "6 caractères au minimum"
+
+#: inc/content.php:94 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:157
+msgid "must contain at least one number"
+msgstr "doit contenir au moins un nombre"
+
+#: inc/content.php:95 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:158
+msgid "continue without registering"
+msgstr "continuer sans s'enregistrer"
+
+#: inc/content.php:96 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:159
+msgid "continue without email"
+msgstr "continuer sans email"
+
+#: inc/content.php:97 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:160
+msgid "checkout"
+msgstr "commande"
 
 #: inc/copy.php:6
-#, fuzzy
 msgid "Select a Date and Time"
-msgstr "Sélectionnez une date et une heure"
+msgstr "Sélectionner une date et une heure"
 
 #: inc/copy.php:7
-#, fuzzy
 msgid "Available Times for"
-msgstr "Temps disponibles pour"
+msgstr "Horaires disponibles pour"
 
 #: inc/copy.php:8
-#, fuzzy
 msgid "No appointments available on selected day."
 msgstr "Aucun rendez-vous disponible le jour choisi."
 
 #: inc/copy.php:9
-#, fuzzy
 msgid "Looking for available appointments."
-msgstr "Vous cherchez des rendez-vous disponibles."
+msgstr "Recherche de rendez-vous disponibles."
 
 #: inc/copy.php:11
-#, fuzzy
 msgid "Selected date is in the past."
-msgstr "La date choisie est dans le passé."
+msgstr "La date sélectionnée se situe dans le passé."
 
 #: inc/copy.php:12
-#, fuzzy
 msgid "Please select a date and time."
-msgstr "S'il vous plaît sélectionnez une date et l'heure."
+msgstr "Veuillez sélectionner une date et une heure."
 
 #: inc/copy.php:16
 msgid "Your Details"
 msgstr "Vos détails"
 
 #: inc/copy.php:17
-#, fuzzy
 msgid "Secure Profile Loaded from StartBooking.com"
-msgstr "Profil sécurisé chargé à partir de StartBooking.com"
+msgstr "Profil sécurisé chargé par StartBooking.com"
 
-#: inc/copy.php:18 public/js/admin/dashboard.js:34253
-#: public/js/admin/editor.js:57274 public/js/admin/editor.js:80146
-#: public/js/admin/editor.js:80161 public/js/admin/services.js:38505
-#: public/js/flows/default-appointment.js:55658
-#: resources/assets/js/admin/reducers/editorReducer.js:92
-#, fuzzy
-msgid "Email"
-msgstr "Email"
+#: inc/copy.php:21
+msgid "Phone Number"
+msgstr "Numéro de téléphone"
 
 #: inc/copy.php:25
-#, fuzzy
 msgid "Review & Confirm"
-msgstr "Examen et confirmation"
+msgstr "Réviser et confirmer"
 
 #: inc/copy.php:26
 msgid "Name"
@@ -724,10 +798,6 @@ msgstr "Date"
 #: inc/copy.php:28 inc/copy.php:85
 msgid "Time"
 msgstr "Heure"
-
-#: inc/copy.php:29 inc/copy.php:75 public/js/admin/editor.js:82729
-msgid "Duration"
-msgstr "Durée"
 
 #: inc/copy.php:30
 msgid "Service(s)"
@@ -742,25 +812,18 @@ msgid "Select Services"
 msgstr "Sélectionnez services"
 
 #: inc/copy.php:35
-#, fuzzy
 msgid "Select Another Service"
-msgstr "Sélectionnez un autre service"
+msgstr "Sélectionner un autre service"
 
-#: inc/copy.php:36 public/js/admin/dashboard.js:34189
-#: public/js/admin/editor.js:57210 public/js/admin/services.js:38441
-#: public/js/flows/default-appointment.js:55594
-#: resources/assets/js/admin/reducers/editorReducer.js:23
-#, fuzzy
+#: inc/copy.php:36
 msgid "Select a Service Type"
 msgstr "Sélectionnez un type de service"
 
 #: inc/copy.php:37
-#, fuzzy
 msgid "Loading service types..."
-msgstr "Types de service de chargement..."
+msgstr "Chargement des types de services..."
 
 #: inc/copy.php:39
-#, fuzzy
 msgid "Please select a service to continue."
 msgstr "Veuillez sélectionner un service pour continuer."
 
@@ -773,7 +836,6 @@ msgid "Payment Information"
 msgstr "Informations sur le paiement"
 
 #: inc/copy.php:45 inc/copy.php:60 inc/copy.php:84
-#: public/js/admin/editor.js:67902
 msgid "Appointment"
 msgstr "Rendez-vous"
 
@@ -785,12 +847,11 @@ msgstr "Service"
 msgid "Total Amount Due"
 msgstr "Total Montant Du"
 
-#: inc/copy.php:49 public/js/admin/editor.js:80431
+#: inc/copy.php:49
 msgid "Credit Card"
 msgstr "Carte de crédit"
 
 #: inc/copy.php:50
-#, fuzzy
 msgid "Month / Year"
 msgstr "Mois / Année"
 
@@ -807,22 +868,24 @@ msgid "Pay Now"
 msgstr "Payer maintenant"
 
 #: inc/copy.php:54
-#, fuzzy
 msgid "Loading Secure Checkout"
-msgstr "Chargement de la caisse sécurisée"
+msgstr "Chargement du paiement sécurisé"
 
 #: inc/copy.php:57
 msgid "Thank You!"
 msgstr "Merci !"
 
 #: inc/copy.php:58
-#, fuzzy
 msgid "We have confirmed your appointment on "
-msgstr "Nous avons confirmé votre nomination sur"
+msgstr "Nous avons confirmé votre rendez-vous le"
 
 #: inc/copy.php:59
 msgid "Customer"
 msgstr "Client"
+
+#: inc/copy.php:61
+msgid "Address"
+msgstr "Adresse"
 
 #: inc/copy.php:62
 msgid "We look forward to seeing you!"
@@ -833,19 +896,17 @@ msgid "Done"
 msgstr "Terminé"
 
 #: inc/copy.php:66
-#, fuzzy
 msgid "Booking Currently Unavailable"
 msgstr "Réservation actuellement indisponible"
 
 #: inc/copy.php:67
-#, fuzzy
 msgid ""
 "Booking appointments is currently unavailable. Please check again later."
 msgstr ""
-"Les rendez-vous de réservation ne sont actuellement pas disponibles. S'il "
-"vous plaît vérifier à nouveau plus tard."
+"La prise de rendez-vous est actuellement indisponible. Veuillez vérifier à "
+"nouveau plus tard."
 
-#: inc/copy.php:74 public/js/admin/editor.js:82660
+#: inc/copy.php:74
 msgid "Price"
 msgstr "Prix"
 
@@ -853,11 +914,8 @@ msgstr "Prix"
 msgid "Minutes"
 msgstr "Minutes"
 
-#: inc/copy.php:79
-msgid "services"
-msgstr "services"
-
-#: inc/copy.php:86 public/js/admin/editor.js:67913
+#: inc/copy.php:86
+#, fuzzy
 msgid "Details"
 msgstr "Détails"
 
@@ -865,746 +923,471 @@ msgstr "Détails"
 msgid "Booked"
 msgstr "Réservé"
 
-#: inc/widgets.php:7 inc/widgets.php:9
-#, fuzzy
-msgid "Start Booking Hours"
-msgstr "Commencer les heures de réservation"
+#: inc/widgets/address.php:6 inc/widgets/address.php:8
+msgid "Start Booking Location Address"
+msgstr "Début de la réservation Adresse du lieu de réservation"
 
-#: inc/widgets.php:38
-msgid "Closed"
-msgstr "Fermé"
-
-#: inc/widgets.php:51 inc/widgets.php:116
+#: inc/widgets/address.php:55 inc/widgets/classes.php:32
+#: inc/widgets/hours.php:50 inc/widgets/services.php:30
+#: inc/widgets/single-service.php:49
 msgid "Title"
 msgstr "Titre"
 
-#: inc/widgets.php:55 public/js/admin/editor.js:68421
-msgid "Hide Icon"
-msgstr "Masquer l'icône"
-
-#: inc/widgets.php:58
-#, fuzzy
-msgid ""
-"Your hours are loaded from your account availability at Start Booking.com."
-msgstr ""
-"Vos heures sont chargées à partir de la disponibilité de votre compte à "
-"Start Booking.com."
-
-#: inc/widgets.php:58
-#, fuzzy
-msgid "account/availability"
-msgstr "compte/disponibilité"
-
-#: inc/widgets.php:58
-#, fuzzy
-msgid "Manage Availability Hours"
-msgstr "Gérer les heures de disponibilité"
-
-#: inc/widgets.php:67 inc/widgets.php:69
-#, fuzzy
-msgid "Start Booking Location Address"
-msgstr "Démarrer la réservation adresse de localisation"
-
-#: inc/widgets.php:121
+#: inc/widgets/address.php:60
 msgid "Map Type"
 msgstr "Type de carte"
 
-#: inc/widgets.php:123
+#: inc/widgets/address.php:62
 msgid "Road Map"
 msgstr "Carte routière"
 
-#: inc/widgets.php:124
+#: inc/widgets/address.php:63
 msgid "Satellite"
 msgstr "Satellite"
 
-#: inc/widgets.php:129
+#: inc/widgets/address.php:68
 msgid "Map Zoom"
 msgstr "Zoom de la carte"
 
-#: inc/widgets.php:131
-#, fuzzy
+#: inc/widgets/address.php:70
 msgid "No Zoom"
-msgstr "Zoom de la carte"
+msgstr "Pas de Zoom"
 
-#: inc/widgets.php:132
+#: inc/widgets/address.php:71
 msgid "Level 1"
 msgstr "Niveau 1"
 
-#: inc/widgets.php:133
+#: inc/widgets/address.php:72
 msgid "Level 2"
 msgstr "Niveau 2"
 
-#: inc/widgets.php:134
+#: inc/widgets/address.php:73
 msgid "Level 3"
 msgstr "Niveau 3"
 
-#: inc/widgets.php:135
+#: inc/widgets/address.php:74
 msgid "Level 4"
 msgstr "Niveau 4"
 
-#: inc/widgets.php:140
+#: inc/widgets/address.php:79
 msgid "Marker Color"
 msgstr "Couleur du marqueur"
 
-#: inc/widgets.php:142
+#: inc/widgets/address.php:81
 msgid "Red"
 msgstr "Rouge"
 
-#: inc/widgets.php:143
+#: inc/widgets/address.php:82
 msgid "Blue"
 msgstr "Bleu"
 
-#: inc/widgets.php:144
+#: inc/widgets/address.php:83
 msgid "Green"
 msgstr "Vert"
 
-#: inc/widgets.php:148
-#, fuzzy
+#: inc/widgets/address.php:87
 msgid ""
 "Location address is loaded from your account profile at StartBooking.com."
 msgstr ""
-"L'adresse de localisation est chargée à partir du profil de votre compte à "
-"StartBooking.com."
+"L'adresse de localisation est chargée à partir de votre profil de compte "
+"chez StartBooking.com."
 
-#: inc/widgets.php:148
+#: inc/widgets/address.php:87
 msgid "account"
 msgstr "compte"
 
-#: inc/widgets.php:148
+#: inc/widgets/address.php:87
 msgid "Update Address"
 msgstr "Mettre à jour l'adresse"
 
-#: public/js/admin/dashboard.js:34202 public/js/admin/editor.js:57223
-#: public/js/admin/services.js:38454
-#: public/js/flows/default-appointment.js:55607
-#: resources/assets/js/admin/reducers/editorReducer.js:37
-msgid "Select a Service"
-msgstr "Choisir un service"
+#: inc/widgets/classes.php:6 inc/widgets/classes.php:8
+msgid "Start Booking Classes"
+msgstr "Commencer à réserver des cours"
 
-#: public/js/admin/dashboard.js:34218 public/js/admin/editor.js:57239
-#: public/js/admin/editor.js:81967 public/js/admin/services.js:38470
-#: public/js/flows/default-appointment.js:55623
-#: resources/assets/js/admin/reducers/editorReducer.js:54
-#, fuzzy
-msgid "Select a Provider"
-msgstr "Sélectionnez un fournisseur"
-
-#: public/js/admin/dashboard.js:34230 public/js/admin/editor.js:57251
-#: public/js/admin/services.js:38482
-#: public/js/flows/default-appointment.js:55635
-#: resources/assets/js/admin/reducers/editorReducer.js:68
-#, fuzzy
-msgid "Select a Date & Time"
-msgstr "Sélectionnez une date et une heure"
-
-#: public/js/admin/dashboard.js:34236 public/js/admin/editor.js:57257
-#: public/js/admin/editor.js:68327 public/js/admin/services.js:38488
-#: public/js/flows/default-appointment.js:55641
-#: resources/assets/js/admin/reducers/editorReducer.js:74
-#, fuzzy
-msgid "Available times for"
-msgstr "Temps disponibles pour"
-
-#: public/js/admin/dashboard.js:34238 public/js/admin/editor.js:57259
-#: public/js/admin/editor.js:68403 public/js/admin/services.js:38490
-#: public/js/flows/default-appointment.js:55643
-#: resources/assets/js/admin/reducers/editorReducer.js:76
-#, fuzzy
-msgid "There are no available times for this date"
-msgstr "Il n'y a pas de temps disponible pour cette date"
-
-#: public/js/admin/dashboard.js:34240 public/js/admin/editor.js:57261
-#: public/js/admin/editor.js:68374 public/js/admin/services.js:38492
-#: public/js/flows/default-appointment.js:55645
-#: public/js/flows/default-appointment.js:65464
-#: resources/assets/js/admin/reducers/editorReducer.js:78
-#, fuzzy
-msgid "Searching Availability"
-msgstr "Rechercher la disponibilité"
-
-#: public/js/admin/dashboard.js:34251 public/js/admin/editor.js:57272
-#: public/js/admin/editor.js:80114 public/js/admin/services.js:38503
-#: public/js/flows/default-appointment.js:55656
-#: resources/assets/js/admin/reducers/editorReducer.js:90
-#, fuzzy
-msgid "Complete Appointment"
-msgstr "Nomination complète"
-
-#: public/js/admin/dashboard.js:34254 public/js/admin/editor.js:57275
-#: public/js/admin/services.js:38506
-#: public/js/flows/default-appointment.js:55659
-#: resources/assets/js/admin/reducers/editorReducer.js:93
-#, fuzzy
-msgid "jane@gmail.com"
-msgstr "jane@gmail.com"
-
-#: public/js/admin/dashboard.js:34256 public/js/admin/editor.js:57277
-#: public/js/admin/services.js:38508
-#: public/js/flows/default-appointment.js:55661
-#: resources/assets/js/admin/reducers/editorReducer.js:95
-#, fuzzy
-msgid "Jane"
-msgstr "Jane"
-
-#: public/js/admin/dashboard.js:34258 public/js/admin/editor.js:57279
-#: public/js/admin/services.js:38510
-#: public/js/flows/default-appointment.js:55663
-#: resources/assets/js/admin/reducers/editorReducer.js:97
-msgid "Doe"
-msgstr "Dupont"
-
-#: public/js/admin/dashboard.js:34259 public/js/admin/editor.js:57280
-#: public/js/admin/editor.js:80302 public/js/admin/editor.js:80317
-#: public/js/admin/services.js:38511
-#: public/js/flows/default-appointment.js:55664
-#: resources/assets/js/admin/reducers/editorReducer.js:98
-msgid "Phone"
-msgstr "Téléphone"
-
-#: public/js/admin/dashboard.js:34264 public/js/admin/editor.js:57285
-#: public/js/admin/editor.js:80446 public/js/admin/services.js:38516
-#: public/js/flows/default-appointment.js:55669
-#: resources/assets/js/admin/reducers/editorReducer.js:103
-msgid "Card Number"
-msgstr "Numéro de la carte"
-
-#: public/js/admin/dashboard.js:34266 public/js/admin/editor.js:57287
-#: public/js/admin/editor.js:80483 public/js/admin/editor.js:80498
-#: public/js/admin/services.js:38518
-#: public/js/flows/default-appointment.js:55671
-#: resources/assets/js/admin/reducers/editorReducer.js:105
-msgid "Expiration"
-msgstr "Expiration"
-
-#: public/js/admin/dashboard.js:34267 public/js/admin/editor.js:57288
-#: public/js/admin/editor.js:80511 public/js/admin/editor.js:80526
-#: public/js/admin/services.js:38519
-#: public/js/flows/default-appointment.js:55672
-#: resources/assets/js/admin/reducers/editorReducer.js:106
-msgid "CVV"
-msgstr "CVV"
-
-#: public/js/admin/dashboard.js:34268 public/js/admin/editor.js:57289
-#: public/js/admin/editor.js:80571 public/js/admin/services.js:38520
-#: public/js/flows/default-appointment.js:55673
-#: resources/assets/js/admin/reducers/editorReducer.js:107
-msgid "Submit"
-msgstr "Envoyer"
-
-#: public/js/admin/dashboard.js:34269 public/js/admin/editor.js:57290
-#: public/js/admin/editor.js:80598 public/js/admin/services.js:38521
-#: public/js/flows/default-appointment.js:55674
-#: resources/assets/js/admin/reducers/editorReducer.js:108
-#, fuzzy
-msgid "Book and Pay Later"
-msgstr "Réservez et payez plus tard"
-
-#: public/js/admin/dashboard.js:34271 public/js/admin/editor.js:57292
-#: public/js/admin/services.js:38523
-#: public/js/flows/default-appointment.js:55676
-#: resources/assets/js/admin/reducers/editorReducer.js:110
-#, fuzzy
+#: inc/widgets/classes.php:35
 msgid ""
-"By Clicking “<strong>Submit</strong>” you agree to our <a href=\"#\">Terms "
-"of Service</a> and <a href=\"#\">Privacy Policy</a>."
+"Please use the Start Booking dashboard for class schedules and configuration."
 msgstr ""
-"En cliquant sur \"<strong>Soumettre</strong>\" vous acceptez nos <a href=\"#"
-"\">conditions de service</a> et notre politique de <a href=\"#"
-"\">confidentialité</a>."
+"Veuillez utiliser le tableau de bord Start Booking pour les horaires et la "
+"configuration des cours."
 
-#: public/js/admin/dashboard.js:34282 public/js/admin/editor.js:57303
-#: public/js/admin/editor.js:82999 public/js/admin/services.js:38534
-#: public/js/flows/default-appointment.js:55687
-#: resources/assets/js/admin/reducers/editorReducer.js:122
-#, fuzzy
-msgid "Thank you for booking!"
-msgstr "Merci de votre réservation!"
+#: inc/widgets/hours.php:6 inc/widgets/hours.php:8
+msgid "Start Booking Hours"
+msgstr "Début des heures de réservation"
 
-#: public/js/admin/dashboard.js:34283 public/js/admin/editor.js:57304
-#: public/js/admin/services.js:38535
-#: public/js/flows/default-appointment.js:55688
-#: resources/assets/js/admin/reducers/editorReducer.js:123
-#, fuzzy
-msgid "We look forward to seeing you soon"
-msgstr "Au plaisir de vous revoir prochainement sur notre site."
+#: inc/widgets/hours.php:37
+msgid "Closed"
+msgstr "Fermé"
 
-#: public/js/admin/dashboard.js:34285 public/js/admin/editor.js:57306
-#: public/js/admin/services.js:38537
-#: public/js/flows/default-appointment.js:55690
-#: resources/assets/js/admin/reducers/editorReducer.js:125
-#, fuzzy
-msgid "Return back"
-msgstr "Retour"
+#: inc/widgets/hours.php:54
+msgid "Hide Icon"
+msgstr "Masquer l'icône"
 
-#: public/js/admin/dashboard.js:34328 public/js/admin/editor.js:57349
-#: public/js/admin/services.js:38580
-#: public/js/flows/default-appointment.js:55733
-#: resources/assets/js/admin/reducers/editorReducer.js:170
-msgid "Saved"
-msgstr "Enregistré"
-
-#: public/js/admin/dashboard.js:36787 public/js/admin/dashboard.js:36809
-#: public/js/admin/dashboard.js:36853
-#, fuzzy
-msgid "Latest Bookings"
-msgstr "Dernières réservations"
-
-#: public/js/admin/dashboard.js:36985 public/js/admin/dashboard.js:37021
-#: public/js/admin/dashboard.js:37062
-msgid "View All"
-msgstr "Voir tout"
-
-#: public/js/admin/dashboard.js:36990 public/js/admin/dashboard.js:37026
-#: public/js/admin/dashboard.js:37067
-#, fuzzy
-msgid "Latest Customers"
-msgstr "Derniers clients"
-
-#: public/js/admin/editor.js:67842
-#, fuzzy
-msgid "A visual editor for your booking form"
-msgstr "Un éditeur visuel pour votre formulaire de réservation"
-
-#: public/js/admin/editor.js:67847
-#, fuzzy
-msgid "Customize each step of your booking flow below."
-msgstr "Personnalisez chaque étape de votre flux de réservation ci-dessous."
-
-#: public/js/admin/editor.js:67869
-msgid "Types"
-msgstr "Types"
-
-#: public/js/admin/editor.js:67891 public/js/admin/editor.js:81662
-msgid "Providers"
-msgstr "Fournisseurs"
-
-#: public/js/admin/editor.js:67924
-msgid "Success"
-msgstr "Succès"
-
-#: public/js/admin/editor.js:67935
-msgid "General"
-msgstr "Général"
-
-#: public/js/admin/editor.js:68246 public/js/admin/editor.js:80099
-#: public/js/admin/editor.js:81952 public/js/admin/editor.js:82245
-#: public/js/admin/editor.js:82612 public/js/admin/editor.js:82989
-msgid "Heading"
-msgstr "En-tête"
-
-#: public/js/admin/editor.js:68251 public/js/admin/editor.js:68317
-#: public/js/admin/editor.js:68364 public/js/admin/editor.js:68393
-#: public/js/admin/editor.js:80104 public/js/admin/editor.js:80561
-#: public/js/admin/editor.js:81318 public/js/admin/editor.js:81379
-#: public/js/admin/editor.js:81440 public/js/admin/editor.js:81501
-#: public/js/admin/editor.js:81957 public/js/admin/editor.js:82250
-#: public/js/admin/editor.js:82617 public/js/admin/editor.js:83070
-msgid "Text"
-msgstr "Texte"
-
-#: public/js/admin/editor.js:68261
-#, fuzzy
-msgid "Select a date and time"
-msgstr "Sélectionnez une date et une heure"
-
-#: public/js/admin/editor.js:68278 public/js/admin/editor.js:68344
-#: public/js/admin/editor.js:80131 public/js/admin/editor.js:80416
-#: public/js/admin/editor.js:81985 public/js/admin/editor.js:82278
-#: public/js/admin/editor.js:82304 public/js/admin/editor.js:82645
-#: public/js/admin/editor.js:82689 public/js/admin/editor.js:82715
-#: public/js/admin/editor.js:82740
-msgid "Hide"
-msgstr "Cacher"
-
-#: public/js/admin/editor.js:68312
-#, fuzzy
-msgid "Available Times"
-msgstr "Temps disponibles"
-
-#: public/js/admin/editor.js:68359
-msgid "Searching"
-msgstr "Recherche"
-
-#: public/js/admin/editor.js:68388
-#, fuzzy
-msgid "No Availability"
-msgstr "Aucune disponibilité"
-
-#: public/js/admin/editor.js:68671 public/js/admin/editor.js:68747
-#: public/js/admin/editor.js:68823
-msgid "Calendar"
-msgstr "Calendrier"
-
-#: public/js/admin/editor.js:68687 public/js/admin/editor.js:68763
-#: public/js/admin/editor.js:68839
-msgid "Current Day"
-msgstr "Aujourd'hui"
-
-#: public/js/admin/editor.js:68692 public/js/admin/editor.js:68768
-#: public/js/admin/editor.js:68844
-#, fuzzy
-msgid "Selected Day"
-msgstr "Journée sélectionnée"
-
-#: public/js/admin/editor.js:68700 public/js/admin/editor.js:68776
-#: public/js/admin/editor.js:68852
-msgid "Day Number"
-msgstr "Jour du mois"
-
-#: public/js/admin/editor.js:68719 public/js/admin/editor.js:68795
-#: public/js/admin/editor.js:68871
-msgid "Background"
-msgstr "Arrière-plan"
-
-#: public/js/admin/editor.js:80151 public/js/admin/editor.js:80203
-#: public/js/admin/editor.js:80255 public/js/admin/editor.js:80307
-#: public/js/admin/editor.js:80436 public/js/admin/editor.js:80488
-#: public/js/admin/editor.js:80516
-msgid "Label"
-msgstr "Label"
-
-#: public/js/admin/editor.js:80174 public/js/admin/editor.js:80226
-#: public/js/admin/editor.js:80278 public/js/admin/editor.js:80330
-#: public/js/admin/editor.js:80459
-msgid "Placeholder"
-msgstr "Etiquette"
-
-#: public/js/admin/editor.js:80357
-msgid "Required"
-msgstr "Requis"
-
-#: public/js/admin/editor.js:80372
-msgid "Payments"
-msgstr "Paiements"
-
-#: public/js/admin/editor.js:80385
-msgid "Enable"
-msgstr "Activer"
-
-#: public/js/admin/editor.js:80403
-msgid "Credit Card Icons"
-msgstr "Icônes de carte de crédit"
-
-#: public/js/admin/editor.js:80543
-#, fuzzy
-msgid "To use payments, first connect your Stripe account with Start Booking."
+#: inc/widgets/hours.php:57
+msgid ""
+"Your hours are loaded from your account availability at Start Booking.com."
 msgstr ""
-"Pour utiliser les paiements, connectez d'abord votre compte Stripe à Start "
-"Booking."
+"Vos heures sont chargées à partir de la disponibilité de votre compte sur "
+"Start Booking.com."
 
-#: public/js/admin/editor.js:80548
-msgid "Connect"
-msgstr "Connecter"
+#: inc/widgets/hours.php:57
+msgid "account/availability"
+msgstr "compte/disponibilité"
 
-#: public/js/admin/editor.js:80556 public/js/admin/editor.js:83065
-msgid "Button"
-msgstr "Bouton"
+#: inc/widgets/hours.php:57
+msgid "Manage Availability Hours"
+msgstr "Gérer les heures de disponibilité"
 
-#: public/js/admin/editor.js:80588
-#, fuzzy
-msgid "Pay Later Text"
-msgstr "Payer le texte plus tard"
+#: inc/widgets/services.php:6 inc/widgets/services.php:8
+msgid "Start Booking Services"
+msgstr "Commencer à réserver des services"
 
-#: public/js/admin/editor.js:80613
-msgid "Legal"
-msgstr "Légal"
-
-#: public/js/admin/editor.js:80626
-#, fuzzy
-msgid "Display legal links"
-msgstr "Afficher les liens juridiques"
-
-#: public/js/admin/editor.js:80640
-#, fuzzy
-msgid "Legal Copy"
-msgstr "Copie juridique"
-
-#: public/js/admin/editor.js:80907 public/js/flows/default-appointment.js:64647
-msgid "Total"
-msgstr "Total"
-
-#: public/js/admin/editor.js:81313 public/js/admin/editor.js:81687
-#, fuzzy
-msgid "Card Button"
-msgstr "Bouton de carte"
-
-#: public/js/admin/editor.js:81341 public/js/admin/editor.js:81463
-#: public/js/admin/editor.js:81524
-msgid "Text Color"
-msgstr "Couleur du texte"
-
-#: public/js/admin/editor.js:81357 public/js/admin/editor.js:81418
-#: public/js/admin/editor.js:81479 public/js/admin/editor.js:81540
-msgid "Background Color"
-msgstr "Couleur d’arrière-plan"
-
-#: public/js/admin/editor.js:81374 public/js/admin/editor.js:81698
-#, fuzzy
-msgid "Card Button Selected"
-msgstr "Bouton de carte sélectionné"
-
-#: public/js/admin/editor.js:81402
-#, fuzzy
-msgid "Text & Border Color"
-msgstr "Texte et couleur de la frontière"
-
-#: public/js/admin/editor.js:81435 public/js/admin/editor.js:81721
-#, fuzzy
-msgid "Navigation Continue Button"
-msgstr "Navigation Continuer bouton"
-
-#: public/js/admin/editor.js:81496 public/js/admin/editor.js:81732
-#, fuzzy
-msgid "Navigation Back Button"
-msgstr "Bouton de retour de navigation"
-
-#: public/js/admin/editor.js:81557
-msgid "Navigation"
-msgstr "Navigation"
-
-#: public/js/admin/editor.js:81573
-#, fuzzy
-msgid "Contextual"
-msgstr "contextuel"
-
-#: public/js/admin/editor.js:81578
-msgid "Floating"
-msgstr "Flottant"
-
-#: public/js/admin/editor.js:81587
-#, fuzzy
-msgid "Service Types"
-msgstr "Types de service"
-
-#: public/js/admin/editor.js:81597 public/js/admin/editor.js:81669
-msgid "Skip Step"
-msgstr "Passer l'Etape"
-
-#: public/js/admin/editor.js:81611
-#, fuzzy
-msgid "Skip straight to services if there is only one service type."
-msgstr "Passer directement aux services s'il n'y a qu'un seul type de service."
-
-#: public/js/admin/editor.js:81625
-#, fuzzy
-msgid "Skip straight to services if there is less than five service types."
+#: inc/widgets/services.php:33
+msgid "To edit the booking form experience, please use the "
 msgstr ""
-"Passez directement aux services s'il y a moins de cinq types de services."
+"Pour modifier l'expérience du formulaire de réservation, veuillez utiliser "
+"le bouton"
 
-#: public/js/admin/editor.js:81648
+#: inc/widgets/services.php:33
 #, fuzzy
-msgid "Skip to the next step if there is only one service."
-msgstr "Passez à l'étape suivante s'il n'y a qu'un seul service."
+msgid "form editor"
+msgstr "Editeur de Formulaire"
 
-#: public/js/admin/editor.js:82293 public/js/admin/editor.js:82704
-msgid "Description"
-msgstr "Description"
+#: inc/widgets/single-service.php:6 inc/widgets/single-service.php:8
+msgid "Start Booking Single Service"
+msgstr "Commencer à réserver un service unique"
 
-#: public/js/admin/editor.js:82627
-msgid "Select a service"
-msgstr "Sélectionner un service"
+#: inc/widgets/single-service.php:68
+msgid "Service Details"
+msgstr "Détails du service"
 
-#: public/js/admin/editor.js:82665
-msgid "Color"
-msgstr "Couleur"
+#: inc/widgets/single-service.php:70
+msgid "Show Details"
+msgstr "Afficher les détails"
 
-#: public/js/admin/editor.js:82984
-msgid "Confirmation"
-msgstr "Confirmation"
+#: inc/widgets/single-service.php:71
+msgid "Skip Details"
+msgstr "Sauter les détails"
 
-#: public/js/admin/editor.js:83012
-msgid "Paragraph"
-msgstr "Paragraphe"
+#: public/js/admin/index.js:2 public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "+"
+msgstr "+"
 
-#: public/js/admin/editor.js:83022
-msgid "We look forward to seeing you soon."
-msgstr "Au plaisir de vous revoir prochainement sur notre site."
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Coupon"
+msgstr "Coupon"
 
-#: public/js/admin/editor.js:83037
-msgid "Confetti"
-msgstr "Confettis"
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Add Coupon"
+msgstr "Ajouter un code promo"
 
-#: public/js/admin/editor.js:83050
-#, fuzzy
-msgid "Display Confetti"
-msgstr "Afficher les confettis"
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Discount"
+msgstr "Remise"
 
-#: public/js/admin/editor.js:83080
-msgid "View"
-msgstr "Voir"
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Invalid Coupon"
+msgstr "Le Code Promo n'est pas valide"
 
-#: public/js/admin/editor.js:83093
-msgid "URL"
-msgstr "URL"
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "International"
+msgstr "International"
 
-#: public/js/admin/graph/graph.js:13
-#: resources/assets/js/admin/jquery/graph/graph.js:13
-msgid "Yesterday"
-msgstr "Hier"
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Country"
+msgstr "Pays"
 
-#: public/js/admin/graph/graph.js:14
-#: resources/assets/js/admin/jquery/graph/graph.js:14
-msgid "Today"
-msgstr "Aujourd’hui"
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Email is required"
+msgstr "Une adresse est requise"
 
-#: public/js/blocks/default-appointment.js:88
-#, fuzzy
-msgid "Embed the service flow to capture new appointments."
-msgstr "Intégrer le flux de services pour capturer de nouveaux rendez-vous."
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "First name is required"
+msgstr "Le prénom est requis"
 
-#: public/js/blocks/default-appointment.js:101
-#, fuzzy
-msgid "Services booking flow"
-msgstr "Flux de réservation de services"
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Last name is required"
+msgstr "Le nom de famille est requis"
 
-#: public/js/blocks/default-appointment.js:106
-msgid "Edit Booking Form"
-msgstr "Éditer un formulaire de réservation"
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Phone is required"
+msgstr "Téléphone requis"
 
-#: public/js/blocks/default-appointment.js:129
-#: public/js/blocks/legacy-class.js:87
-#, fuzzy
-msgid "Embed the classes flow to capture new attendees."
-msgstr "Intégrez le flux de classes pour capturer de nouveaux participants."
-
-#: public/js/blocks/default-appointment.js:141
-#, fuzzy
-msgid "Classes booking flow"
-msgstr "Flux de réservation de classes"
-
-#: public/js/blocks/default-appointment.js:202
-#, fuzzy
-msgid "Loading the booking application..."
-msgstr "Chargement de l'application de réservation..."
-
-#: public/js/blocks/default-appointment.js:224
-#, fuzzy
-msgid "Upgrade to gain access to Start Booking class functionality."
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "We have securely populated a profile that matches this email address"
 msgstr ""
-"Mise à niveau pour accéder aux fonctionnalités de la classe Démarrer la "
-"réservation."
+"Nous avons établi en toute sécurité un profil correspondant à cette adresse "
+"électronique"
 
-#: public/js/blocks/default-appointment.js:236
-#, fuzzy
-msgid "Upgrade to gain access to class functionality."
-msgstr "Mise à niveau pour accéder aux fonctionnalités de classe."
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Warning"
+msgstr "Avertissement"
 
-#: public/js/blocks/default-appointment.js:241
-msgid "Upgrade"
-msgstr "Mise à jour"
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid ""
+"Your site is loading the secure checkout form without a SSL certificate. SSL "
+"certificates keep your connection with the website secure."
+msgstr ""
+"Votre site charge le formulaire de paiement sécurisé sans certificat SSL. "
+"Les certificats SSL sécurisent votre connexion avec le site web."
 
-#: public/js/blocks/legacy-class.js:99
-#, fuzzy
-msgid "Embed for your Start Booking form."
-msgstr "Intégrez votre formulaire De réservation Démarrer."
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Learn how to resolve this"
+msgstr "Apprenez à résoudre ce problème"
 
-#: public/js/flows/default-appointment.js:58662
-msgid "Loading"
-msgstr "Chargement"
-
-#: public/js/flows/default-appointment.js:62010
-#: public/js/flows/default-appointment.js:65004
+#: public/js/flows/default-appointment.js:2 public/js/flows/single-service.js:2
 msgid "Remove"
 msgstr "Supprimer"
 
-#: public/js/flows/default-appointment.js:62082
-#: public/js/flows/default-appointment.js:65045
-#: public/js/flows/default-appointment.js:65076
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
 msgid "Skip"
 msgstr "Passer"
 
-#: public/js/flows/default-appointment.js:63570
-#, fuzzy
-msgid "We have securely populated a profile that matches this email address."
-msgstr "Nous avons sécurisé un profil qui correspond à cette adresse e-mail."
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Service Duration"
+msgstr "Durée du service"
 
-#: public/js/flows/default-appointment.js:65642
-#, fuzzy
+#: public/js/flows/default-appointment.js:2 public/js/flows/single-service.js:2
 msgid "Please select a date between"
-msgstr "Veuillez sélectionner une date entre"
+msgstr "Veuillez choisir une date entre"
 
-#: public/js/flows/default-appointment.js:65642
+#: public/js/flows/default-appointment.js:2 public/js/flows/single-service.js:2
 msgid "and"
 msgstr "et"
 
-#: public/js/flows/default-appointment.js:65644
-#, fuzzy
+#: public/js/flows/default-appointment.js:2 public/js/flows/single-service.js:2
 msgid "Please select a date after"
-msgstr "S'il vous plaît sélectionner une date après"
+msgstr "Veuillez choisir une date après"
 
-#: public/js/flows/default-appointment.js:65646
-#, fuzzy
+#: public/js/flows/default-appointment.js:2 public/js/flows/single-service.js:2
 msgid "Please select a date before"
-msgstr "S'il vous plaît sélectionner une date avant"
+msgstr "Veuillez choisir une date avant le"
 
-#: public/js/flows/default-appointment.js:65659
-#, fuzzy
+#: public/js/flows/default-appointment.js:2 public/js/flows/single-service.js:2
 msgid "Selected date is outside available options."
 msgstr "La date sélectionnée est en dehors des options disponibles."
 
-#: public/js/flows/default-appointment.js:66282
-#: public/js/flows/default-appointment.js:67480
-#, fuzzy
-msgid "Processing Appointment"
-msgstr "Nomination au traitement"
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Unable to prepare payment."
+msgstr "Impossible de préparer le paiement."
 
-#: public/js/flows/default-appointment.js:66982
-#, fuzzy
+#: public/js/flows/default-appointment.js:2 public/js/flows/single-service.js:2
+msgid "Processing Appointment"
+msgstr "Traitement du rendez-vous"
+
+#: public/js/flows/default-appointment.js:2 public/js/flows/single-service.js:2
+msgid "Service Selected"
+msgstr "Service sélectionné"
+
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+msgid "Online booking disabled"
+msgstr "Réservation en ligne désactivée"
+
+#: public/js/flows/default-appointment.js:2
 msgid "There are no services for this service type."
 msgstr "Il n'y a pas de services pour ce type de service."
 
-#: public/js/flows/default-appointment.js:66990
+#: public/js/flows/default-appointment.js:2
 msgid "Go Back"
 msgstr "Retour"
 
-#: public/js/flows/default-appointment.js:67010
-#, fuzzy
+#: public/js/flows/default-appointment.js:2
 msgid "Oops... Looks like you don't have any services."
-msgstr "Oups... On dirait que tu n'as pas de services."
+msgstr "Oups... On dirait que vous n'avez pas de services."
 
-#: public/js/flows/default-appointment.js:67015
+#: public/js/flows/default-appointment.js:2
 msgid "Add Services"
 msgstr "Ajouter Services"
 
-#: public/js/flows/default-appointment.js:67027
-#, fuzzy
+#: public/js/flows/default-appointment.js:2
 msgid "A great online booking experience is coming soon..."
-msgstr "Une grande expérience de réservation en ligne est à venir ..."
+msgstr ""
+"Une nouvelle expérience de réservation en ligne sera bientôt disponible..."
 
-#: public/js/flows/default-appointment.js:67208
-msgid "hour"
-msgstr "heure"
+#: public/js/flows/default-appointment.js:2
+#: public/js/flows/default-classes.js:2 public/js/flows/single-service.js:2
+#: resources/assets/js/front-end/utils/translate.js:108
+msgid "Sold Out"
+msgstr "Épuisé"
 
-#: public/js/flows/default-appointment.js:67210
-msgid "hours"
-msgstr "heures"
+#: public/js/flows/default-appointment.js:2
+msgid "Booking is disabled. Check back later."
+msgstr "La réservation est désactivée. Revenez plus tard."
 
-#: public/js/flows/default-appointment.js:67214
-msgid "minute"
-msgstr "minute"
+#: public/js/flows/default-classes.js:2
+msgid "All Day"
+msgstr "Toute la journée"
 
-#: public/js/flows/default-appointment.js:67216
-#, fuzzy
-msgid "minutes"
-msgstr "Minutes"
+#: public/js/flows/default-classes.js:2
+msgid "Joining..."
+msgstr "Rejoindre..."
+
+#: public/js/flows/default-classes.js:2
+msgid "Something went wrong."
+msgstr "Quelque chose s'est mal passé."
+
+#: public/js/flows/default-classes.js:2
+msgid "loading"
+msgstr "chargement"
+
+#: resources/assets/js/admin/actions/account/accountActions.js:173
+#: resources/assets/js/admin/actions/account/accountOptionActions.js:53
+#: resources/assets/js/admin/actions/appointmentActions.js:34
+#: resources/assets/js/admin/actions/appointmentActions.js:49
+#: resources/assets/js/admin/actions/appointmentActions.js:62
+#: resources/assets/js/admin/actions/appointmentActions.js:75
+#: resources/assets/js/admin/actions/appointmentActions.js:88
+#: resources/assets/js/admin/actions/appointmentActions.js:127
+#: resources/assets/js/admin/reducers/account/accountOptionsReducer.js:28
+#: resources/assets/js/admin/reducers/customFieldsReducer.js:22
+#: resources/assets/js/admin/reducers/customFieldsReducer.js:38
+#: resources/assets/js/admin/reducers/customFieldsReducer.js:53
+#: resources/assets/js/admin/reducers/customFieldsReducer.js:77
+#: resources/assets/js/admin/reducers/customFieldsReducer.js:101
+#: resources/assets/js/admin/reducers/editorReducer.js:45
+msgid "Saved"
+msgstr "Enregistré"
+
+#: resources/assets/js/admin/actions/chargeActions.js:34
+#: resources/assets/js/admin/actions/chargeActions.js:160
+msgid "Payment successful"
+msgstr "Paiement Réussi"
+
+#: resources/assets/js/admin/actions/chargeActions.js:38
+msgid "Payment requires action"
+msgstr "Le paiement nécessite une action"
+
+#: resources/assets/js/admin/actions/chargeActions.js:163
+msgid "Payment error."
+msgstr "Erreur de paiement."
+
+#: resources/assets/js/admin/actions/upsellActions.js:43
+#: resources/assets/js/admin/actions/upsellActions.js:59
+#: resources/assets/js/admin/actions/upsellActions.js:75
+#: resources/assets/js/admin/actions/upsellActions.js:98
+#: resources/assets/js/admin/actions/upsellActions.js:110
+#: resources/assets/js/admin/actions/upsellActions.js:126
+#: resources/assets/js/admin/reducers/classScheduleReducer.js:51
+#: resources/assets/js/admin/reducers/classScheduleReducer.js:61
+msgid "Success"
+msgstr "Succès"
+
+#: resources/assets/js/admin/jquery/graph/graph.js:15
+msgid "Yesterday"
+msgstr "Hier"
+
+#: resources/assets/js/admin/jquery/graph/graph.js:16
+msgid "Today"
+msgstr "Aujourd’hui"
+
+#: resources/assets/js/admin/jquery/graph/graph.js:66
+msgid "Bookings"
+msgstr "Réservations"
+
+#: resources/assets/js/admin/reducers/classScheduleReducer.js:71
+msgid "Status updated"
+msgstr "Statut mis à jour"
+
+#: resources/assets/js/admin/reducers/classScheduleReducer.js:100
+msgid "Cancelled schedule"
+msgstr "Horaire annulé"
+
+#: resources/assets/js/admin/reducers/classScheduleReducer.js:125
+msgid "Deleted schedule"
+msgstr "Calendrier supprimé"
+
+#: resources/assets/js/admin/utils/customFields.js:5
+msgid "Single Line Text"
+msgstr "Texte sur une seule ligne"
+
+#: resources/assets/js/admin/utils/customFields.js:6
+msgid "Paragraph Text"
+msgstr "Paragraphe Texte"
+
+#: resources/assets/js/admin/utils/customFields.js:7
+msgid "Dropdown"
+msgstr "Liste déroulante"
+
+#: resources/assets/js/admin/utils/customFields.js:8
+msgid "Heading"
+msgstr "En-tête"
+
+#: resources/assets/js/admin/utils/customFields.js:9
+msgid "Line Separator"
+msgstr "Séparateur de lignes"
+
+#: resources/assets/js/admin/utils/prefilledEvents.js:7
+#: resources/assets/js/admin/utils/prefilledEvents.js:29
+msgid "Hair cut"
+msgstr "Coupe de cheveux"
+
+#: resources/assets/js/admin/utils/prefilledEvents.js:8
+msgid "Clipper or scissor cut."
+msgstr "Coupe à la tondeuse ou aux ciseaux."
+
+#: resources/assets/js/admin/utils/prefilledEvents.js:18
+msgid "Facial"
+msgstr "Soins du visage"
+
+#: resources/assets/js/admin/utils/prefilledEvents.js:19
+msgid ""
+"Our facial regimen was created to target specific needs, increase skin "
+"health, and enhance your appearance."
+msgstr ""
+"Notre régime facial a été créé pour répondre à des besoins spécifiques, "
+"améliorer la santé de la peau et rehausser votre apparence."
+
+#: resources/assets/js/admin/utils/prefilledEvents.js:30
+msgid "Get your hair washed, cut and styled by our professional team."
+msgstr ""
+"Faites-vous laver, couper et coiffer les cheveux par notre équipe de "
+"professionnels."
+
+#: resources/assets/js/admin/utils/prefilledEvents.js:40
+msgid "30 minute consultation"
+msgstr "consultation de 30 minutes"
+
+#: resources/assets/js/admin/utils/prefilledEvents.js:41
+msgid "Initial introduction to get to know each other a little better."
+msgstr "Première présentation pour apprendre à se connaître un peu mieux."
+
+#: resources/assets/js/front-end/reducers/customerReducer.js:26
+msgid "Spam Detected"
+msgstr "Spam détecté"
 
 #. Plugin URI of the plugin/theme
-#, fuzzy
 msgid "https://www.startbooking.com/"
 msgstr "https://www.startbooking.com/"
 
 #. Description of the plugin/theme
-#, fuzzy
 msgid ""
 "Integrate online booking service StartBooking.com. Including an appointment "
 "form for customers to book directly on your website and a widget to display "
 "open hours."
 msgstr ""
-"Intégrez le service de réservation en ligne StartBooking.com. Y compris un "
-"formulaire de rendez-vous pour les clients à réserver directement sur votre "
-"site Web et un widget pour afficher les heures d'ouverture."
+"Intégrez le service de réservation en ligne StartBooking.com. Incluant un "
+"formulaire de rendez-vous pour que les clients puissent réserver directement "
+"sur votre site web et un widget pour afficher les heures d'ouverture."
 
 #. Author URI of the plugin/theme
-#, fuzzy
 msgid "https://www.startbooking.com"
 msgstr "https://www.startbooking.com"

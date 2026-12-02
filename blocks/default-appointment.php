@@ -108,6 +108,7 @@ class CBSB_Block_Default_Appointment {
 		}
 
 		$startbooking_js_global = cbsb_get_startbooking_global();
+		wp_add_inline_script( 'cbsb-default-booking-flow-editor', 'var startbooking = ' . json_encode( $startbooking_js_global ), 'before' );
 		if ( function_exists( 'wp_set_script_translations' ) ) {
 			wp_set_script_translations( 'cbsb-default-booking-flow-editor', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );
 			wp_set_script_translations( 'cbsb-default-booking-flow', 'calendar-booking', CBSB_BASE_DIR . 'languages/json' );

@@ -1,9 +1,14 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
 	$dashboard = add_query_arg( 'page', 'cbsb-dashboard', admin_url( 'admin.php' ) );
 	$services = add_query_arg( 'page', 'cbsb-services', admin_url( 'admin.php' ) );
+	$classes = add_query_arg( 'page', 'cbsb-classes', admin_url( 'admin.php' ) );
 	$editor = add_query_arg( 'page', 'cbsb-editor', admin_url( 'admin.php' ) );
 	$settings = add_query_arg( array( 'page' => 'cbsb-settings', 'nav' => 'cbsb-embed' ), admin_url( 'admin.php' ) );
 ?>
+
+<?php include( CBSB_BASE_DIR . 'admin/connected/banner.php' ); ?>
 
 <header id="header">
 	<!-- page logo -->
@@ -25,6 +30,9 @@
 				<li class="<?php if ( $_GET['page'] === 'cbsb-services' ) { echo 'active'; } ?>">
 					<a href="<?php echo $services; ?>"><?php _e( 'Services', 'calendar-booking' ); ?></a>
 				</li>
+				<li class="<?php if ( $_GET['page'] === 'cbsb-classes' ) { echo 'active'; } ?>">
+					<a href="<?php echo $classes; ?>"><?php _e( 'Classes', 'calendar-booking' ); ?></a>
+				</li>
 				<li class="<?php if ( $_GET['page'] === 'cbsb-editor' ) { echo 'active'; } ?>">
 					<a href="<?php echo $editor; ?>"><?php _e( 'Form Editor', 'calendar-booking' ); ?></a>
 				</li>
@@ -33,6 +41,6 @@
 				</li>
 			</ul>
 		</nav>
-		<a href="<?php echo CBSB_APP_URL; ?>" class="link"><?php _e( 'Go to Start Booking &rarr;', 'calendar-booking' ); ?></a>
+		<a href="<?php echo CBSB_APP_URL; ?>?utm_source=plugin&utm_medium=navigation&utm_content=goto" class="link"><?php _e( 'Go to Start Booking', 'calendar-booking' ); ?> &rarr;</a>
 	</div>
 </header>

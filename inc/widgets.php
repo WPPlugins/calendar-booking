@@ -1,4 +1,6 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
 
 require_once( CBSB_BASE_DIR . 'inc/widgets/address.php' );
 require_once( CBSB_BASE_DIR . 'inc/widgets/classes.php' );
